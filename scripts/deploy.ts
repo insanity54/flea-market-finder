@@ -12,7 +12,9 @@ for (const line of readFileSync(join(ROOT, ".env"), "utf8").split(/\r?\n/)) {
   const match = /^([A-Za-z_][A-Za-z0-9_]*)=(.*)$/.exec(line);
   if (match) env[match[1]] = match[2];
 }
-Object.assign(env, Object.fromEntries(Object.entries(process.env).filter(([, value]) => value !== undefined)));
+for (const key of ["COOLIFY_URL", "COOLIFY_API_KEY", "COOLIFY_ADMIN_API_KEY", "COOLIFY_APP_UUID", "COOLIFY_PROJECT_UUID"]) {
+  if (process.env[key]) env[key] = process.env[key]!;
+}
 
 const COOLIFY_URL = (env.COOLIFY_URL || "https://coolify.grimtech.net").replace(/\/+$/, "");
 const COOLIFY_TOKEN = env.COOLIFY_ADMIN_API_KEY || env.COOLIFY_API_KEY;
@@ -105,33 +107,61 @@ await coolify(`/applications/${appUuid}`, "PATCH", {
 console.log("health check + limits updated");
 
 // 4. Environment variables (runtime secrets come from .env; deployment-only keys are skipped)
-const SKIP_PREFIXES = ["COOLIFY_", "BUNNY_", "GIT_"];
-const overrides: Record<string, string> = {
+const RUNTIME_KEYS = [
+  "PUBLIC_BASE_URL", "RP_ID", "RP_NAME", "SESSION_DAYS", "COOKIE_SECURE",
+  "ADMIN_EMAILS", "ADMIN_SIGNUP_CODE",
+  "VAPID_PUBLIC_KEY", "VAPID_PRIVATE_KEY", "VAPID_SUBJECT",
+  "SMTP_HOST", "SMTP_PORT", "SMTP_SECURE", "SMTP_USER", "SMTP_PASS", "SMTP_FROM", "SMTP_FROM_NAME", "SMTP_REPLY_TO", "SMTP_TRANSPORT",
+  "BTCPAY_URL", "BTCPAY_STORE_ID", "BTCPAY_API_KEY", "BTCPAY_WEBHOOK_SECRET", "PRO_PRICE_USD", "PRO_DAYS",
+  "FREE_SEARCH_LIMIT", "PRO_SEARCH_LIMIT", "MCP_API_KEY", "METRICS_TOKEN",
+  "OSM_SYNC_ENABLED", "OSM_SYNC_ON_START", "OSM_SYNC_INTERVAL_HOURS", "OVERPASS_URL",
+];
+const desired: Record<string, string> = {
   NODE_ENV: "production",
   PORT: "3000",
   DB_PATH: "/app/storage/flea-market-finder.db",
   SEED_PATH: "/app/data/seed-markets.json",
 };
-const desired: Record<string, string> = { ...overrides };
-for (const [key, value] of Object.entries(env)) {
-  if (SKIP_PREFIXES.some((prefix) => key.startsWith(prefix))) continue;
-  if (key in overrides) continue;
-  if (["DB_PATH", "SEED_PATH", "PORT", "NODE_ENV"].includes(key)) continue;
-  if (!value) continue;
-  desired[key] = value;
+for (const key of RUNTIME_KEYS) {
+  if (env[key]) desired[key] = env[key];
 }
 const existingEnvs = await coolify<any[]>(`/applications/${appUuid}/envs`);
-const have = new Map((Array.isArray(existingEnvs) ? existingEnvs : []).map((e) => [e.key, e]));
+const rows = Array.isArray(existingEnvs) ? existingEnvs : [];
+const kept = new Map<string, any>();
+for (const row of rows) {
+  if (desired[row.key] === undefined) {
+    await coolify(`/applications/${appUuid}/envs/${row.uuid}`, "DELETE");
+    continue;
+  }
+  if (kept.has(row.key)) {
+    // Remove duplicate rows for the same key, keeping the first.
+    await coolify(`/applications/${appUuid}/envs/${row.uuid}`, "DELETE");
+    continue;
+  }
+  kept.set(row.key, row);
+}
 let envChanged = 0;
 for (const [key, value] of Object.entries(desired)) {
-  if (have.has(key)) {
+  if (kept.has(key)) {
     await coolify(`/applications/${appUuid}/envs`, "PATCH", { key, value });
   } else {
     await coolify(`/applications/${appUuid}/envs`, "POST", { key, value });
   }
   envChanged += 1;
 }
-console.log(`environment: ${envChanged} variables synced (${Object.keys(desired).length} desired)`);
+// Guard against API versions that duplicate rows on create: keep one row per desired key.
+const afterEnvs = await coolify<any[]>(`/applications/${appUuid}/envs`);
+const seenKeys = new Set<string>();
+let removedDuplicates = 0;
+for (const row of Array.isArray(afterEnvs) ? afterEnvs : []) {
+  if (!desired[row.key] || seenKeys.has(row.key)) {
+    await coolify(`/applications/${appUuid}/envs/${row.uuid}`, "DELETE");
+    removedDuplicates += 1;
+    continue;
+  }
+  seenKeys.add(row.key);
+}
+console.log(`environment: ${envChanged} variables synced (${Object.keys(desired).length} desired, ${removedDuplicates} duplicate/extra rows removed)`);
 
 // 5. Persistent volume for SQLite
 const storages = await coolify<{ persistent_storages?: Array<{ mount_path: string }> }>(`/applications/${appUuid}/storages`);
@@ -144,7 +174,7 @@ if (!hasStorage) {
 }
 
 // 6. Trigger deployment and poll the public health endpoint.
-const deployResponse = await coolify<any>(`/deploy?uuid=${encodeURIComponent(appUuid)}&force=true`);
+const deployResponse = await coolify<any>(`/deploy?uuid=${encodeURIComponent(appUuid)}&force=true`, "POST", {});
 console.log("deploy triggered:", JSON.stringify(deployResponse).slice(0, 300));
 
 async function publicHealth(): Promise<{ status: number; body: any; headers: Headers } | null> {
