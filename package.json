@@ -12,7 +12,8 @@
     "vendor": "bun scripts/vendor.ts",
     "markets:build": "bun scripts/build-markets.ts",
     "markets:sync": "bun scripts/sync-osm.ts",
-    "vapid": "bun scripts/generate-vapid.ts"
+    "vapid": "bun scripts/generate-vapid.ts",
+    "deploy": "bun scripts/deploy.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.3",
