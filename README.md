@@ -47,6 +47,7 @@ Find flea markets across the United States, DC and US territories by US ZIP code
 ```bash
 bun install
 bun run vendor            # copy Sandstone CSS, Alpine, SimpleWebAuthn and generate Myna UI icon assets into public/vendor
+bun run brand-assets      # regenerate favicon, app icons and the OpenGraph card from the Sandstone palette and Myna UI store icon
 cp .env.example .env      # fill secrets; generate VAPID with: bun run vapid
 bun run dev               # http://localhost:3000
 ```
@@ -76,6 +77,7 @@ bunx tsc --noEmit      # typecheck
 bun run markets:build  # rebuild data/seed-markets.json from the OSM snapshot + curated list
 bun run markets:sync   # one live Overpass sync
 bun run vapid          # print a fresh VAPID key pair
+bun run brand-assets   # regenerate favicon, app icons and og-image.png
 bun run deploy         # Coolify deploy + env sync + Bunny checks (reads credentials from .env)
 ```
 

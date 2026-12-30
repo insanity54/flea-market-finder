@@ -10,6 +10,7 @@
     "test": "bun test",
     "typecheck": "bunx tsc --noEmit",
     "vendor": "bun scripts/vendor.ts",
+    "brand-assets": "bun scripts/brand-assets.ts",
     "markets:build": "bun scripts/build-markets.ts",
     "markets:sync": "bun scripts/sync-osm.ts",
     "vapid": "bun scripts/generate-vapid.ts",

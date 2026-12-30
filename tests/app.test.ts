@@ -406,6 +406,16 @@ describe("public search, RSS, status, metrics and llms.txt", () => {
     expect(og.status).toBe(200);
     expect(og.headers.get("content-type")).toContain("image/png");
     expect((await og.arrayBuffer()).byteLength).toBeGreaterThan(10000);
+
+    const favicon = await call("/favicon.svg");
+    expect(favicon.status).toBe(200);
+    expect(favicon.headers.get("content-type")).toContain("image/svg+xml");
+    const faviconSvg = await favicon.text();
+    expect(faviconSvg).toContain("#325d88");
+    expect(faviconSvg).toContain("M19.996 10.621V19");
+    const ico = await call("/favicon.ico");
+    expect(ico.status).toBe(200);
+    expect(ico.headers.get("content-type")).toContain("image/x-icon");
   });
 
   test("security headers and origin checks are applied", async () => {
