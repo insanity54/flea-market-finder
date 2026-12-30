@@ -1,0 +1,20 @@
+# Secrets — real values live in .env locally and in Coolify in production
+.env
+.env.*
+!.env.example
+
+# Local runtime data
+var/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+
+# Dependencies and tooling
+node_modules/
+bun.lockb
+.DS_Store
+coverage/
+playwright-report/
+test-results/
+*.log

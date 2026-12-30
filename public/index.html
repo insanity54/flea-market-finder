@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flea Market Finder — Find flea markets near any US ZIP code</title>
+  <meta name="description" content="Find flea markets across the United States by ZIP code and mile radius. Get an RSS feed, web push alerts, optional Pro email alerts and more.">
+  <meta name="theme-color" content="#1f2a24">
+  <link rel="stylesheet" href="/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/app.css">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="Flea Market Finder — 25 miles around 90210" href="/rss?zip=90210&amp;miles=25">
+  <link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt">
+  <script defer src="/vendor/bootstrap.bundle.min.js"></script>
+  <script defer src="/vendor/simplewebauthn.js"></script>
+  <script defer src="/assets/app.js"></script>
+  <script defer src="/vendor/alpine.min.js"></script>
+</head>
+<body x-data="app" x-init="init()" x-cloak>
+  <a class="skip-link" href="#find">Skip to search</a>
+
+  <nav class="navbar navbar-expand-lg fmf-nav sticky-top" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand" href="/"><span class="brand-mark" aria-hidden="true">F</span> Flea Market Finder</a>
+      <button class="navbar-toggler border-0 text-light" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="#find" @click.prevent="scrollToId('find')">Find markets</a></li>
+          <li class="nav-item"><a class="nav-link" href="#how" @click.prevent="scrollToId('how')">How it works</a></li>
+          <li class="nav-item"><a class="nav-link" href="#pro" @click.prevent="scrollToId('pro')">Pro</a></li>
+          <li class="nav-item"><a class="nav-link" href="/status">Status</a></li>
+          <li class="nav-item"><a class="nav-link" href="/llms.txt">llms.txt</a></li>
+          <li class="nav-item ms-lg-2">
+            <button class="btn btn-sm btn-tomato rounded-pill px-3" type="button" @click="goToAccount()">
+              <span x-show="!me">Sign in</span>
+              <span x-show="me" x-text="me ? me.user.name.split(' ')[0] : ''"></span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="events-ticker" x-show="status && status.last_event" aria-live="polite">
+    <div class="container"><div class="track" x-text="status && status.last_event ? 'Latest update · ' + status.last_event.title : ''"></div></div>
+  </div>
+
+  <header class="hero" id="find">
+    <div class="container">
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-lg-6">
+          <div class="eyebrow"><span aria-hidden="true">✦</span> Nationwide flea market finder</div>
+          <h1>Treasure is <span class="underline">closer</span> than you think.</h1>
+          <p class="lead">Type in your ZIP code and how far you will wander. We scan flea markets across all 50 states, then hand you the nearest picks, a ready-to-paste RSS feed and alerts for new finds.</p>
+          <div class="hero-stats" aria-label="Service statistics">
+            <span class="stat-pill"><strong x-text="status ? status.markets : '—'"></strong> markets indexed</span>
+            <span class="stat-pill"><strong x-text="status ? status.states : '—'"></strong> states + DC</span>
+            <span class="stat-pill">Open data · OpenStreetMap</span>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="ticket">
+            <div class="price-stamp">Free to search</div>
+            <div class="ticket-inner">
+              <div class="ticket-label mb-1">Admit one · Flea market trail</div>
+              <h2 class="h4 mb-3">Where are we digging this weekend?</h2>
+              <form @submit.prevent="search()" novalidate>
+                <div class="row g-3">
+                  <div class="col-6 col-sm-5">
+                    <label class="form-label" for="zipInput">US ZIP code</label>
+                    <input id="zipInput" class="form-control form-control-lg" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="90210" x-model.trim="zip" aria-describedby="zipHelp" required>
+                  </div>
+                  <div class="col-6 col-sm-7">
+                    <label class="form-label" for="milesInput">Miles around</label>
+                    <select id="milesInput" class="form-select form-select-lg" x-model.number="miles">
+                      <option :value="10">10 miles</option>
+                      <option :value="25">25 miles</option>
+                      <option :value="50">50 miles</option>
+                      <option :value="100">100 miles</option>
+                      <option :value="250">250 miles</option>
+                      <option :value="500">500 miles</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="d-grid mt-3">
+                  <button class="btn btn-tomato btn-lg d-inline-flex align-items-center justify-content-center gap-2" type="submit" :disabled="loading">
+                    <span class="spinner-border spinner-border-sm" aria-hidden="true" x-show="loading"></span>
+                    <span x-text="loading ? 'Searching the map…' : 'Find flea markets'"></span>
+                  </button>
+                </div>
+                <div id="zipHelp" class="form-text mt-2">Try any US ZIP. Results are sorted nearest first.</div>
+              </form>
+              <div class="d-flex flex-wrap gap-2 mt-3 align-items-center">
+                <span class="ticket-label">Popular hunts:</span>
+                <button class="quick-chip" type="button" @click="quickSearch('90210', 25)">Beverly Hills, CA</button>
+                <button class="quick-chip" type="button" @click="quickSearch('46565', 50)">Shipshewana, IN</button>
+                <button class="quick-chip" type="button" @click="quickSearch('75103', 50)">Canton, TX</button>
+              </div>
+              <div class="alert alert-danger mt-3 mb-0 py-2" role="alert" x-show="error" x-text="error"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="pb-4" x-show="searched || loading" aria-live="polite">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Your haul</div>
+            <h2 x-text="loading ? 'Searching…' : (center ? results.length + ' flea market' + (results.length === 1 ? '' : 's') + ' within ' + miles + ' miles of ' + zip : 'Flea markets near you')"></h2>
+            <p class="text-secondary mb-0 mt-1" x-show="center && !loading" x-text="center ? 'Centered on ' + center.city + ', ' + center.state + ' · nearest first' : ''"></p>
+          </div>
+          <div class="d-flex flex-wrap gap-2" x-show="searched && !loading">
+            <a class="btn btn-sm btn-outline-ink" :href="rssUrl" target="_blank" rel="noopener">RSS feed ↗</a>
+            <button class="btn btn-sm btn-outline-ink" type="button" @click="copyRss()" x-text="copied === 'rss' ? 'Copied!' : 'Copy RSS URL'"></button>
+          </div>
+        </div>
+
+        <div class="row g-3" x-show="!loading && results.length > 0">
+          <template x-for="m in results" :key="m.id">
+            <div class="col-md-6 col-xl-4">
+              <article class="result-card" :id="'market-' + m.id">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                  <h3 class="market-name" x-text="m.name"></h3>
+                  <span class="distance-badge" x-text="m.distance_miles + ' mi'"></span>
+                </div>
+                <div class="result-meta mb-2">
+                  <div x-text="[m.address, m.city, m.state + ' ' + m.zip].filter(Boolean).join(', ')"></div>
+                  <div class="mt-1" x-show="m.schedule"><span class="fw-semibold">Hours:</span> <span x-text="m.schedule"></span></div>
+                </div>
+                <p class="result-desc mb-3" x-text="m.description"></p>
+                <div class="d-flex flex-wrap gap-1 mb-3">
+                  <span class="feature-badge" x-text="m.indoor ? 'Indoor / covered' : 'Open-air'"></span>
+                  <span class="feature-badge" x-text="m.source === 'openstreetmap' ? 'OpenStreetMap' : 'Curated pick'"></span>
+                  <span class="feature-badge" x-show="m.phone" x-text="m.phone"></span>
+                </div>
+                <div class="result-links d-flex flex-wrap gap-3 mt-auto">
+                  <a x-show="m.website" :href="m.website" target="_blank" rel="noopener nofollow">Market website ↗</a>
+                  <a :href="mapUrl(m)" target="_blank" rel="noopener">Map ↗</a>
+                  <a :href="'https://www.openstreetmap.org/?mlat=' + m.lat + '&mlon=' + m.lon + '#map=15/' + m.lat + '/' + m.lon" target="_blank" rel="noopener">OSM ↗</a>
+                </div>
+              </article>
+            </div>
+          </template>
+        </div>
+
+        <div class="empty-state" x-show="!loading && searched && results.length === 0">
+          <div class="fs-4 serif fw-bold text-dark mb-1">No flea markets in this patch.</div>
+          <p class="mb-3">Nothing is indexed within <span x-text="miles"></span> miles of <span x-text="zip"></span>. Widen the search or try a nearby city ZIP.</p>
+          <button class="btn btn-ink" type="button" @click="search(250)">Widen to 250 miles</button>
+        </div>
+
+        <div class="mt-4 panel panel-pad" x-show="!loading && searched && results.length > 0">
+          <div class="row align-items-center g-3">
+            <div class="col-md-8">
+              <div class="kicker text-uppercase small fw-bold text-secondary">Take this hunt with you</div>
+              <div class="feed-url mt-1" x-text="rssUrl"></div>
+              <div class="small text-secondary mt-1">Paste this URL into any RSS reader. It updates whenever you refresh or whenever the index changes.</div>
+            </div>
+            <div class="col-md-4 d-grid gap-2">
+              <a class="btn btn-ink" :href="rssUrl" target="_blank" rel="noopener">Open RSS feed ↗</a>
+              <button class="btn btn-outline-ink" type="button" @click="copyRss()" x-text="copied === 'rss' ? 'RSS URL copied!' : 'Copy RSS URL'"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-4" id="how">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="kicker">From ZIP to junk</div><h2>Three steps to a full trunk.</h2></div>
+        </div>
+        <div class="steps">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Search your radius</h3>
+            <p>Enter a ZIP and mile range. Our backend keeps a nationwide SQLite index of flea markets, swap meets and second-hand markets fresh from OpenStreetMap.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Grab the RSS feed</h3>
+            <p>Every search becomes a valid RSS 2.0 feed you can drop into Feedly, NetNewsWire, Thunderbird or your own scripts. No account needed.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Get pinged on new finds</h3>
+            <p>Create a passkey account, save a search and turn on web push. Pro members can add optional email alerts for the searches that matter.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5" id="account">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Your passkey account</div>
+            <h2>Save the hunt. Skip the passwords.</h2>
+          </div>
+          <span class="badge rounded-pill badge-soft px-3 py-2" x-show="me" x-text="me && me.user.pro ? 'Pro member' : 'Free account'"></span>
+        </div>
+
+        <div class="row g-4" x-show="!me">
+          <div class="col-lg-5">
+            <div class="panel panel-pad">
+              <div class="d-flex gap-2 mb-3" role="tablist" aria-label="Account mode">
+                <button class="btn btn-sm flex-fill" :class="authMode === 'signup' ? 'btn-ink' : 'btn-outline-ink'" type="button" role="tab" :aria-selected="authMode === 'signup'" @click="authMode = 'signup'; authError = ''; adminCodeRequired = false">Create account</button>
+                <button class="btn btn-sm flex-fill" :class="authMode === 'signin' ? 'btn-ink' : 'btn-outline-ink'" type="button" role="tab" :aria-selected="authMode === 'signin'" @click="authMode = 'signin'; authError = ''">Sign in</button>
+              </div>
+
+              <form x-show="authMode === 'signup'" @submit.prevent="register()" novalidate>
+                <div class="mb-3">
+                  <label class="form-label fw-semibold" for="signupName">Display name</label>
+                  <input id="signupName" class="form-control" type="text" autocomplete="name" maxlength="80" placeholder="Junk Huntress" x-model.trim="authForm.name" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label fw-semibold" for="signupEmail">Email</label>
+                  <input id="signupEmail" class="form-control" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" x-model.trim="authForm.email" required>
+                  <div class="form-text">Used to identify your account. We never send marketing mail unless you turn on Pro email alerts.</div>
+                </div>
+                <div class="mb-3" x-show="adminCodeRequired">
+                  <label class="form-label fw-semibold" for="adminCode">Admin setup code</label>
+                  <input id="adminCode" class="form-control" type="password" autocomplete="off" x-model.trim="authForm.admin_code">
+                  <div class="form-text">Required for operator email addresses. Ask the site owner for <code>ADMIN_SIGNUP_CODE</code>.</div>
+                </div>
+                <div class="alert alert-danger py-2 small" role="alert" x-show="authError" x-text="authError"></div>
+                <div class="d-grid">
+                  <button class="btn btn-tomato" type="submit" :disabled="authBusy"><span x-show="!authBusy">Create account with a passkey</span><span x-show="authBusy">Waiting for your passkey…</span></button>
+                </div>
+              </form>
+
+              <form x-show="authMode === 'signin'" @submit.prevent="login()" novalidate>
+                <div class="mb-3">
+                  <label class="form-label fw-semibold" for="loginEmail">Email</label>
+                  <input id="loginEmail" class="form-control" type="email" autocomplete="email webauthn" maxlength="254" placeholder="you@example.com" x-model.trim="authForm.email" required>
+                </div>
+                <div class="alert alert-danger py-2 small" role="alert" x-show="authError" x-text="authError"></div>
+                <div class="d-grid">
+                  <button class="btn btn-tomato" type="submit" :disabled="authBusy"><span x-show="!authBusy">Sign in with passkey</span><span x-show="authBusy">Waiting for your passkey…</span></button>
+                </div>
+              </form>
+              <div class="alert alert-warning py-2 small mt-3 mb-0" x-show="!passkeySupported">This browser does not expose WebAuthn passkeys. Try a current version of Chrome, Safari, Firefox or Edge.</div>
+              <p class="small text-secondary mt-3 mb-0">No passwords, no reset links. Your device creates a passkey that never leaves your control; our server only stores the public half.</p>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <div class="panel panel-pad h-100">
+                  <div class="fs-3 mb-2" aria-hidden="true">📡</div>
+                  <h3 class="h5">Saved searches with RSS</h3>
+                  <p class="text-secondary small mb-0">Pin up to two ZIP + radius searches. Each one gets a private RSS feed URL that works in any reader.</p>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="panel panel-pad h-100">
+                  <div class="fs-3 mb-2" aria-hidden="true">🔔</div>
+                  <h3 class="h5">Web push alerts</h3>
+                  <p class="text-secondary small mb-0">When the backend adds a flea market inside a saved search, your browser gets a push notification. Free for every account.</p>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="panel panel-pad h-100">
+                  <div class="fs-3 mb-2" aria-hidden="true">✉️</div>
+                  <h3 class="h5">Pro email alerts</h3>
+                  <p class="text-secondary small mb-0">Pro members can flip on optional email alerts per saved search, plus save up to ten searches in different areas.</p>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="panel panel-pad h-100">
+                  <div class="fs-3 mb-2" aria-hidden="true">₿</div>
+                  <h3 class="h5">Pay with Bitcoin</h3>
+                  <p class="text-secondary small mb-0">Pro is billed in USD and paid in Bitcoin through our BTCPay Server. No card numbers, no recurring card charges.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4" x-show="me">
+          <div class="col-12">
+            <div class="panel panel-pad d-flex flex-wrap justify-content-between align-items-center gap-3">
+              <div>
+                <div class="kicker text-uppercase small fw-bold text-secondary">Signed in</div>
+                <h3 class="h4 mb-1"><span x-text="me ? me.user.name : ''"></span> <span class="badge badge-pro ms-1" x-show="me && me.user.pro">PRO</span></h3>
+                <div class="text-secondary small"><span x-text="me ? me.user.email : ''"></span> · <span x-text="me ? me.user.passkeys : 0"></span> passkey<span x-show="me && me.user.passkeys !== 1">s</span> · joined <span x-text="me ? formatDate(me.user.created_at) : ''"></span></div>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-sm btn-outline-ink" href="#pro" @click.prevent="scrollToId('pro')" x-text="me && me.user.pro ? 'Pro details' : 'Upgrade to Pro'"></a>
+                <button class="btn btn-sm btn-outline-secondary" type="button" @click="logout()">Sign out</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="panel panel-pad">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div><h3 class="h5 mb-0">Saved searches</h3><div class="small text-secondary"><span x-text="me ? me.searches.length : 0"></span> of <span x-text="me ? me.limits.saved_searches : 0"></span> used</div></div>
+                <span class="badge badge-soft" x-text="me && me.user.pro ? 'Email alerts unlocked' : 'Free plan'"></span>
+              </div>
+
+              <div class="empty-state py-4 mb-3" x-show="me && me.searches.length === 0">
+                No saved searches yet. Add your first ZIP + radius below and it will show up here with a private RSS feed.
+              </div>
+
+              <div class="d-grid gap-2 mb-4">
+                <template x-for="s in (me ? me.searches : [])" :key="s.id">
+                  <div class="saved-card">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                      <div>
+                        <div class="fw-bold" x-text="s.label || (s.miles + ' miles around ' + s.zip)"></div>
+                        <div class="small text-secondary"><span x-text="s.miles"></span> mi around <span x-text="s.zip"></span> · <span x-text="'added ' + formatDate(s.created_at)"></span></div>
+                      </div>
+                      <div class="d-flex gap-1 flex-wrap justify-content-end">
+                        <span class="badge badge-soft" x-show="!s.email_alerts">Push only</span>
+                        <span class="badge badge-pro" x-show="s.email_alerts">Push + email</span>
+                      </div>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+                      <span class="feed-url flex-grow-1" x-text="s.feed_path"></span>
+                      <button class="btn btn-sm btn-outline-ink" type="button" @click="copyText(location.origin + s.feed_path, 'feed-' + s.id)" x-text="copied === 'feed-' + s.id ? 'Copied!' : 'Copy RSS'"></button>
+                      <a class="btn btn-sm btn-outline-ink" :href="s.feed_path" target="_blank" rel="noopener">Open ↗</a>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2 mt-2">
+                      <button class="btn btn-sm btn-outline-ink" type="button" @click="toggleEmail(s)" x-text="s.email_alerts ? 'Turn email alerts off' : (me && me.user.pro ? 'Turn email alerts on' : 'Email alerts (Pro)')"></button>
+                      <button class="btn btn-sm btn-outline-ink" type="button" x-show="s.email_alerts" @click="sendTestEmail(s)">Send test email</button>
+                      <button class="btn btn-sm btn-outline-danger ms-auto" type="button" @click="deleteSearch(s)">Remove</button>
+                    </div>
+                  </div>
+                </template>
+              </div>
+
+              <form @submit.prevent="addSearch()" class="border-top pt-3">
+                <h4 class="h6 mb-3">Add a saved search</h4>
+                <div class="row g-2">
+                  <div class="col-sm-4">
+                    <label class="form-label small fw-semibold" for="saveLabel">Label <span class="text-secondary fw-normal">(optional)</span></label>
+                    <input id="saveLabel" class="form-control" type="text" maxlength="60" placeholder="Weekend loop" x-model.trim="saveForm.label">
+                  </div>
+                  <div class="col-6 col-sm-3">
+                    <label class="form-label small fw-semibold" for="saveZip">ZIP</label>
+                    <input id="saveZip" class="form-control" type="text" inputmode="numeric" maxlength="5" placeholder="90210" x-model.trim="saveForm.zip">
+                  </div>
+                  <div class="col-6 col-sm-3">
+                    <label class="form-label small fw-semibold" for="saveMiles">Miles</label>
+                    <select id="saveMiles" class="form-select" x-model.number="saveForm.miles">
+                      <option :value="10">10</option><option :value="25">25</option><option :value="50">50</option><option :value="100">100</option><option :value="250">250</option><option :value="500">500</option>
+                    </select>
+                  </div>
+                  <div class="col-sm-2 d-grid align-self-end">
+                    <button class="btn btn-tomato" type="submit" :disabled="searchBusy" x-text="searchBusy ? 'Saving…' : 'Save'"></button>
+                  </div>
+                </div>
+                <div class="form-check mt-2">
+                  <input id="saveEmail" class="form-check-input" type="checkbox" x-model="saveForm.email_alerts" :disabled="!(me && me.user.pro)">
+                  <label class="form-check-label small" for="saveEmail">Also send email alerts for this search <span class="badge badge-pro ms-1">Pro</span></label>
+                </div>
+                <div class="alert py-2 small mt-2 mb-0" :class="searchMessage.type === 'error' ? 'alert-danger' : 'alert-success'" x-show="searchMessage.text" x-text="searchMessage.text"></div>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-lg-5 d-grid gap-4 align-content-start">
+            <div class="panel panel-pad">
+              <div class="kicker text-uppercase small fw-bold text-secondary mb-1">Notifications</div>
+              <h3 class="h5">Web push</h3>
+              <p class="small text-secondary">Get a browser notification when new flea markets land inside one of your saved searches. Works on desktop and installed mobile browsers.</p>
+              <div class="small mb-2"><span class="badge badge-soft me-1" x-text="pushSubscriptions + ' device' + (pushSubscriptions === 1 ? '' : 's') + ' subscribed'"></span> <span class="badge" :class="me && me.config_flags.push ? 'text-bg-success' : 'text-bg-secondary'" x-text="me && me.config_flags.push ? 'Push ready' : 'Push not configured'"></span></div>
+              <div class="d-grid gap-2">
+                <button class="btn btn-ink" type="button" @click="enablePush()" :disabled="pushBusy || !pushSupported" x-text="pushBusy ? 'Talking to your browser…' : 'Enable web push on this device'"></button>
+                <button class="btn btn-outline-ink" type="button" @click="testPush()" :disabled="pushBusy || pushSubscriptions === 0">Send test push</button>
+              </div>
+              <div class="alert py-2 small mt-2 mb-0" :class="pushMessage.type === 'error' ? 'alert-danger' : 'alert-success'" x-show="pushMessage.text" x-text="pushMessage.text"></div>
+              <div class="small text-secondary mt-2" x-show="!pushSupported">This browser does not support Web Push (or you are on an insecure connection).</div>
+            </div>
+
+            <div class="panel panel-pad">
+              <div class="kicker text-uppercase small fw-bold text-secondary mb-1">Membership</div>
+              <h3 class="h5" x-text="me && me.user.pro ? 'Pro is active' : 'Go Pro for email alerts'"></h3>
+              <p class="small text-secondary" x-show="me && me.user.pro">Your Pro membership is active through <strong x-text="me ? formatDate(me.user.pro_until) : ''"></strong>. Email alerts are available on every saved search.</p>
+              <p class="small text-secondary" x-show="!(me && me.user.pro)">Unlock up to 10 saved searches and optional email alerts for <strong x-text="me ? '$' + me.pro_price_usd + '/year' : '$9/year'"></strong>, paid in Bitcoin via BTCPay Server.</p>
+              <div class="d-grid">
+                <button class="btn btn-tomato" type="button" x-show="!(me && me.user.pro)" @click="startCheckout()" :disabled="proBusy" x-text="proBusy ? 'Opening BTCPay…' : 'Upgrade with Bitcoin'"></button>
+                <a class="btn btn-outline-ink" href="#pro" @click.prevent="scrollToId('pro')" x-show="me && me.user.pro">See what's included</a>
+              </div>
+              <div class="alert py-2 small mt-2 mb-0" :class="proMessage.type === 'error' ? 'alert-danger' : 'alert-success'" x-show="proMessage.text" x-text="proMessage.text"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="py-5" id="pro">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Simple pricing</div>
+            <h2>Free to hunt. Pro for the head start.</h2>
+          </div>
+        </div>
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-5">
+            <div class="panel panel-pad h-100">
+              <div class="text-uppercase small fw-bold text-secondary">Free forever</div>
+              <div class="pro-price text-dark mt-2">$0</div>
+              <p class="text-secondary mt-2">Everything you need to find a flea market this weekend.</p>
+              <ul class="pro-list text-dark">
+                <li>Unlimited ZIP + mile radius searches</li>
+                <li>RSS 2.0 feed for any search</li>
+                <li>2 saved searches with private RSS URLs</li>
+                <li>Web push alerts on every saved search</li>
+                <li>Passkey account — no passwords</li>
+              </ul>
+              <a class="btn btn-outline-ink mt-4" href="#find" @click.prevent="scrollToId('find')">Start searching</a>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="pro-panel h-100 p-4 p-md-5">
+              <div class="position-relative" style="z-index:1">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+                  <div>
+                    <div class="text-uppercase small fw-bold" style="color:var(--fmf-mustard);letter-spacing:.13em">Flea Market Finder Pro</div>
+                    <div class="d-flex align-items-baseline gap-2 mt-2">
+                      <span class="pro-price" x-text="'$' + proPrice"></span>
+                      <span class="text-white-50">/ year</span>
+                    </div>
+                    <div class="small text-white-50">Billed once a year · paid in Bitcoin via BTCPay Server</div>
+                  </div>
+                  <span class="badge badge-pro px-3 py-2">Best for road-trippers</span>
+                </div>
+                <ul class="pro-list">
+                  <li>Up to 10 saved searches across the country</li>
+                  <li>Optional email alerts on any saved search</li>
+                  <li>Everything in Free: RSS, web push, passkey account</li>
+                  <li>Instant activation when your Bitcoin payment settles</li>
+                </ul>
+                <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
+                  <button class="btn btn-tomato btn-lg" type="button" x-show="!(me && me.user.pro)" @click="startCheckout()" :disabled="proBusy" x-text="proBusy ? 'Opening BTCPay…' : 'Get Pro with Bitcoin'"></button>
+                  <span class="badge text-bg-success px-3 py-2" x-show="me && me.user.pro">Pro active — thank you!</span>
+                  <a class="link-light small" href="/llms.txt" target="_blank" rel="noopener">How Pro works (llms.txt) ↗</a>
+                </div>
+                <div class="alert alert-warning py-2 small mt-3 mb-0" x-show="!me" role="alert">Create a free passkey account first — then the Bitcoin checkout button will open your BTCPay invoice.</div>
+                <div class="alert py-2 small mt-3 mb-0" :class="proMessage.type === 'error' ? 'alert-danger' : 'alert-success'" x-show="proMessage.text" x-text="proMessage.text"></div>
+                <p class="small text-white-50 mt-3 mb-0">Checkout is provided by <a class="link-light" href="https://btcpayserver.grimtech.net" target="_blank" rel="noopener">btcpayserver.grimtech.net</a>. You will be redirected back here after paying; Pro activates only after the invoice settles.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <div class="footer-title fs-4 mb-2"><span class="brand-mark me-2" aria-hidden="true">F</span>Flea Market Finder</div>
+          <p class="small mb-0" style="max-width:32rem">A small, fast directory for flea markets, swap meets and second-hand markets across the United States. Search by ZIP, take the RSS feed, get pinged when new spots turn up.</p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="footer-title mb-2">Explore</div>
+          <ul class="list-unstyled small d-grid gap-2 mb-0">
+            <li><a href="#find" @click.prevent="scrollToId('find')">Find flea markets</a></li>
+            <li><a href="/rss?zip=90210&amp;miles=25">Sample RSS feed</a></li>
+            <li><a href="/status">HTML status page</a></li>
+            <li><a href="/metrics">Prometheus metrics</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-4">
+          <div class="footer-title mb-2">For humans &amp; agents</div>
+          <ul class="list-unstyled small d-grid gap-2 mb-0">
+            <li><a href="/llms.txt">llms.txt — service guide for all users</a></li>
+            <li><a href="/healthz">Health check JSON</a></li>
+            <li><a href="/admin">Admin dashboard</a> <span class="text-white-50">(passkey protected)</span></li>
+            <li><span class="text-white-50">MCP event server: <code class="text-white-50">POST /mcp</code></span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-note d-flex flex-wrap justify-content-between gap-2">
+        <span>© <span x-text="new Date().getFullYear()"></span> Flea Market Finder · grimtech.net</span>
+        <span>Market data © OpenStreetMap contributors (ODbL). Always call ahead before you drive.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-stack" aria-live="polite" aria-atomic="true">
+    <template x-for="t in toasts" :key="t.id">
+      <div class="toast-card" :class="t.type === 'error' ? 'error' : ''" x-text="t.text"></div>
+    </template>
+  </div>
+</body>
+</html>

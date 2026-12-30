@@ -1,0 +1,8142 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.5.0",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-30T01:26:06Z",
+    "timestamp_areas_base": "2026-12-30T01:26:06Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 552255010,
+  "lat": 40.7031022,
+  "lon": -73.9878619,
+  "tags": {
+    "addr:housenumber": "80",
+    "addr:street": "Pearl Street",
+    "alt_name": "Dumbo Flea Market",
+    "amenity": "marketplace",
+    "branch": "Dumbo",
+    "check_date": "2026-08-29",
+    "name": "Brooklyn Flea",
+    "opening_hours": "Mo-Fr off; Sa-Su 10:00-17:00",
+    "website": "https://www.brooklynflea.com/dumboflea"
+  }
+},
+{
+  "type": "node",
+  "id": 597068631,
+  "lat": 32.6561717,
+  "lon": -117.0943881,
+  "tags": {
+    "addr:city": "National City",
+    "addr:country": "US",
+    "addr:housenumber": "3200",
+    "addr:postcode": "91950",
+    "addr:state": "CA",
+    "addr:street": "D Avenue",
+    "amenity": "marketplace",
+    "name": "National City Swap Meet",
+    "opening_hours": "Sa,Su 07:00-15:00",
+    "source": "SanGIS Addresses Public Domain (http://www.sangis.org/)",
+    "website": "http://www.nationalcityswapmeet.net"
+  }
+},
+{
+  "type": "node",
+  "id": 787698703,
+  "lat": 30.6985162,
+  "lon": -88.2266101,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 828195333,
+  "lat": 28.0337300,
+  "lon": -82.4016830,
+  "tags": {
+    "bus": "yes",
+    "gtfs_id": "5506",
+    "gtfs_stop_code": "5506",
+    "highway": "bus_stop",
+    "name": "50th Street @ Busch Flea Market",
+    "ntd_id": "4041",
+    "operator": "Hillsborough Area Regional Transit",
+    "public_transport": "platform",
+    "route_ref": "39",
+    "source": "GO_Sync"
+  }
+},
+{
+  "type": "node",
+  "id": 828425301,
+  "lat": 37.8538557,
+  "lon": -122.2703459,
+  "tags": {
+    "addr:street": "1937 Ashby",
+    "alt_name": "Ashby Flee Market",
+    "amenity": "marketplace",
+    "contact:facebook": "https://m.facebook.com/TheBerkeleyFleaMarket/",
+    "contact:instagram": "https://www.instagram.com/berkeleyfleamarket_/",
+    "name": "Berkeley Flea Market",
+    "opening_hours": "Sa, Su 09:00-16:00",
+    "phone": "+1-510-644-0744",
+    "website": "https://berkeleyfleamarket.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 852642319,
+  "lat": 34.1519283,
+  "lon": -83.6572711,
+  "tags": {
+    "name": "Pendergrass Flea Market",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 865307123,
+  "lat": 39.0508059,
+  "lon": -94.5962970,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "burger",
+    "name": "Westport Flea Market Bar & Grill",
+    "source": "USGS aerial 2008"
+  }
+},
+{
+  "type": "node",
+  "id": 1041541947,
+  "lat": 28.4646028,
+  "lon": -80.7643895,
+  "tags": {
+    "bus": "yes",
+    "gtfs_id": "10727",
+    "highway": "bus_stop",
+    "name": "North Cocoa Boulevard @ Space Coast Flea Market",
+    "ntd_id": "4063",
+    "operator": "Space Coast Area Transit",
+    "public_transport": "platform",
+    "route_ref": "1"
+  }
+},
+{
+  "type": "node",
+  "id": 1041542972,
+  "lat": 28.4648331,
+  "lon": -80.7647578,
+  "tags": {
+    "bus": "yes",
+    "gtfs_id": "11258",
+    "highway": "bus_stop",
+    "name": "North Cocoa Boulevard @ Space Coast Flea Market",
+    "ntd_id": "4063",
+    "operator": "Space Coast Area Transit",
+    "public_transport": "platform",
+    "route_ref": "1"
+  }
+},
+{
+  "type": "node",
+  "id": 1595603085,
+  "lat": 36.7030171,
+  "lon": -110.2428939,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Swap meet (Wednesdays)"
+  }
+},
+{
+  "type": "node",
+  "id": 1619663214,
+  "lat": 33.6877940,
+  "lon": -116.1828782,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Coachella Indoor Swapmeet"
+  }
+},
+{
+  "type": "node",
+  "id": 1834862143,
+  "lat": 28.0358389,
+  "lon": -82.6495963,
+  "tags": {
+    "name": "Oldsmar Flea Market",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 1843383851,
+  "lat": 37.7940769,
+  "lon": -122.2631891,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Laney College Flea Market",
+    "opening_hours": "Su 07:30-16:00",
+    "shop": "flea_market"
+  }
+},
+{
+  "type": "node",
+  "id": 1867692371,
+  "lat": 36.4296096,
+  "lon": -84.9301411,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Mountain Top Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 1901656099,
+  "lat": 33.4926579,
+  "lon": -81.2653890,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Springfield Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 1910869697,
+  "lat": 30.4746720,
+  "lon": -87.7072176,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Summerdale Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 1923062377,
+  "lat": 35.0775406,
+  "lon": -106.5780669,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "The Other Indoor Flea Market",
+    "note": "formerly Walgreen's",
+    "source": "site_visit"
+  }
+},
+{
+  "type": "node",
+  "id": 1924784930,
+  "lat": 29.4905916,
+  "lon": -82.8644475,
+  "tags": {
+    "addr:city": "Chiefland",
+    "addr:full": "316 NW 11th Ave",
+    "addr:housenumber": "316",
+    "addr:postcode": "32626",
+    "addr:state": "FL",
+    "addr:street": "Northwest 11th Avenue",
+    "amenity": "marketplace",
+    "name": "Chiefland Farmers Flea Market",
+    "phone": "+1-352-493-2022"
+  }
+},
+{
+  "type": "node",
+  "id": 1933971744,
+  "lat": 29.6206550,
+  "lon": -82.6571372,
+  "tags": {
+    "addr:city": "Newberry",
+    "addr:housenumber": "8029",
+    "addr:postcode": "32669",
+    "addr:state": "FL",
+    "addr:street": "SE 90th Ave",
+    "amenity": "marketplace",
+    "name": "Weeks Flea Market",
+    "note": "street number extrapolated because county has not assigned an actual number for this POI, due to historical reasons",
+    "second_hand": "only"
+  }
+},
+{
+  "type": "node",
+  "id": 2077346118,
+  "lat": 36.5033954,
+  "lon": -79.7421089,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Eden Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 2088081983,
+  "lat": 39.9910772,
+  "lon": -105.0893484,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Lafayette Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 2112856947,
+  "lat": 44.9409973,
+  "lon": -123.0390218,
+  "tags": {
+    "addr:housenumber": "170",
+    "addr:street": "Liberty Street Northeast",
+    "disused:shop": "second_hand",
+    "name": "The French Unicorn - Flea Market",
+    "website": "https://www.facebook.com/TheFrenchUnicorn?rf=185690248119931"
+  }
+},
+{
+  "type": "node",
+  "id": 2124701996,
+  "lat": 35.7748861,
+  "lon": -80.1130977,
+  "tags": {
+    "addr:city": "Thomasville",
+    "addr:country": "US",
+    "addr:housenumber": "8090",
+    "addr:state": "NC",
+    "addr:street": "US 64 East",
+    "amenity": "marketplace",
+    "contact:website": "https://www.facebook.com/pages/First-Choice-Fleamarket/399235986789575",
+    "name": "First Choice Flea Market",
+    "opening_hours": "Fr-Sa 04:00-17:00"
+  }
+},
+{
+  "type": "node",
+  "id": 2152742757,
+  "lat": 33.0177117,
+  "lon": -87.5992409,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Moundville Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 2404143869,
+  "lat": 33.9972028,
+  "lon": -88.6216273,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "41 Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 2408066843,
+  "lat": 42.0397977,
+  "lon": -74.1177669,
+  "tags": {
+    "alt_name": "Woodstock Flea Market",
+    "amenity": "marketplace",
+    "marketplace:type": "mixed",
+    "name": "Mowers Flea Market",
+    "opening_hours": "Sa,Su 08:00-17:00",
+    "website": "https://www.mowerssaturdayfleamarket.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 2507839377,
+  "lat": 44.2487278,
+  "lon": -72.5616386,
+  "tags": {
+    "addr:city": "Montpelier",
+    "addr:housenumber": "141",
+    "addr:postcode": "05602",
+    "addr:street": "River Street",
+    "name": "Indoor Flea Market",
+    "shop": "variety_store"
+  }
+},
+{
+  "type": "node",
+  "id": 2575269887,
+  "lat": 41.2408379,
+  "lon": -81.3390547,
+  "tags": {
+    "addr:city": "Streetsboro",
+    "addr:housename": "Flea Market",
+    "addr:housenumber": "1513",
+    "addr:postcode": "44241",
+    "addr:street": "Streetsboro Road",
+    "amenity": "marketplace",
+    "name": "Streetsboro Flea Market",
+    "phone": "+1-330-422-1380"
+  }
+},
+{
+  "type": "node",
+  "id": 2596222234,
+  "lat": 36.0894768,
+  "lon": -96.0574818,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Swick's Auction, Swick's Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 2606136703,
+  "lat": 27.8683770,
+  "lon": -82.6993740,
+  "tags": {
+    "addr:city": "Pinellas Park",
+    "addr:street": "49th Street",
+    "name": "49er Flea Market",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 2622553422,
+  "lat": 36.0475221,
+  "lon": -94.1663464,
+  "tags": {
+    "addr:city": "Fayetteville",
+    "addr:housename": "Southtown Flea Market",
+    "addr:housenumber": "1585",
+    "addr:postcode": "72701",
+    "addr:state": "AR",
+    "addr:street": "South West Avenue",
+    "contact:facebook": "southtownfleamarket",
+    "name": "SouthTown Flea Market",
+    "opening_hours": "Mo-Sa 10:00-18:00; Su closed",
+    "phone": "+1-479-582-9090",
+    "source": "http://www.southtownfleamarket.com",
+    "website": "http://www.southtownfleamarket.com"
+  }
+},
+{
+  "type": "node",
+  "id": 2702270063,
+  "lat": 36.6465768,
+  "lon": -93.2876665,
+  "tags": {
+    "name": "RZ's Antiques & Flea Market",
+    "shop": "antiques",
+    "source": "Bing"
+  }
+},
+{
+  "type": "node",
+  "id": 2732376190,
+  "lat": 33.6551344,
+  "lon": -78.9339572,
+  "tags": {
+    "name": "Myrtle Beach Flea Market",
+    "shop": "variety_store"
+  }
+},
+{
+  "type": "node",
+  "id": 3316151466,
+  "lat": 34.1352738,
+  "lon": -116.3171738,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Joshua Tree Fleamarket"
+  }
+},
+{
+  "type": "node",
+  "id": 3344635383,
+  "lat": 41.6743183,
+  "lon": -74.8145206,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Flea Market",
+    "opening_hours": "unknown \"seasonal, weekend hours\""
+  }
+},
+{
+  "type": "node",
+  "id": 3534309216,
+  "lat": 39.7301789,
+  "lon": -105.0248753,
+  "tags": {
+    "addr:city": "Denver",
+    "addr:housenumber": "830",
+    "addr:postcode": "80204",
+    "addr:state": "CO",
+    "addr:street": "Federal Boulevard",
+    "name": "Federal Indoor Flea Market",
+    "shop": "clothes"
+  }
+},
+{
+  "type": "node",
+  "id": 3717521688,
+  "lat": 33.7930960,
+  "lon": -84.6802966,
+  "tags": {
+    "addr:city": "Lithia Springs",
+    "addr:housenumber": "11001",
+    "addr:postcode": "30122",
+    "addr:state": "GA",
+    "addr:street": "Veterans Memorial Highway",
+    "amenity": "marketplace",
+    "name": "Bill's Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 4008434447,
+  "lat": 38.3774244,
+  "lon": -81.5676816,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Capitol Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 4062458383,
+  "lat": 46.1047402,
+  "lon": -123.2034238,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Pam's Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 4098958389,
+  "lat": 35.2201555,
+  "lon": -114.1645462,
+  "tags": {
+    "name": "Bucky's Swap Meet",
+    "shop": "gift"
+  }
+},
+{
+  "type": "node",
+  "id": 4187576126,
+  "lat": 40.7476420,
+  "lon": -73.9546555,
+  "tags": {
+    "addr:city": "Long Island City",
+    "addr:housenumber": "5-25",
+    "addr:postcode": "11101",
+    "addr:state": "NY",
+    "addr:street": "46th Avenue",
+    "amenity": "marketplace",
+    "contact:website": "http://licflea.com/",
+    "name": "LIC Flea & Food",
+    "opening_hours": "Apr-Oct Sa-Su 11:00-18:00",
+    "website": "https://www.licflea.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 4211932589,
+  "lat": 21.3716203,
+  "lon": -157.9296588,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Aloha Stadium Swap Meet",
+    "name:en": "Aloha Stadium Swap Meet",
+    "name:zh": "跳蚤市場"
+  }
+},
+{
+  "type": "node",
+  "id": 4215380157,
+  "lat": 38.5124905,
+  "lon": -119.4686436,
+  "tags": {
+    "name": "Walker Flea Market",
+    "shop": "gift"
+  }
+},
+{
+  "type": "node",
+  "id": 4217759040,
+  "lat": 40.5707353,
+  "lon": -78.1355344,
+  "tags": {
+    "addr:housenumber": "4598",
+    "addr:postcode": "16611",
+    "addr:street": "William Penn Highway",
+    "amenity": "marketplace",
+    "contact:facebook": "WaterStreetFleaMKT",
+    "name": "Water Street Flea Market",
+    "opening_hours": "Sa-Su 08:00-14:00",
+    "phone": "+1-814-251-2404"
+  }
+},
+{
+  "type": "node",
+  "id": 4237990573,
+  "lat": 30.2826109,
+  "lon": -82.9497972,
+  "tags": {
+    "amenity": "marketplace",
+    "description": "Auctions Friday night starting @ 7pm",
+    "name": "Live Oak Flea Market",
+    "opening_hours": "Fr-Su 08:00-17:00"
+  }
+},
+{
+  "type": "node",
+  "id": 4238105015,
+  "lat": 30.1755152,
+  "lon": -82.6709424,
+  "tags": {
+    "name": "Lake City Fairgrounds / Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 4307308992,
+  "lat": 40.7567609,
+  "lon": -73.9945607,
+  "tags": {
+    "name": "Hell's Kitchen Flea Market",
+    "opening_hours": "Sa-Su 09:00-17:00",
+    "shop": "clothes"
+  }
+},
+{
+  "type": "node",
+  "id": 4327582289,
+  "lat": 40.7565959,
+  "lon": -73.9941990,
+  "tags": {
+    "addr:city": "New York",
+    "addr:housenumber": "519",
+    "addr:postcode": "10018",
+    "addr:state": "NY",
+    "addr:street": "9th Avenue",
+    "amenity": "marketplace",
+    "name": "Hell's Kitchen Flea Market",
+    "name:es": "Mercado de las pulgas",
+    "opening_hours": "Sa-Su 09:00-17:00"
+  }
+},
+{
+  "type": "node",
+  "id": 4333608787,
+  "lat": 36.3521265,
+  "lon": -84.1558380,
+  "tags": {
+    "name": "La Follette Indoor Flea Market",
+    "shop": "variety_store"
+  }
+},
+{
+  "type": "node",
+  "id": 4347374127,
+  "lat": 41.5283782,
+  "lon": -73.2007354,
+  "tags": {
+    "addr:city": "Woodbury",
+    "addr:housenumber": "25",
+    "addr:postcode": "06798",
+    "addr:state": "CT",
+    "addr:street": "Sherman Hill Road",
+    "amenity": "marketplace",
+    "name": "Woodbury Flea Market",
+    "opening_hours": "Su 09:00-13:00"
+  }
+},
+{
+  "type": "node",
+  "id": 4362160392,
+  "lat": 39.4445779,
+  "lon": -75.0432078,
+  "tags": {
+    "amenity": "community_centre",
+    "name": "Flea Market",
+    "name:en": "Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 4469374164,
+  "lat": 41.6627701,
+  "lon": -81.4482813,
+  "tags": {
+    "name": "Flea Market",
+    "shop": "flea_market"
+  }
+},
+{
+  "type": "node",
+  "id": 4496954136,
+  "lat": 20.8923094,
+  "lon": -156.4775250,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Maui Swap Meet"
+  }
+},
+{
+  "type": "node",
+  "id": 4526851087,
+  "lat": 38.2083525,
+  "lon": -85.3431543,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 4544783574,
+  "lat": 36.0765640,
+  "lon": -79.2205361,
+  "tags": {
+    "addr:housenumber": "529",
+    "addr:postcode": "27302",
+    "addr:street": "Buckhorn Road",
+    "amenity": "marketplace",
+    "name": "Mebane Flea Market",
+    "opening_hours": "Sa-Su 06:00-15:00"
+  }
+},
+{
+  "type": "node",
+  "id": 4563608271,
+  "lat": 42.0534145,
+  "lon": -88.2962413,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Fox Valley Flea Market",
+    "opening_hours": "Fr 11:00-19:00; Sa 09:00-19:00; Su 09:00-18:00",
+    "shop": "flea_market"
+  }
+},
+{
+  "type": "node",
+  "id": 4567912372,
+  "lat": 32.4377122,
+  "lon": -87.0202082,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Treasure Box Indoor Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 4569662167,
+  "lat": 32.3984415,
+  "lon": -86.9912588,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Selma Outdoor Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 4573797642,
+  "lat": 32.4299841,
+  "lon": -87.0190854,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "June Bug Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 4633736143,
+  "lat": 28.8760454,
+  "lon": -81.6984161,
+  "tags": {
+    "name": "Lake County Farmers' And Flea Market",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 4635176690,
+  "lat": 37.8050956,
+  "lon": -90.4485622,
+  "tags": {
+    "addr:housenumber": "4335",
+    "addr:postcode": "63640",
+    "addr:street": "Showplace Drive",
+    "name": "Old Time Flea Market",
+    "name:en": "Old Time Flea Market",
+    "opening_hours": "Mo-Su 10:00-18:00",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 4795889025,
+  "lat": 40.7198823,
+  "lon": -73.9613000,
+  "tags": {
+    "name": "Flea Market",
+    "name:en": "Flea Market",
+    "opening_hours": "Fr-Su 11:00-19:00",
+    "shop": "gift"
+  }
+},
+{
+  "type": "node",
+  "id": 4852225339,
+  "lat": 33.4204790,
+  "lon": -81.9915894,
+  "tags": {
+    "addr:city": "Augusta",
+    "addr:housenumber": "1562",
+    "addr:postcode": "30906",
+    "addr:state": "GA",
+    "addr:street": "Doug Barnard Parkway",
+    "amenity": "marketplace",
+    "name": "South Augusta Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 4873155432,
+  "lat": 40.3284934,
+  "lon": -75.8758709,
+  "tags": {
+    "addr:housenumber": "2992",
+    "addr:state": "PA",
+    "addr:street": "St Lawrence Avenue",
+    "check_date": "2023-03-23",
+    "disused:amenity": "marketplace",
+    "name": "Indoor Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 4886409422,
+  "lat": 40.0873028,
+  "lon": -76.1875786,
+  "tags": {
+    "addr:city": "Leola",
+    "addr:housenumber": "48",
+    "addr:state": "PA",
+    "addr:street": "West Main Street",
+    "check_date": "2025-11-14",
+    "contact:facebook": "https://www.facebook.com/Leolafleamarket",
+    "contact:phone": "+1 717-490-2715",
+    "email": "leolafleamarket@comcast.net",
+    "name": "Leola Flea Market",
+    "name:en": "Leola Flea Market",
+    "opening_hours": "Mo-We off; Th-Sa 10:00-16:00; Su 10:00-14:00",
+    "shop": "clothes"
+  }
+},
+{
+  "type": "node",
+  "id": 5016404328,
+  "lat": 40.7436928,
+  "lon": -73.9903215,
+  "tags": {
+    "name": "Chelsea Flea Market",
+    "name:de": "Chelsea Flea Market",
+    "name:en": "Chelsea Flea Market",
+    "opening_hours": "Sa-Su 08:00-17:00",
+    "tourism": "attraction",
+    "website": "https://findthemarkets.com/flea/chelsea-flea-market/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5060520491,
+  "lat": 32.5766180,
+  "lon": -117.0875091,
+  "tags": {
+    "addr:city": "San Diego",
+    "addr:housenumber": "2170",
+    "addr:postcode": "92154",
+    "addr:state": "CA",
+    "addr:street": "Coronado Avenue",
+    "amenity": "marketplace",
+    "name": "Coronado Swap Meet",
+    "opening_hours": "We,Sa,Su 06:00-14:00",
+    "website": "https://southbaydrivein.com/swapmeet/"
+  }
+},
+{
+  "type": "node",
+  "id": 5066242136,
+  "lat": 28.1151529,
+  "lon": -80.7079349,
+  "tags": {
+    "addr:city": "Melbourne",
+    "addr:housenumber": "4835",
+    "addr:postcode": "32934",
+    "addr:state": "FL",
+    "addr:street": "West Eau Gallie Road",
+    "amenity": "marketplace",
+    "name": "Renningers Flea and Farmers Market",
+    "operator": "Renningers"
+  }
+},
+{
+  "type": "node",
+  "id": 5084582027,
+  "lat": 32.3264900,
+  "lon": -109.4892941,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Bowie Community Swap Meet",
+    "opening_hours": "Sa 09:00-12:00"
+  }
+},
+{
+  "type": "node",
+  "id": 5089457422,
+  "lat": 35.4551439,
+  "lon": -83.0503428,
+  "tags": {
+    "name": "Antique Flea market",
+    "name:en": "Antique Flea market",
+    "shop": "department_store"
+  }
+},
+{
+  "type": "node",
+  "id": 5294776770,
+  "lat": 42.3978802,
+  "lon": -71.1239366,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Somerville Flea",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5329142586,
+  "lat": 26.2741356,
+  "lon": -80.1622759,
+  "tags": {
+    "bus": "yes",
+    "gtfs:stop_id": "4840",
+    "highway": "bus_stop",
+    "name": "Sample Road/Northwest 27th Avenue - (Festival Flea Market)",
+    "network": "BCT",
+    "network:wikidata": "Q4975895",
+    "operator": "Broward County Commission",
+    "operator:wikidata": "Q494624",
+    "public_transport": "platform",
+    "ref": "4840",
+    "route_ref": "34",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5416754908,
+  "lat": 24.6683454,
+  "lon": -81.3589807,
+  "tags": {
+    "addr:street": "30250 Overseas Hwy, Big Pine Key, FL 33043, USA",
+    "amenity": "marketplace",
+    "name": "Big Pine Flea Market",
+    "opening_hours": "Sa, Su 08:00-14:00",
+    "website": "https://www.bigpinefleamarket.com"
+  }
+},
+{
+  "type": "node",
+  "id": 5437174717,
+  "lat": 29.8876863,
+  "lon": -95.3941077,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Sinta Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 5437174966,
+  "lat": 29.8851200,
+  "lon": -95.3934402,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Lucky Land Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 5437323265,
+  "lat": 29.8861502,
+  "lon": -95.3932209,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Sunny Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 5437323266,
+  "lat": 29.8870351,
+  "lon": -95.3932411,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "De Buey y Vacas Taquerías Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 5437323309,
+  "lat": 29.9133575,
+  "lon": -95.4040495,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Cheng's Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 5658877688,
+  "lat": 40.6716239,
+  "lon": -73.9778724,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "P.S. 321 Flea Market",
+    "opening_hours": "Sa,Su 09:00-17:00",
+    "operator": "Marketplace Mogul",
+    "phone": "+1-917-933-5050"
+  }
+},
+{
+  "type": "node",
+  "id": 5665036121,
+  "lat": 41.0433888,
+  "lon": -80.4245579,
+  "tags": {
+    "leisure": "park",
+    "name": "Michaelangelo's Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 5712092874,
+  "lat": 33.8148737,
+  "lon": -86.8270528,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Warrior Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 5735955091,
+  "lat": 35.2972571,
+  "lon": -81.0152377,
+  "tags": {
+    "name": "Indoor Flea Market",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 5768945046,
+  "lat": 38.9291887,
+  "lon": -84.6278619,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Richwood Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 5825587369,
+  "lat": 41.5049927,
+  "lon": -75.5783921,
+  "tags": {
+    "addr:city": "Eynon",
+    "addr:housenumber": "600",
+    "addr:state": "PA",
+    "addr:street": "Scranton Carbondale Highway",
+    "name": "Sugerman's Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 6027254485,
+  "lat": 28.4883692,
+  "lon": -81.3973144,
+  "tags": {
+    "name": "OBT Flea Market",
+    "shop": "variety_store"
+  }
+},
+{
+  "type": "node",
+  "id": 6027300187,
+  "lat": 28.3351544,
+  "lon": -81.5009959,
+  "tags": {
+    "name": "Main Gate Flea Market",
+    "shop": "variety_store"
+  }
+},
+{
+  "type": "node",
+  "id": 6152737398,
+  "lat": 38.6582886,
+  "lon": -90.0914244,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Fairmont Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 6177776047,
+  "lat": 41.5621730,
+  "lon": -72.5556002,
+  "tags": {
+    "name": "Cobalt Flea Market",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 6366506453,
+  "lat": 48.2400489,
+  "lon": -122.4163837,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Spare Room Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 6441630298,
+  "lat": 35.9115733,
+  "lon": -80.0602958,
+  "tags": {
+    "name": "Looks Flea Market & Variety",
+    "shop": "variety_store"
+  }
+},
+{
+  "type": "node",
+  "id": 6489529641,
+  "lat": 41.0950989,
+  "lon": -75.5931745,
+  "tags": {
+    "addr:city": "Blakeslee",
+    "addr:housenumber": "5684",
+    "addr:postcode": "18610",
+    "addr:state": "PA",
+    "addr:street": "PA 115",
+    "amenity": "marketplace",
+    "name": "Blakeslee Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 6520192298,
+  "lat": 37.4975999,
+  "lon": -77.5349252,
+  "tags": {
+    "name": "RVA Flea Market",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 6596528312,
+  "lat": 35.1073075,
+  "lon": -92.4418993,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Junktion Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 6765280646,
+  "lat": 39.4204677,
+  "lon": -76.3759047,
+  "tags": {
+    "addr:city": "Joppa",
+    "addr:housenumber": "12420",
+    "addr:postcode": "21085",
+    "addr:state": "MD",
+    "addr:street": "Pulaski Highway",
+    "amenity": "marketplace",
+    "facebook": "@PulaskiFleaMarket",
+    "name": "Pulaski Flea Market",
+    "note": "seems to be a shared flea market / bingo hall",
+    "phone": "+1-410-679-3206"
+  }
+},
+{
+  "type": "node",
+  "id": 6833463782,
+  "lat": 31.3341960,
+  "lon": -92.3907073,
+  "tags": {
+    "addr:city": "Pineville",
+    "addr:housenumber": "3231",
+    "addr:postcode": "71360",
+    "addr:state": "LA",
+    "addr:street": "Highway 28E",
+    "name": "Trinkets & Treasures (Flea Market)",
+    "opening_hours": "Tu-Fr 10:00-18:00; Sa 10:00-16:00",
+    "operator": "Kristi Larray",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "second_hand": "yes",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 6901210572,
+  "lat": 30.8932097,
+  "lon": -88.6144318,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Guy's and Gal's Fleamarket"
+  }
+},
+{
+  "type": "node",
+  "id": 7013565544,
+  "lat": 40.3948876,
+  "lon": -104.6907023,
+  "tags": {
+    "addr:city": "Garden City",
+    "addr:housenumber": "2626",
+    "addr:postcode": "80631",
+    "addr:state": "CO",
+    "addr:street": "8th Avenue",
+    "name": "Garden City Flea Market",
+    "opening_hours": "Mo-Su 10:00-18:00",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 7131844173,
+  "lat": 39.2839977,
+  "lon": -76.4951490,
+  "tags": {
+    "amenity": "marketplace",
+    "building": "yes",
+    "description": "North Point Flea Market is well known by the community.",
+    "name": "Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 7158044402,
+  "lat": 35.6858256,
+  "lon": -77.9493837,
+  "tags": {
+    "addr:city": "Wilson",
+    "addr:housenumber": "3124",
+    "addr:postcode": "27893",
+    "addr:state": "NC",
+    "addr:street": "US-301",
+    "amenity": "marketplace",
+    "name": "Éxito Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 7185751447,
+  "lat": 38.0501640,
+  "lon": -97.3453433,
+  "tags": {
+    "name": "Layman's Antique Mall and Flea Market",
+    "shop": "antiques"
+  }
+},
+{
+  "type": "node",
+  "id": 7209504190,
+  "lat": 37.6536201,
+  "lon": -83.7162422,
+  "tags": {
+    "climbing": "route_bottom",
+    "climbing:bolted": "yes",
+    "climbing:bolts": "4",
+    "climbing:grade:yds_class": "5.6",
+    "climbing:length": "11",
+    "climbing:sport": "yes",
+    "name": "Swap Meet",
+    "sport": "climbing"
+  }
+},
+{
+  "type": "node",
+  "id": 7254254145,
+  "lat": 39.7935258,
+  "lon": -89.6557806,
+  "tags": {
+    "addr:city": "Springfield",
+    "addr:housenumber": "816",
+    "addr:postcode": "62704",
+    "addr:state": "IL",
+    "addr:street": "South Spring Street",
+    "name": "Flea Market To Fabulous",
+    "opening_hours": "We-Fr 10:00-17:00; Sa 10:00-16:00",
+    "phone": "+1-217-544-2322",
+    "shop": "furniture",
+    "website": "http://www.fleamarket2fab.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 7375504246,
+  "lat": 36.1043514,
+  "lon": -78.2914239,
+  "tags": {
+    "addr:city": "Louisburg",
+    "addr:housenumber": "101",
+    "addr:postcode": "27549",
+    "addr:state": "NC",
+    "addr:street": "Industrial Drive",
+    "name": "Franklin Flea Market",
+    "phone": "+1-919-340-2217",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 7490456369,
+  "lat": 30.3142918,
+  "lon": -81.7646551,
+  "tags": {
+    "addr:city": "Jacksonville",
+    "addr:housenumber": "7059",
+    "addr:postcode": "32205",
+    "addr:state": "FL",
+    "addr:street": "Ramona Boulevard",
+    "amenity": "marketplace",
+    "name": "Ramona Flea Market",
+    "opening_hours:covid19": "off",
+    "operator": "RMFM RE LLC",
+    "website": "https://www.ramonaflea.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 7515291748,
+  "lat": 40.2095003,
+  "lon": -74.7526724,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Trenton Punk Rock Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 7700916939,
+  "lat": 41.3635960,
+  "lon": -74.7073199,
+  "tags": {
+    "addr:city": "Matamoras",
+    "addr:housenumber": "1005",
+    "addr:postcode": "18336",
+    "addr:state": "PA",
+    "addr:street": "Pennsylvania Avenue",
+    "amenity": "marketplace",
+    "name": "Marie's Matamoras Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 7745488863,
+  "lat": 32.2798551,
+  "lon": -96.5294342,
+  "tags": {
+    "addr:city": "Alma",
+    "addr:housenumber": "7320",
+    "addr:postcode": "75119",
+    "addr:state": "TX",
+    "addr:street": "South Interstate 45 Service Road",
+    "addr:unit": "Entrance 1",
+    "name": "Alma Trade Center and Flea Market",
+    "shop": "variety_store"
+  }
+},
+{
+  "type": "node",
+  "id": 7745488864,
+  "lat": 32.2804334,
+  "lon": -96.5307406,
+  "tags": {
+    "addr:city": "Alma",
+    "addr:housenumber": "7250",
+    "addr:postcode": "75119",
+    "addr:state": "TX",
+    "addr:street": "South Interstate 45 Service Road",
+    "addr:unit": "Entrance 2",
+    "name": "Alma Trade Center and Flea Market",
+    "shop": "variety_store"
+  }
+},
+{
+  "type": "node",
+  "id": 7863161571,
+  "lat": 34.0223210,
+  "lon": -84.2865544,
+  "tags": {
+    "addr:city": "Roswell",
+    "addr:housenumber": "2500",
+    "addr:postcode": "30076",
+    "addr:state": "GA",
+    "addr:street": "Old Alabama Road",
+    "addr:unit": "10",
+    "name": "Prism Flea Market",
+    "operator": "Prism",
+    "shop": "charity",
+    "website": "https://www.prismga.org"
+  }
+},
+{
+  "type": "node",
+  "id": 8048823882,
+  "lat": 33.8424113,
+  "lon": -118.2877712,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Swapmeet"
+  }
+},
+{
+  "type": "node",
+  "id": 8255336539,
+  "lat": 35.2692225,
+  "lon": -78.5837903,
+  "tags": {
+    "addr:city": "Dunn",
+    "addr:housenumber": "7671",
+    "addr:postcode": "28334",
+    "addr:state": "NC",
+    "addr:street": "Plain View Highway",
+    "amenity": "marketplace",
+    "name": "Paul Mart Flea Market",
+    "phone": "+19106352420"
+  }
+},
+{
+  "type": "node",
+  "id": 8319607150,
+  "lat": 36.6608586,
+  "lon": -80.9240773,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Thompson's Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 8401149399,
+  "lat": 42.3664574,
+  "lon": -74.0836022,
+  "tags": {
+    "addr:city": "East Durham",
+    "addr:housenumber": "2195",
+    "addr:postcode": "12423",
+    "addr:state": "NY",
+    "addr:street": "Route 145",
+    "name": "The East Durham Flea Market",
+    "nysgissam:nysaddresspointid": "GREE016538",
+    "nysgissam:review": "no matching street nearby",
+    "opening_hours": "Mo,We,Fr,Su 09:00-17:00; Sa 09:00-18:00",
+    "phone": "+1-518-577-1441",
+    "shop": "antiques"
+  }
+},
+{
+  "type": "node",
+  "id": 8412213393,
+  "lat": 42.4876085,
+  "lon": -74.2787962,
+  "tags": {
+    "addr:city": "Middleburgh",
+    "addr:housenumber": "553",
+    "addr:postcode": "12122",
+    "addr:state": "NY",
+    "addr:street": "State Route 145",
+    "amenity": "marketplace",
+    "name": "Creekside Flea Market",
+    "nysgissam:nysaddresspointid": "SCHO004716"
+  }
+},
+{
+  "type": "node",
+  "id": 8462323749,
+  "lat": 39.5076566,
+  "lon": -87.3905712,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Trader Buck's Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 8641430915,
+  "lat": 28.8770415,
+  "lon": -80.8523160,
+  "tags": {
+    "addr:city": "Oak Hill",
+    "addr:housenumber": "341",
+    "addr:postcode": "32759",
+    "addr:street": "North US Highway 1",
+    "amenity": "marketplace",
+    "name": "Oak Hill Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 8676843017,
+  "lat": 28.7704188,
+  "lon": -82.5522286,
+  "tags": {
+    "name": "Howards Flea Market",
+    "shop": "convenience",
+    "website": "https://www.howardsfleamarket.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 8851467774,
+  "lat": 44.9891470,
+  "lon": -122.9898518,
+  "tags": {
+    "addr:city": "Salem",
+    "addr:housenumber": "4675",
+    "addr:postcode": "97305",
+    "addr:state": "OR",
+    "addr:street": "Portland Road Northeast",
+    "addr:unit": "150",
+    "name": "Salem Indoor Flea Market",
+    "name:es": "La Pulqa de Salem",
+    "opening_hours": "Sa-Su 10:00-19:00",
+    "shop": "mall"
+  }
+},
+{
+  "type": "node",
+  "id": 8899424422,
+  "lat": 32.7568766,
+  "lon": -117.2137644,
+  "tags": {
+    "addr:city": "San Diego",
+    "addr:housenumber": "3500",
+    "addr:postcode": "92110",
+    "addr:state": "CA",
+    "addr:street": "Sports Arena Boulevard",
+    "amenity": "marketplace",
+    "name": "Kobey's Swap Meet"
+  }
+},
+{
+  "type": "node",
+  "id": 8899424502,
+  "lat": 32.8474475,
+  "lon": -116.9582061,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Santee Swapmeet"
+  }
+},
+{
+  "type": "node",
+  "id": 8934195845,
+  "lat": 42.8757767,
+  "lon": -90.1695049,
+  "tags": {
+    "facebook": "https://www.facebook.com/MineralPointFleaMarket/",
+    "name": "Crazy Frank's Flea Market",
+    "phone": "+1-608-987-3346",
+    "second_hand": "yes",
+    "shop": "second_hand",
+    "website": "https://crazyfranks.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 8990545381,
+  "lat": 42.3804064,
+  "lon": -83.1976738,
+  "tags": {
+    "addr:city": "Detroit",
+    "addr:housenumber": "12620",
+    "addr:postcode": "48227",
+    "addr:state": "MI",
+    "addr:street": "Greenfield Road",
+    "amenity": "marketplace",
+    "name": "Greenfield Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 9029738299,
+  "lat": 33.3840846,
+  "lon": -110.7572293,
+  "tags": {
+    "amenity": "marketplace",
+    "facebook": "https://www.facebook.com/Globe-Swap-Meet-100417544849163/",
+    "name": "Globe Swap Meet",
+    "opening_hours": "Fr-Su"
+  }
+},
+{
+  "type": "node",
+  "id": 9063147277,
+  "lat": 42.1471172,
+  "lon": -74.6265108,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Magic Mile Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 9146712558,
+  "lat": 41.7080150,
+  "lon": -86.8712491,
+  "tags": {
+    "name": "A&B Auction and Flea Market",
+    "phone": "+1-219-851-3395",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 9216904032,
+  "lat": 42.2548358,
+  "lon": -83.2565544,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Taylor Town Trade Center",
+    "second_hand": "only"
+  }
+},
+{
+  "type": "node",
+  "id": 9330132253,
+  "lat": 39.4445617,
+  "lon": -75.0442540,
+  "tags": {
+    "addr:city": "Vineland",
+    "addr:housenumber": "2896",
+    "addr:postcode": "08360",
+    "addr:state": "NJ",
+    "addr:street": "South Delsea Drive",
+    "name": "Flea Market",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 9419839402,
+  "lat": 37.4843790,
+  "lon": -86.2742253,
+  "tags": {
+    "name": "Vendor's Village Flea Market",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 9421582949,
+  "lat": 38.5703583,
+  "lon": -75.5614410,
+  "tags": {
+    "addr:city": "Laurel",
+    "addr:housenumber": "10912",
+    "addr:postcode": "19956",
+    "addr:state": "DE",
+    "addr:street": "County Seat Highway",
+    "name": "The Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 9687958648,
+  "lat": 35.5415124,
+  "lon": -78.2949802,
+  "tags": {
+    "addr:city": "Selma",
+    "addr:housenumber": "1105",
+    "addr:postcode": "27576",
+    "addr:state": "NC",
+    "addr:street": "West Anderson Street",
+    "name": "Cotton Mill Flea Market",
+    "phone": "+19196317138",
+    "shop": "antiques"
+  }
+},
+{
+  "type": "node",
+  "id": 9728303945,
+  "lat": 34.9923340,
+  "lon": -81.9909040,
+  "tags": {
+    "addr:city": "Spartanburg",
+    "addr:housenumber": "8010",
+    "addr:postcode": "29303",
+    "addr:state": "SC",
+    "addr:street": "Asheville Highway",
+    "amenity": "marketplace",
+    "name": "Spartanburg Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 9791437155,
+  "lat": 26.1671068,
+  "lon": -98.0281806,
+  "tags": {
+    "addr:city": "Donna",
+    "addr:housenumber": "3210",
+    "addr:state": "TX",
+    "addr:street": "Hooks Avenue",
+    "amenity": "marketplace",
+    "name": "Don Wes Flea Market in the Rio Grande Valley",
+    "phone": "+1-956-464-3502",
+    "website": "http://donwesfleamarket.net/"
+  }
+},
+{
+  "type": "node",
+  "id": 9814640660,
+  "lat": 44.3567139,
+  "lon": -72.7951207,
+  "tags": {
+    "addr:city": "Waterbury",
+    "addr:housenumber": "1901",
+    "addr:street": "U.S. Route 2",
+    "amenity": "marketplace",
+    "name": "Waterbury Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 9902271498,
+  "lat": 44.4759209,
+  "lon": -85.9194121,
+  "tags": {
+    "addr:city": "Copemish",
+    "addr:housenumber": "18936",
+    "addr:postcode": "49625",
+    "addr:state": "MI",
+    "addr:street": "Cadillac Highway",
+    "amenity": "marketplace",
+    "name": "Copemish Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 10061824377,
+  "lat": 47.6928366,
+  "lon": -116.7811153,
+  "tags": {
+    "name": "Paris Flea Market",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 10074991157,
+  "lat": 36.4266524,
+  "lon": -77.5968675,
+  "tags": {
+    "addr:city": "Weldon",
+    "addr:housenumber": "233",
+    "addr:postcode": "27890",
+    "addr:state": "NC",
+    "addr:street": "Washington Avenue",
+    "name": "Weldon Town Center Shops & Flea Market",
+    "shop": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 10074999013,
+  "lat": 36.4267840,
+  "lon": -77.5967924,
+  "tags": {
+    "addr:city": "Weldon",
+    "addr:housenumber": "221",
+    "addr:postcode": "27890",
+    "addr:state": "NC",
+    "addr:street": "Washington Avenue",
+    "name": "Downtown Weldon Flea Market",
+    "phone": "+12525360728",
+    "shop": "charity"
+  }
+},
+{
+  "type": "node",
+  "id": 10172649478,
+  "lat": 40.7210615,
+  "lon": -73.9880156,
+  "tags": {
+    "addr:city": "New York",
+    "addr:housenumber": "159",
+    "addr:postcode": "10002",
+    "addr:state": "NY",
+    "addr:street": "Ludlow Street",
+    "amenity": "marketplace",
+    "fixme": "verify hours",
+    "name": "Ludlow Flea Market",
+    "opening_hours": "Fr-Su 11:00-19:00",
+    "website": "https://www.ludlowflea.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 10805950580,
+  "lat": 35.5060734,
+  "lon": -84.3682650,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Crossroads Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 10878486648,
+  "lat": 42.3677356,
+  "lon": -83.1370548,
+  "tags": {
+    "addr:city": "Detroit",
+    "addr:housenumber": "9689",
+    "addr:postcode": "48204",
+    "addr:state": "MI",
+    "addr:street": "Grand River Avenue",
+    "name": "Like New Flea Market",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 10929779005,
+  "lat": 34.1598085,
+  "lon": -118.1666423,
+  "tags": {
+    "addr:city": "Pasadena",
+    "addr:housenumber": "1001",
+    "addr:postcode": "91103",
+    "addr:state": "CA",
+    "addr:street": "Rose Bowl Drive",
+    "amenity": "marketplace",
+    "check_date": "2026-01-28",
+    "contact:yelp": "https://www.yelp.com/biz/rose-bowl-flea-market-pasadena",
+    "name": "Rose Bowl Flea Market",
+    "opening_hours": "Su[2] 05:00-16:30",
+    "phone": "+1 323-560-7469",
+    "street_vendor": "yes",
+    "website": "https://www.rgcshows.com/rose-bowl/"
+  }
+},
+{
+  "type": "node",
+  "id": 11047047397,
+  "lat": 36.2573018,
+  "lon": -86.6551425,
+  "tags": {
+    "addr:city": "Old Hickory",
+    "addr:housenumber": "1409",
+    "addr:postcode": "37138",
+    "addr:state": "TN",
+    "addr:street": "Robinson Road",
+    "name": "Phoenix Flea Market",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 11142405243,
+  "lat": 40.6978716,
+  "lon": -111.9348806,
+  "tags": {
+    "name": "Salt Lake Indoor Swapmeet",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 11209765823,
+  "lat": 31.5270312,
+  "lon": -97.1265782,
+  "tags": {
+    "addr:housenumber": "2112",
+    "addr:street": "2112 LaSalle Ave Waco Texas 76706",
+    "amenity": "marketplace",
+    "name": "Treasure City flea market",
+    "phone": "+1-254-752-5632"
+  }
+},
+{
+  "type": "node",
+  "id": 11222230456,
+  "lat": 31.5271056,
+  "lon": -97.1265890,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Treasure City Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 11246110637,
+  "lat": 41.6972732,
+  "lon": -71.5201316,
+  "tags": {
+    "addr:housenumber": "3",
+    "addr:street": "Bridal Avenue",
+    "name": "Old Mill Vintage Flea Market",
+    "opening_hours": "10:00-16:00",
+    "payment:cash": "yes",
+    "phone": "+1-401-226-3377",
+    "shop": "antiques"
+  }
+},
+{
+  "type": "node",
+  "id": 11352493980,
+  "lat": 34.3129177,
+  "lon": -92.1367204,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 11509733002,
+  "lat": 31.7616096,
+  "lon": -106.4056523,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Ascarate Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 11836598672,
+  "lat": 38.2397445,
+  "lon": -85.7367256,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Fleur de Flea Vintage Market"
+  }
+},
+{
+  "type": "node",
+  "id": 11844796712,
+  "lat": 39.6984673,
+  "lon": -83.9379218,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 11933957165,
+  "lat": 31.9986767,
+  "lon": -81.2498254,
+  "tags": {
+    "artwork_type": "installation",
+    "name": "Keller's Flea Market Giant Cow Mascot",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 11943199866,
+  "lat": 38.0676469,
+  "lon": -84.9225030,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Eaglelake Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 12139077425,
+  "lat": 37.3704654,
+  "lon": -121.8772888,
+  "tags": {
+    "board_type": "welcome_sign",
+    "direction": "270",
+    "information": "board",
+    "name": "Welcome to the Flea Market",
+    "subject:wikidata": "Q7414449",
+    "subject:wikipedia": "en:San Jose Flea Market",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 12150303203,
+  "lat": 35.2833882,
+  "lon": -93.1340987,
+  "tags": {
+    "addr:city": "Russellville",
+    "addr:housenumber": "501",
+    "addr:postcode": "72801",
+    "addr:state": "AR",
+    "addr:street": "North Arkansas Avenue",
+    "addr:unit": "Suite B",
+    "name": "Po. Co. What Nots Antique Mall & Flea Market",
+    "shop": "antiques"
+  }
+},
+{
+  "type": "node",
+  "id": 12253763559,
+  "lat": 48.0851918,
+  "lon": -123.1968558,
+  "tags": {
+    "amenity": "marketplace",
+    "check_date": "2024-10-13",
+    "name": "Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 12333413631,
+  "lat": 37.4021589,
+  "lon": -79.1535608,
+  "tags": {
+    "addr:housenumber": "1415",
+    "addr:street": "Kemper Street",
+    "name": "Kemper Stret Flea Market",
+    "payment:cash": "yes",
+    "payment:credit_cards": "no",
+    "payment:debit_cards": "no",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 12405680772,
+  "lat": 38.5489515,
+  "lon": -121.3897650,
+  "tags": {
+    "addr:housenumber": "8521",
+    "addr:postcode": "95826",
+    "addr:street": "Folsom Boulevard",
+    "amenity": "marketplace",
+    "check_date": "2026-05-24",
+    "name": "Folsom Blvd Flea Market",
+    "opening_hours": "Mo-Fr off; Sa-Su 07:00-16:00",
+    "phone": "+1 916-383-0880",
+    "website": "http://folsomflea.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 12481139052,
+  "lat": 43.9622110,
+  "lon": -69.7255985,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Montsweag Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 12552193900,
+  "lat": 40.1466962,
+  "lon": -77.0363210,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Williams Grove Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 12580261649,
+  "lat": 34.8685654,
+  "lon": -92.1178695,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "W Main St Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 12634678302,
+  "lat": 32.7028295,
+  "lon": -117.0076145,
+  "tags": {
+    "addr:housenumber": "6377",
+    "addr:postcode": "91977",
+    "addr:street": "Quarry Road",
+    "amenity": "marketplace",
+    "name": "Spring Valley Swap Meet",
+    "opening_hours": "Sa-Su 07:00-15:00",
+    "website": "https://www.springvalleyswapmeet.net"
+  }
+},
+{
+  "type": "node",
+  "id": 12688970710,
+  "lat": 36.1575154,
+  "lon": -115.1273458,
+  "tags": {
+    "addr:city": "Las Vegas",
+    "addr:housenumber": "1720",
+    "addr:postcode": "89104",
+    "addr:state": "NV",
+    "addr:street": "East Charleston Boulevard",
+    "name": "Bonanza Swapmeet",
+    "shop": "mall"
+  }
+},
+{
+  "type": "node",
+  "id": 12769034301,
+  "lat": 38.7950645,
+  "lon": -89.9506541,
+  "tags": {
+    "addr:city": "Edwardsville",
+    "addr:housenumber": "1506",
+    "addr:postcode": "62025",
+    "addr:state": "IL",
+    "addr:street": "Troy Road",
+    "amenity": "marketplace",
+    "contact:facebook": "https://www.facebook.com/EdwardsvilleFleaMarket62025/",
+    "email": "Edwfleamarket@outlook.com",
+    "name": "Edwardsville Flea Market",
+    "opening_hours": "Mo closed; Tu-Su 10:00-18:00",
+    "phone": "+1-618-655-0875",
+    "second_hand": "only"
+  }
+},
+{
+  "type": "node",
+  "id": 12813719763,
+  "lat": 35.1253610,
+  "lon": -101.9272399,
+  "tags": {
+    "addr:city": "Amarillo",
+    "addr:housenumber": "7901",
+    "addr:postcode": "79119",
+    "addr:state": "TX",
+    "addr:street": "Southwest 81st Avenue",
+    "amenity": "marketplace",
+    "name": "Vendors Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 12843221188,
+  "lat": 40.5186140,
+  "lon": -81.4788846,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Dover Flea Market",
+    "opening_hours": "Su 09:00-16:00; Sa 09:00-17:00"
+  }
+},
+{
+  "type": "node",
+  "id": 12916733852,
+  "lat": 28.3055315,
+  "lon": -81.4537981,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "MainGate Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 12922665956,
+  "lat": 30.2294694,
+  "lon": -90.8827850,
+  "tags": {
+    "addr:city": "Gonzales",
+    "addr:housenumber": "43123",
+    "addr:postcode": "70737",
+    "addr:state": "LA",
+    "addr:street": "Weber City Rd",
+    "addr:unit": "7833",
+    "amenity": "marketplace",
+    "building": "retail",
+    "name": "This That and More Indoor Flea Market",
+    "opening_hours": "Mo-Sa 10:00-17:30",
+    "operator": "Susan Buckley",
+    "phone": "+1 225-647-3532",
+    "website": "https://www.facebook.com/profile.php?id=100064817943484"
+  }
+},
+{
+  "type": "node",
+  "id": 12951177507,
+  "lat": 42.9833155,
+  "lon": -78.5725345,
+  "tags": {
+    "addr:city": "Clarence",
+    "addr:housenumber": "11111",
+    "addr:postcode": "14031",
+    "addr:state": "NY",
+    "addr:street": "Main Street",
+    "amenity": "marketplace",
+    "name": "Antique World & Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 13055159177,
+  "lat": 44.4245203,
+  "lon": -124.0688856,
+  "tags": {
+    "addr:city": "Waldport",
+    "addr:full": "260 Southwest Highway 101",
+    "addr:housenumber": "260",
+    "addr:postcode": "97394",
+    "addr:state": "OR",
+    "addr:street": "Southwest Highway 101",
+    "name": "Waldport Flea Market",
+    "phone": "+1-541-563-6436",
+    "shop": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13106396872,
+  "lat": 41.6985226,
+  "lon": -70.4872281,
+  "tags": {
+    "alt_name": "The Sandwich Bazaar",
+    "amenity": "marketplace",
+    "name": "The Sandwich Flea Market",
+    "website": "https://www.thesandwichbazaar.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 13115968014,
+  "lat": 35.1964067,
+  "lon": -101.8167817,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Ross St & East 14th Ave (T-Anchor Flea Market)",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13115968015,
+  "lat": 35.1963914,
+  "lon": -101.8155315,
+  "tags": {
+    "addr:city": "Amarillo",
+    "addr:housenumber": "1401",
+    "addr:postcode": "79102",
+    "addr:state": "TX",
+    "addr:street": "Ross Street",
+    "amenity": "marketplace",
+    "name": "T-Anchor Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 13147025515,
+  "lat": 36.7969309,
+  "lon": -90.3373201,
+  "tags": {
+    "addr:city": "Poplar Bluff",
+    "addr:housenumber": "194",
+    "addr:postcode": "63901-7938",
+    "addr:state": "MO",
+    "addr:street": "County Road 556",
+    "amenity": "marketplace",
+    "name": "Old Town Road Flea Market",
+    "opening_hours": "Mo,We-Sa 09:00-17:00, Su 12:00-15:00; Tu off",
+    "phone": "+1-573-300-9653"
+  }
+},
+{
+  "type": "node",
+  "id": 13175714461,
+  "lat": 34.4192301,
+  "lon": -119.6990751,
+  "tags": {
+    "addr:city": "Santa Barbara",
+    "addr:housenumber": "729",
+    "addr:postcode": "93105",
+    "addr:state": "CA",
+    "addr:street": "State Street",
+    "check_date": "2026-02-08",
+    "contact:yelp": "https://www.yelp.com/biz/sb-urban-flea-market-santa-barbara-2",
+    "email": "sburbanfleamarket@gmail.com",
+    "level": "0",
+    "name": "Urban Flea Market",
+    "opening_hours": "11:00-19:00",
+    "phone": "+1-805-869-2008",
+    "shop": "gift",
+    "website": "https://www.sburbanfleamarket.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 13308063831,
+  "lat": 42.8585776,
+  "lon": -72.3354448,
+  "tags": {
+    "addr:city": "Swanzey",
+    "addr:housenumber": "876",
+    "addr:postcode": "03446",
+    "addr:state": "NH",
+    "addr:street": "West Swanzey Road",
+    "amenity": "marketplace",
+    "check_date": "2025-11-16",
+    "check_date:currency:XBT": "2025-11-16",
+    "contact:facebook": "hiddentreasurefleamarket",
+    "contact:instagram": "hiddentreasuresfleamarket",
+    "currency:XBT": "yes",
+    "email": "hiddentreasurefleamarket@gmail.com",
+    "name": "Hidden Treasures Flea Market",
+    "opening_hours": "Mo 10:00-17:00; Th 12:00-20:00; Fr 10:00-18:00; Sa-Su 09:00-18:00",
+    "payment:lightning": "yes",
+    "payment:lightning:operator": "square",
+    "payment:lightning_contactless": "no",
+    "payment:onchain": "no",
+    "phone": "+1 603 354 3489",
+    "website": "https://www.hiddentreasuresonlinefleamarket.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 13357918201,
+  "lat": 35.7480679,
+  "lon": -81.5798123,
+  "tags": {
+    "addr:housenumber": "1020",
+    "addr:postcode": "28690",
+    "addr:street": "Main Street West",
+    "contact:facebook": "people/Jims-Indoor-Flea-Market-Valdese-NC/61555897512656",
+    "name": "Jim’s Indoor Flea Market",
+    "opening_hours": "Su, Fr 09:00-17:00; Sa 08:00-17:00",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 13422395822,
+  "lat": 43.9188585,
+  "lon": -69.9684195,
+  "tags": {
+    "addr:city": "Brunswick",
+    "addr:housenumber": "14",
+    "addr:postcode": "04011",
+    "addr:state": "ME",
+    "addr:street": "Maine Street",
+    "contact:facebook": "https://www.facebook.com/people/Brunswick-Waterfront-Flea-Market/100087467504115/",
+    "name": "Brunswick Waterfront Flea Market",
+    "shop": "antiques"
+  }
+},
+{
+  "type": "node",
+  "id": 13507808552,
+  "lat": 33.8442269,
+  "lon": -84.0568540,
+  "tags": {
+    "addr:city": "Snellville",
+    "addr:housenumber": "3635",
+    "addr:postcode": "30039",
+    "addr:state": "GA",
+    "addr:street": "Highway 78 W",
+    "name": "Unique Treasures Flea Market",
+    "phone": "+1-678-344-4858",
+    "shop": "antiques",
+    "website": "https://fleamarkets.website/georgia/46-unique-treasures-flea-market"
+  }
+},
+{
+  "type": "node",
+  "id": 13537576239,
+  "lat": 39.6369515,
+  "lon": -78.7635973,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Appalachian Flea",
+    "phone": "+12409791055",
+    "website": "https://apflea.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 13668157601,
+  "lat": 27.9621010,
+  "lon": -81.6260137,
+  "tags": {
+    "addr:housenumber": "24200",
+    "addr:postcode": "33859",
+    "addr:street": "US-27",
+    "check_date": "2026-03-21",
+    "check_date:opening_hours": "2026-03-21",
+    "name": "Sunshine Flea Market",
+    "opening_hours": "Fr-Su 08:00-16:00",
+    "phone": "+1-863-679-1015",
+    "shop": "second_hand",
+    "website": "https://sunshinefleamarket.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 13686169877,
+  "lat": 35.2210015,
+  "lon": -101.7799419,
+  "tags": {
+    "addr:city": "Amarillo",
+    "addr:housenumber": "4800",
+    "addr:postcode": "79107",
+    "addr:state": "TX",
+    "addr:street": "East Amarillo Boulevard",
+    "name": "East Amarillo Blvd Flea Market",
+    "shop": "vacant"
+  }
+},
+{
+  "type": "node",
+  "id": 13918050201,
+  "lat": 41.3431542,
+  "lon": -87.4689119,
+  "tags": {
+    "addr:housenumber": "15205",
+    "addr:postcode": "46303",
+    "addr:street": "Wicker Avenue",
+    "name": "Uncle John’s Flea Market",
+    "opening_hours": "Sa-Su 05:00-16:00",
+    "phone": "+1-219-696-7911",
+    "shop": "second_hand",
+    "website": "https://unclejohnsnwi.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 13960788097,
+  "lat": 37.8545161,
+  "lon": -122.2704410,
+  "tags": {
+    "addr:city": "Berkeley",
+    "addr:housenumber": "1937",
+    "addr:street": "Ashby Avenue",
+    "name": "Berkeley Flea Market",
+    "shop": "yes",
+    "website": "https://berkeleyfleamarket.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 13963507958,
+  "lat": 33.2351710,
+  "lon": -97.0707190,
+  "tags": {
+    "addr:city": "Denton",
+    "addr:housenumber": "4200",
+    "addr:postcode": "76208",
+    "addr:state": "TX",
+    "addr:street": "East University Drive",
+    "amenity": "marketplace",
+    "name": "380 Denton Flea Market",
+    "source": "local knowledge",
+    "website": "https://www.fleamarketmalls.com/market/flea-market-380/"
+  }
+},
+{
+  "type": "node",
+  "id": 13966490849,
+  "lat": 31.0754657,
+  "lon": -83.1930328,
+  "tags": {
+    "name": "Ray City Flea Market",
+    "shop": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13971649201,
+  "lat": 47.6592646,
+  "lon": -122.3879604,
+  "tags": {
+    "addr:housenumber": "4257",
+    "addr:postcode": "98199",
+    "addr:street": "24th Avenue West",
+    "name": "Magnolia Vintage Warehouse & Flea Market",
+    "opening_hours": "Sa-Su 10:00-16:00",
+    "shop": "antiques",
+    "website": "https://www.seattlelocalmarkets.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 14063373601,
+  "lat": 35.9383853,
+  "lon": -83.9062285,
+  "tags": {
+    "addr:housenumber": "4006",
+    "addr:postcode": "37920",
+    "addr:street": "Chapman Highway",
+    "check_date": "2026-07-31",
+    "name": "Bargain Hunters Antique & Flea Market Mall",
+    "phone": "+18652404757",
+    "shop": "antiques"
+  }
+},
+{
+  "type": "node",
+  "id": 14084161440,
+  "lat": 40.8113312,
+  "lon": -74.2129021,
+  "tags": {
+    "addr:city": "Montclair",
+    "addr:housenumber": "1",
+    "addr:postcode": "07042",
+    "addr:state": "NJ",
+    "addr:street": "Lackawanna Plaza",
+    "amenity": "marketplace",
+    "contact:instagram": "montclair_flea",
+    "description": "Monthly indoor flea market held in the Big Room at Lackawanna Station",
+    "indoor": "yes",
+    "name": "Montclair Flea",
+    "opening_hours": "Sa[3],Su[3] 11:00-17:00",
+    "website": "https://www.montclairflea.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 14099510004,
+  "lat": 39.8293911,
+  "lon": -84.8485517,
+  "tags": {
+    "addr:city": "Richmond",
+    "addr:housenumber": "3779",
+    "addr:postcode": "47374",
+    "addr:state": "IN",
+    "addr:street": "National Road East",
+    "amenity": "marketplace",
+    "name": "Trader Buck's Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 14100808458,
+  "lat": 32.3222548,
+  "lon": -96.2052303,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Seven Points Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 14105612239,
+  "lat": 38.4101705,
+  "lon": -81.8447547,
+  "tags": {
+    "addr:city": "Nitro",
+    "addr:full": "153 Main Avenue",
+    "addr:housenumber": "153",
+    "addr:postcode": "25143",
+    "addr:state": "WV",
+    "addr:street": "Main Avenue",
+    "name": "Nitro Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 14105612241,
+  "lat": 38.4101487,
+  "lon": -81.8448953,
+  "tags": {
+    "addr:city": "Nitro",
+    "addr:full": "155 Main Avenue Apt 1",
+    "addr:housenumber": "155",
+    "addr:postcode": "25143",
+    "addr:state": "WV",
+    "addr:street": "Main Avenue",
+    "addr:unit": "Apartment 1",
+    "name": "Nitro Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 14105612242,
+  "lat": 38.4101278,
+  "lon": -81.8448910,
+  "tags": {
+    "addr:city": "Nitro",
+    "addr:full": "155 Main Avenue Apt 2",
+    "addr:housenumber": "155",
+    "addr:postcode": "25143",
+    "addr:state": "WV",
+    "addr:street": "Main Avenue",
+    "addr:unit": "Apartment 2",
+    "name": "Nitro Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 14105612243,
+  "lat": 38.4101062,
+  "lon": -81.8448877,
+  "tags": {
+    "addr:city": "Nitro",
+    "addr:full": "155 Main Avenue Apt 3",
+    "addr:housenumber": "155",
+    "addr:postcode": "25143",
+    "addr:state": "WV",
+    "addr:street": "Main Avenue",
+    "addr:unit": "Apartment 3",
+    "name": "Nitro Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 14105612244,
+  "lat": 38.4100849,
+  "lon": -81.8448837,
+  "tags": {
+    "addr:city": "Nitro",
+    "addr:full": "155 Main Avenue Apt 4",
+    "addr:housenumber": "155",
+    "addr:postcode": "25143",
+    "addr:state": "WV",
+    "addr:street": "Main Avenue",
+    "addr:unit": "Apartment 4",
+    "name": "Nitro Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 14116184601,
+  "lat": 38.9157876,
+  "lon": -77.0682058,
+  "tags": {
+    "addr:housenumber": "1819",
+    "addr:street": "35th Street Northwest",
+    "amenity": "marketplace",
+    "name": "Georgetown Flea Market",
+    "opening_hours": "Su 08:00-16:00"
+  }
+},
+{
+  "type": "node",
+  "id": 14185869542,
+  "lat": 42.0039842,
+  "lon": -87.8875434,
+  "tags": {
+    "addr:city": "Rosemont",
+    "addr:housenumber": "6920",
+    "addr:postcode": "60018",
+    "addr:state": "IL",
+    "addr:street": "Mannheim Road",
+    "amenity": "marketplace",
+    "description": "Seasonal Flea Market on Sundays from Spring until Fall",
+    "name": "Wolff's Flea Market",
+    "website": "https://www.wolffs.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 14201496941,
+  "lat": 40.0522664,
+  "lon": -74.7266369,
+  "tags": {
+    "addr:city": "Columbus",
+    "addr:housenumber": "2919",
+    "addr:postcode": "08022",
+    "addr:state": "NJ",
+    "addr:street": "us 206",
+    "amenity": "marketplace",
+    "name": "columbus flea market"
+  }
+},
+{
+  "type": "node",
+  "id": 14304709459,
+  "lat": 40.0670023,
+  "lon": -86.4739491,
+  "tags": {
+    "addr:city": "Lebanon",
+    "addr:housenumber": "2250",
+    "addr:postcode": "46052",
+    "addr:state": "IN",
+    "addr:street": "North Lebanon Street",
+    "amenity": "marketplace",
+    "contact:facebook": "https://www.facebook.com/121457657606590",
+    "name": "Traderbaker Flea Market",
+    "phone": "+17658595027"
+  }
+},
+{
+  "type": "node",
+  "id": 14313720987,
+  "lat": 39.4452499,
+  "lon": -84.3273082,
+  "tags": {
+    "addr:city": "Lebannon",
+    "addr:housenumber": "601",
+    "addr:postcode": "45036",
+    "addr:state": "OH",
+    "addr:street": "Union Road",
+    "amenity": "marketplace",
+    "name": "Traders World Flea Market"
+  }
+},
+{
+  "type": "node",
+  "id": 14413579102,
+  "lat": 32.3911343,
+  "lon": -86.2584360,
+  "tags": {
+    "addr:city": "Montgomery",
+    "addr:housenumber": "425",
+    "addr:postcode": "36109",
+    "addr:state": "AL",
+    "addr:street": "Coliseum Boulevard",
+    "name": "Eastbrook Flea Market and Antique Mall",
+    "shop": "antiques"
+  }
+},
+{
+  "type": "node",
+  "id": 14456337951,
+  "lat": 38.9112654,
+  "lon": -77.0435748,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Dupont Little Flea Market",
+    "opening_hours": "Su 10:00-15:00; Mo-Sa off",
+    "website": "https://www.dupontlittleflea.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 12402752,
+  "center": {
+    "lat": 34.1966915,
+    "lon": -79.6869418
+  },
+  "tags": {
+    "highway": "trunk_link",
+    "name": "North Flea Market Road",
+    "surface": "asphalt",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Florence, SC",
+    "tiger:name_base": "Flea Market",
+    "tiger:name_direction_prefix": "N",
+    "tiger:name_type": "Rd",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "29506",
+    "tiger:zip_right": "29506"
+  }
+},
+{
+  "type": "way",
+  "id": 16111831,
+  "center": {
+    "lat": 38.0210497,
+    "lon": -85.6989481
+  },
+  "tags": {
+    "highway": "residential",
+    "name": "Flea Market",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Bullitt, KY",
+    "tiger:name_base": "Flea Market",
+    "tiger:reviewed": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 16113996,
+  "center": {
+    "lat": 37.9798740,
+    "lon": -85.7037115
+  },
+  "tags": {
+    "highway": "residential",
+    "name": "Most Awesome Flea Market",
+    "name_1": "Cs-1010",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Bullitt, KY",
+    "tiger:name_base": "Most Awesome Flea Market",
+    "tiger:name_base_1": "Cs-1010",
+    "tiger:reviewed": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 16290634,
+  "center": {
+    "lat": 36.6954550,
+    "lon": -84.4565831
+  },
+  "tags": {
+    "highway": "residential",
+    "name": "Flea Market Road",
+    "tiger:cfcc": "A41",
+    "tiger:county": "McCreary, KY",
+    "tiger:name_base": "Flea Market",
+    "tiger:name_type": "Rd",
+    "tiger:reviewed": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 17673556,
+  "center": {
+    "lat": 38.1144506,
+    "lon": -75.6524874
+  },
+  "tags": {
+    "highway": "track",
+    "name": "Flea Market Lane",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Somerset, MD",
+    "tiger:name_base": "Flea Market",
+    "tiger:name_type": "Ln",
+    "tiger:reviewed": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 19586630,
+  "center": {
+    "lat": 36.1394703,
+    "lon": -85.6257694
+  },
+  "tags": {
+    "highway": "residential",
+    "name": "Flea Market Road",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Putnam, TN",
+    "tiger:name_base": "Flea Market",
+    "tiger:name_type": "Rd",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "38544"
+  }
+},
+{
+  "type": "way",
+  "id": 21290542,
+  "center": {
+    "lat": 32.5614477,
+    "lon": -95.8685634
+  },
+  "tags": {
+    "highway": "unclassified",
+    "lanes": "2",
+    "name": "Flea Market Road",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 28102865,
+  "center": {
+    "lat": 36.8543564,
+    "lon": -121.6323008
+  },
+  "tags": {
+    "addr:city": "Aromas",
+    "addr:housenumber": "1000",
+    "addr:postcode": "95004",
+    "addr:state": "CA",
+    "addr:street": "Highway 101",
+    "amenity": "marketplace",
+    "building": "barn",
+    "colour": "red",
+    "name": "The Red Barn Flea Market",
+    "opening_hours": "Su 07:00-16:00",
+    "phone": "+1 831-422-1271",
+    "start_date": "1943",
+    "website": "http://www.theredbarnfleamarket.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 28464518,
+  "center": {
+    "lat": 37.3675710,
+    "lon": -121.8768368
+  },
+  "tags": {
+    "addr:city": "San Jose",
+    "addr:country": "US",
+    "addr:full": "1590 Berryessa Road",
+    "addr:housenumber": "1590",
+    "addr:postcode": "95133",
+    "addr:state": "CA",
+    "addr:street": "Berryessa Road",
+    "alt_name": "The Flea Market",
+    "amenity": "marketplace",
+    "landuse": "retail",
+    "name": "San Jose Flea Market",
+    "website": "https://www.sjfm.com/",
+    "wikidata": "Q7414449",
+    "wikipedia": "en:San Jose Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 32198194,
+  "center": {
+    "lat": 13.5148212,
+    "lon": 144.8354906
+  },
+  "tags": {
+    "addr:city": "Dededo",
+    "addr:country": "GU",
+    "addr:full": "Dededo Flea Market, Dededo, Guam",
+    "addr:postcode": "96929",
+    "addr:street": "Marine Corps Drive",
+    "is_in:city": "Dededo",
+    "is_in:country": "Guam",
+    "name": "Dededo Flea Market",
+    "shop": "outdoor"
+  }
+},
+{
+  "type": "way",
+  "id": 36158156,
+  "center": {
+    "lat": 39.9910731,
+    "lon": -105.0892984
+  },
+  "tags": {
+    "addr:city": "Lafayette",
+    "addr:country": "US",
+    "addr:postcode": "80026",
+    "addr:state": "CO",
+    "building": "yes",
+    "name": "Lafayette Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 37888485,
+  "center": {
+    "lat": 40.6980660,
+    "lon": -111.9851282
+  },
+  "tags": {
+    "addr:city": "West Valley City",
+    "addr:housenumber": "3952",
+    "addr:state": "UT",
+    "addr:street": "West 3500 South",
+    "building": "retail",
+    "name": "La Azteca Swapmeet"
+  }
+},
+{
+  "type": "way",
+  "id": 38059602,
+  "center": {
+    "lat": 37.2801649,
+    "lon": -121.8405181
+  },
+  "tags": {
+    "addr:city": "San Jose",
+    "addr:housenumber": "3630",
+    "addr:postcode": "95136",
+    "addr:state": "CA",
+    "addr:street": "Hillcap Avenue",
+    "amenity": "marketplace",
+    "charge:conditional": "0.50 USD @ We; 1.00 USD @ Th; 0.50 USD @ Fr; 1.50 USD @ Sa; 2.50 USD @ Su",
+    "fee": "yes",
+    "landuse": "retail",
+    "name": "Capitol Flea Market",
+    "opening_hours": "We 07:00-14:30; Th-Su 06:30-15:30; Fr 07:00-15:00",
+    "operator": "West Wind Public Markets",
+    "website": "https://www.westwindpm.com/locations/san-jose-ca"
+  }
+},
+{
+  "type": "way",
+  "id": 41228491,
+  "center": {
+    "lat": 39.4445849,
+    "lon": -84.3269488
+  },
+  "tags": {
+    "landuse": "retail",
+    "name": "Trader’s World Flea Market",
+    "shop": "marketplace"
+  }
+},
+{
+  "type": "way",
+  "id": 41292586,
+  "center": {
+    "lat": 47.1914911,
+    "lon": -122.4109950
+  },
+  "tags": {
+    "addr:city": "Tacoma",
+    "addr:country": "US",
+    "addr:postcode": "98404",
+    "addr:state": "WA",
+    "addr:street": "72nd Street E",
+    "building": "yes",
+    "name": "72nd St Swap Meet",
+    "shop": "vacant"
+  }
+},
+{
+  "type": "way",
+  "id": 41502092,
+  "center": {
+    "lat": 39.1008676,
+    "lon": -84.4340272
+  },
+  "tags": {
+    "addr:city": "Cincinnati",
+    "addr:country": "US",
+    "addr:housenumber": "106",
+    "addr:postcode": "45226",
+    "addr:state": "OH",
+    "addr:street": "Wilmer Avenue",
+    "amenity": "marketplace",
+    "building": "yes",
+    "building:levels": "2",
+    "name": "Peddler's Flea Market",
+    "second_hand": "only"
+  }
+},
+{
+  "type": "way",
+  "id": 59596605,
+  "center": {
+    "lat": 35.3533050,
+    "lon": -119.0277699
+  },
+  "tags": {
+    "bak:fac_type1": "COMMERCIAL",
+    "bak:fac_type2": "GROCERY STORE",
+    "building": "retail",
+    "description2": "ALPHA BETA",
+    "name": "Brundage Swap Meet"
+  }
+},
+{
+  "type": "way",
+  "id": 61545548,
+  "center": {
+    "lat": 36.7563781,
+    "lon": -119.7028509
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "attribution": "Fresno_County_GIS",
+    "name": "Sunnyside Flea Market",
+    "note": "abandoned Sunnyside Drive-In",
+    "other_use": "C",
+    "primary_use": "THD",
+    "secondary_use": "000",
+    "source": "http://www.co.fresno.ca.us/%5Cdepartmentpage.aspx?id=16313"
+  }
+},
+{
+  "type": "way",
+  "id": 79675573,
+  "center": {
+    "lat": 29.3219155,
+    "lon": -98.5073573
+  },
+  "tags": {
+    "area": "yes",
+    "name": "Mission Open Air Flea Market",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "way",
+  "id": 87102063,
+  "center": {
+    "lat": 32.3864142,
+    "lon": -106.7076178
+  },
+  "tags": {
+    "addr:city": "Las Cruces",
+    "addr:housenumber": "5580",
+    "addr:postcode": "88011",
+    "addr:state": "NM",
+    "addr:street": "Bataan Memorial East",
+    "landuse": "retail",
+    "name": "Big Daddy's Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 132922409,
+  "center": {
+    "lat": 39.8584822,
+    "lon": -104.9076539
+  },
+  "tags": {
+    "addr:city": "Commerce City",
+    "addr:housenumber": "7007",
+    "addr:postcode": "80640",
+    "addr:state": "CO",
+    "addr:street": "East 88th Avenue",
+    "landuse": "retail",
+    "name": "Mile High Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 135626958,
+  "center": {
+    "lat": 37.8442544,
+    "lon": -122.2837765
+  },
+  "tags": {
+    "addr:country": "US",
+    "addr:housenumber": "6100",
+    "addr:state": "CA",
+    "addr:street": "San Pablo Avenue",
+    "building": "yes",
+    "name": "San Pablo Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 140764471,
+  "center": {
+    "lat": 30.3713700,
+    "lon": -88.5516674
+  },
+  "tags": {
+    "addr:housenumber": "1202",
+    "addr:street": "Telephone Road",
+    "building": "yes",
+    "name": "Pascagoula Flea Market and Collectible Emporium",
+    "shop": "second_hand",
+    "source": "MGC"
+  }
+},
+{
+  "type": "way",
+  "id": 141005324,
+  "center": {
+    "lat": 28.4633581,
+    "lon": -81.4553371
+  },
+  "tags": {
+    "addr:city": "Orlando",
+    "addr:housenumber": "5545",
+    "addr:postcode": "32819",
+    "addr:state": "FL",
+    "addr:street": "International Drive",
+    "amenity": "marketplace",
+    "building": "yes",
+    "name": "International Drive Flea Market",
+    "note": "seems to have absorbed 5529-31-33 and maybe others",
+    "opening_hours": "We-Th 12:00-19:00; Fr-Sa 12:00-22:00; Su 12:00-21:00",
+    "source:addr:housenumber": "Orange County GIS data"
+  }
+},
+{
+  "type": "way",
+  "id": 162337184,
+  "center": {
+    "lat": 41.9016230,
+    "lon": -87.7404691
+  },
+  "tags": {
+    "access": "customers",
+    "addr:city": "Chicago",
+    "addr:housenumber": "4545",
+    "addr:postcode": "60651",
+    "addr:state": "IL",
+    "addr:street": "West Division Street",
+    "addr:street:name": "Division",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "amenity": "marketplace",
+    "building": "parking",
+    "building:levels": "1",
+    "chicago:building_id": "324964",
+    "name": "Buyers Flea Market",
+    "parking": "multi-storey",
+    "website": "https://www.buyersfleamarket.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 171308956,
+  "center": {
+    "lat": 33.4134263,
+    "lon": -111.6007558
+  },
+  "tags": {
+    "addr:city": "Apache Junction",
+    "addr:housenumber": "10645",
+    "addr:postcode": "85120",
+    "addr:state": "AZ",
+    "addr:street": "East Apache Trail",
+    "amenity": "marketplace",
+    "building": "yes",
+    "name": "Supersition Indoor Flea Market",
+    "opening_hours": "Th-Su 09:00-17:00",
+    "phone": "+1-480-365-9169"
+  }
+},
+{
+  "type": "way",
+  "id": 195796359,
+  "center": {
+    "lat": 26.6503568,
+    "lon": -81.8108777
+  },
+  "tags": {
+    "landuse": "retail",
+    "name": "Ortiz Avenue Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 198774605,
+  "center": {
+    "lat": 38.8464833,
+    "lon": -95.6876119
+  },
+  "tags": {
+    "addr:city": "Carbondale",
+    "addr:housenumber": "12165",
+    "addr:postcode": "66414",
+    "addr:street": "South Topeka Avenue",
+    "amenity": "marketplace",
+    "building": "yes",
+    "contact:phone": "+1 785 836-7175",
+    "facebook": "http://www.facebook.com/pages/Hooterville-Flea-Market/142643172492395",
+    "name": "Hooterville Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 205724261,
+  "center": {
+    "lat": 47.4703472,
+    "lon": -122.2852560
+  },
+  "tags": {
+    "addr:city": "Tukwila",
+    "addr:housenumber": "14802",
+    "addr:postcode": "98168",
+    "addr:state": "WA",
+    "addr:street": "Tukwila International Boulevard",
+    "amenity": "marketplace",
+    "building": "yes",
+    "name": "Seattle Indoor Swapmeet"
+  }
+},
+{
+  "type": "way",
+  "id": 211707787,
+  "center": {
+    "lat": 33.3825765,
+    "lon": -111.6052045
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "landuse": "retail",
+    "name": "Mesa Market Place Swap Meet"
+  }
+},
+{
+  "type": "way",
+  "id": 215781570,
+  "center": {
+    "lat": 41.9080352,
+    "lon": -71.0483479
+  },
+  "tags": {
+    "addr:housenumber": "1",
+    "addr:street": "Judson Street",
+    "building": "commercial",
+    "name": "Raynham Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 220075039,
+  "center": {
+    "lat": 33.4203147,
+    "lon": -81.9907169
+  },
+  "tags": {
+    "landuse": "commercial",
+    "name": "Barnyard Flea Market of Augusta",
+    "opening_hours": "Su 08:00-16:30; Sa 07:00-16:30",
+    "shop": "variety_store"
+  }
+},
+{
+  "type": "way",
+  "id": 232201801,
+  "center": {
+    "lat": 37.4936200,
+    "lon": -120.8249543
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Turlock Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 238805063,
+  "center": {
+    "lat": 40.4814857,
+    "lon": -122.3449127
+  },
+  "tags": {
+    "addr:city": "Anderson",
+    "addr:housename": "Jolly Giant Flea Market & Bigfoot Recycling Center",
+    "addr:housenumber": "6719",
+    "addr:postcode": "96007",
+    "addr:state": "CA",
+    "addr:street": "Eastside Road",
+    "building": "yes",
+    "name": "Jolly Giant Flea Market & Bigfoot Recycling Center",
+    "phone": "+1-530-365-6458",
+    "website": "http://www.jollygiantfleamarket.com"
+  }
+},
+{
+  "type": "way",
+  "id": 241199370,
+  "center": {
+    "lat": 40.4986798,
+    "lon": -105.0766167
+  },
+  "tags": {
+    "addr:city": "Fort Collins",
+    "addr:housenumber": "6300",
+    "addr:postcode": "80525",
+    "addr:state": "CO",
+    "addr:street": "South College Avenue",
+    "building": "yes",
+    "contact:phone": "+1-970-223-9069",
+    "contact:website": "https://www.antiqueace.com/explore/Foothills-Flea-Market-Antiques/",
+    "name": "Foothills Flea Market",
+    "note": "Flea Market/Consignment shop",
+    "opening_hours": "Mo-Su 10:00-18:00",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "way",
+  "id": 241199431,
+  "center": {
+    "lat": 40.5003157,
+    "lon": -105.0765009
+  },
+  "tags": {
+    "addr:city": "Fort Collins",
+    "addr:housenumber": "6200",
+    "addr:postcode": "80525",
+    "addr:state": "CO",
+    "addr:street": "South College Avenue",
+    "building": "yes",
+    "name": "Fort Collins Flea Market",
+    "note": "flea market/consignment shop",
+    "phone": "+1-970-223-6502",
+    "shop": "second_hand",
+    "website": "https://fortcollinsfleamarket.weebly.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 250901626,
+  "center": {
+    "lat": 35.0714233,
+    "lon": -106.5230066
+  },
+  "tags": {
+    "addr:city": "Albuquerque",
+    "addr:housenumber": "11109",
+    "addr:postcode": "87123",
+    "addr:state": "NM",
+    "addr:street": "Central Avenue",
+    "alt_name": "Antiques & Things",
+    "building": "yes",
+    "name": "The Indoor Flea Market",
+    "phone": "+1 505 2681717",
+    "shop": "second_hand",
+    "website": "https://www.antiquesandthingsabq.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 259715236,
+  "center": {
+    "lat": 41.6723682,
+    "lon": -85.5776860
+  },
+  "tags": {
+    "landuse": "retail",
+    "name": "Shipshewana Auction & Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 276158844,
+  "center": {
+    "lat": 27.9663918,
+    "lon": -82.4953599
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Flea Market Pulguero",
+    "shop": "flea_market"
+  }
+},
+{
+  "type": "way",
+  "id": 276426998,
+  "center": {
+    "lat": 42.5240989,
+    "lon": -72.0034031
+  },
+  "tags": {
+    "addr:city": "Hubbardston",
+    "addr:housenumber": "183",
+    "addr:street": "Gardner Road",
+    "amenity": "marketplace",
+    "name": "Rietta Flea Market",
+    "phone": "+1 978 6320559",
+    "website": "https://riettafleamarket.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 297788075,
+  "center": {
+    "lat": 39.9341530,
+    "lon": -75.2020472
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "building": "yes",
+    "building:levels": "1",
+    "name": "Pennsy Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 298692489,
+  "center": {
+    "lat": 29.9991943,
+    "lon": -97.8721965
+  },
+  "tags": {
+    "building": "retail",
+    "name": "Kyle Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 303275169,
+  "center": {
+    "lat": 40.9027283,
+    "lon": -79.9149987
+  },
+  "tags": {
+    "landuse": "retail",
+    "name": "Clearview Mart Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 308797564,
+  "center": {
+    "lat": 37.4459465,
+    "lon": -77.4431690
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Jefferson Davis Flea Market",
+    "shop": "variety_store"
+  }
+},
+{
+  "type": "way",
+  "id": 310030789,
+  "center": {
+    "lat": 28.3339409,
+    "lon": -81.5171010
+  },
+  "tags": {
+    "addr:city": "Kissimmee",
+    "addr:housenumber": "5811",
+    "addr:postcode": "34746",
+    "addr:state": "FL",
+    "addr:street": "West Irlo Bronson Memorial Highway",
+    "amenity": "marketplace",
+    "building": "yes",
+    "name": "Visitors Flea Market",
+    "shop": "gift",
+    "website": "https://www.visitorsfleamarket.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 310937036,
+  "center": {
+    "lat": 38.0329479,
+    "lon": -75.5423206
+  },
+  "tags": {
+    "addr:city": "Pokomoke City",
+    "addr:housenumber": "1011",
+    "addr:state": "MD",
+    "addr:street": "Ocean Highway",
+    "building": "yes",
+    "name": "Flea Market 13 and Antiques",
+    "opening_hours": "Fr-Su 08:00-16:00",
+    "phone": "+1-410-957-3532",
+    "shop": "antiques",
+    "source": "Bing",
+    "website": "http://www.fleamarket13andantiques.net/"
+  }
+},
+{
+  "type": "way",
+  "id": 311695492,
+  "center": {
+    "lat": 37.3369163,
+    "lon": -120.5735413
+  },
+  "tags": {
+    "addr:city": "Atwater",
+    "addr:housenumber": "4814",
+    "addr:postcode": "95301",
+    "addr:street": "West Clover Avenue",
+    "building": "commercial",
+    "name": "Buhach Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 314212182,
+  "center": {
+    "lat": 36.1599439,
+    "lon": -95.8724425
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "landuse": "retail",
+    "name": "Great American Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 314212183,
+  "center": {
+    "lat": 36.1601291,
+    "lon": -95.8744814
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "landuse": "retail",
+    "name": "Metro Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 338050290,
+  "center": {
+    "lat": 31.7417602,
+    "lon": -106.2657705
+  },
+  "tags": {
+    "landuse": "retail",
+    "name": "Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 338135013,
+  "center": {
+    "lat": 41.2923929,
+    "lon": -72.9442703
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 340909347,
+  "center": {
+    "lat": 36.4436577,
+    "lon": -83.5930377
+  },
+  "tags": {
+    "addr:city": "New Tazewell",
+    "addr:housenumber": "527",
+    "addr:postcode": "37825",
+    "addr:state": "TN",
+    "addr:street": "Main Street",
+    "building": "commercial",
+    "building:levels": "1",
+    "name": "Center Brick Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 344550069,
+  "center": {
+    "lat": 36.5265112,
+    "lon": -83.6147137
+  },
+  "tags": {
+    "addr:city": "Tazewell",
+    "addr:housenumber": "4680",
+    "addr:postcode": "37879",
+    "addr:state": "TN",
+    "addr:street": "Highway 25E",
+    "landuse": "brownfield",
+    "name": "Tazewell Flea Market Site"
+  }
+},
+{
+  "type": "way",
+  "id": 346683209,
+  "center": {
+    "lat": 38.7525291,
+    "lon": -90.2411219
+  },
+  "tags": {
+    "addr:city": "Moline Acres",
+    "addr:housenumber": "10041",
+    "addr:postcode": "63136",
+    "addr:street": "Lewis and Clark Boulevard",
+    "building": "commercial",
+    "name": "Grand Slam Storage Center & Flea Market",
+    "phone": "+1 314-227-9115"
+  }
+},
+{
+  "type": "way",
+  "id": 351574053,
+  "center": {
+    "lat": 33.8477346,
+    "lon": -118.2123414
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "building": "retail",
+    "ele": "20.5",
+    "height": "8.0",
+    "lacounty:ain": "7306018032",
+    "lacounty:bld_id": "497197767027",
+    "name": "Del Amo Swap Meet",
+    "official_name": "Del Amo Plaza",
+    "start_date": "1966"
+  }
+},
+{
+  "type": "way",
+  "id": 359692785,
+  "center": {
+    "lat": 29.4977525,
+    "lon": -98.4196854
+  },
+  "tags": {
+    "building": "retail",
+    "name": "Eisenhauer Flea Market",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "way",
+  "id": 367289990,
+  "center": {
+    "lat": 48.4627100,
+    "lon": -122.5814540
+  },
+  "tags": {
+    "addr:city": "Anacortes",
+    "addr:housenumber": "7656",
+    "addr:postcode": "98221",
+    "addr:state": "WA",
+    "addr:street": "State Route 20",
+    "building": "retail",
+    "name": "Anacortes Indoor Flea Market",
+    "shop": "second_hand",
+    "website": "https://anacortes-flea-market.business.site/"
+  }
+},
+{
+  "type": "way",
+  "id": 371394330,
+  "center": {
+    "lat": 46.0071478,
+    "lon": -91.4805058
+  },
+  "tags": {
+    "building": "barn",
+    "building:levels": "1",
+    "name": "Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 372614455,
+  "center": {
+    "lat": 39.4858900,
+    "lon": -83.9503044
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "landuse": "retail",
+    "name": "Caesar Creek Flea Market",
+    "source": "Bing",
+    "website": "https://caesarcreek.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 373849884,
+  "center": {
+    "lat": 36.5551668,
+    "lon": -87.3979537
+  },
+  "tags": {
+    "addr:city": "Clarksville",
+    "addr:country": "US",
+    "addr:housenumber": "1154-1158",
+    "addr:postcode": "37042",
+    "addr:state": "TN",
+    "addr:street": "Fort Campbell Boulevard",
+    "amenity": "marketplace",
+    "building": "yes",
+    "name": "Lisa's Flea Market",
+    "phone": "+1 931-645-5888"
+  }
+},
+{
+  "type": "way",
+  "id": 373849894,
+  "center": {
+    "lat": 36.5557547,
+    "lon": -87.3977191
+  },
+  "tags": {
+    "addr:city": "Clarksville",
+    "addr:country": "US",
+    "addr:housenumber": "1154-1158",
+    "addr:postcode": "37042",
+    "addr:state": "TN",
+    "addr:street": "Fort Campbell Boulevard",
+    "amenity": "marketplace",
+    "building": "yes",
+    "name": "Queen City Flea Market",
+    "phone": "+1 931-648-4174"
+  }
+},
+{
+  "type": "way",
+  "id": 379115541,
+  "center": {
+    "lat": 40.1468284,
+    "lon": -105.1221650
+  },
+  "tags": {
+    "addr:city": "Longmont",
+    "addr:housenumber": "1201",
+    "addr:postcode": "80501",
+    "addr:state": "CO",
+    "addr:street": "South Sunset Street",
+    "building": "yes",
+    "name": "Front Range Mercantile Indoor Flea Market and Antique Mall",
+    "source": "esri_USDOT_ColoradoOITGIS"
+  }
+},
+{
+  "type": "way",
+  "id": 384375732,
+  "center": {
+    "lat": 44.0715831,
+    "lon": -111.4470599
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Flea Market",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "way",
+  "id": 391796268,
+  "center": {
+    "lat": 37.7607493,
+    "lon": -122.2120563
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "contact:yelp": "https://www.yelp.com/biz/west-wind-coliseum-swap-meet-oakland",
+    "name": "West Wind Coliseum Swap Meet",
+    "parking": "yes",
+    "source": "Bing",
+    "website": "https://www.westwindpm.com/locations/oakland-ca"
+  }
+},
+{
+  "type": "way",
+  "id": 394235269,
+  "center": {
+    "lat": 35.0401296,
+    "lon": -120.4901790
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Nipomo Swap Meet"
+  }
+},
+{
+  "type": "way",
+  "id": 402272465,
+  "center": {
+    "lat": 39.3038917,
+    "lon": -77.8128338
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Gypsey Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 403123907,
+  "center": {
+    "lat": 41.2932882,
+    "lon": -105.5917960
+  },
+  "tags": {
+    "demolished:building": "yes",
+    "name": "Bart's Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 404939257,
+  "center": {
+    "lat": 40.9753640,
+    "lon": -81.3604802
+  },
+  "tags": {
+    "building": "retail",
+    "name": "Hartville Marketplace and Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 410302030,
+  "center": {
+    "lat": 33.9186732,
+    "lon": -78.0182274
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "building": "yes",
+    "name": "Flea Market Benefit of J. Arthur Dosher Memorial Hospital"
+  }
+},
+{
+  "type": "way",
+  "id": 421558283,
+  "center": {
+    "lat": 35.8280999,
+    "lon": -95.0455328
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "landuse": "retail",
+    "name": "Woodall Fleamarket",
+    "website": "http://woodallfleamarket.com"
+  }
+},
+{
+  "type": "way",
+  "id": 422085883,
+  "center": {
+    "lat": 39.6604387,
+    "lon": -78.7745099
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Queen City Flea Market",
+    "shop": "variety_store"
+  }
+},
+{
+  "type": "way",
+  "id": 423038335,
+  "center": {
+    "lat": 32.6819996,
+    "lon": -115.5064273
+  },
+  "tags": {
+    "name": "Santo Tomas Swap Meet",
+    "shop": "outdoor"
+  }
+},
+{
+  "type": "way",
+  "id": 426967375,
+  "center": {
+    "lat": 42.5901987,
+    "lon": -71.7630093
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 431668730,
+  "center": {
+    "lat": 34.2275305,
+    "lon": -118.4525339
+  },
+  "tags": {
+    "addr:city": "Panorama City",
+    "addr:housenumber": "14650",
+    "addr:postcode": "91402",
+    "addr:state": "CA",
+    "addr:street": "Parthenia Street",
+    "air_conditioning": "yes",
+    "amenity": "marketplace",
+    "building": "retail",
+    "building:levels": "2",
+    "ele": "264.1",
+    "email": "info@indoorswap.com",
+    "height": "13.1",
+    "lacounty:ain": "2653017059",
+    "lacounty:bld_id": "424910905504",
+    "name": "Valley Indoor Swap Meet",
+    "opening_hours": "Mo-Su 10:00-18:00",
+    "phone": "+1-818-892-0183",
+    "start_date": "1964;1986",
+    "website": "https://www.indoorswap.com/panorama"
+  }
+},
+{
+  "type": "way",
+  "id": 432785965,
+  "center": {
+    "lat": 34.8731127,
+    "lon": -82.7488035
+  },
+  "tags": {
+    "addr:city": "Pickens",
+    "addr:housenumber": "1449",
+    "addr:postcode": "29671",
+    "addr:street": "Walhalla Highway",
+    "amenity": "marketplace",
+    "name": "Pickens Bargain Exchange Flea Market",
+    "opening_hours": "We 05:00-14:00",
+    "operator": "Trey and Bryan Boggs"
+  }
+},
+{
+  "type": "way",
+  "id": 432785966,
+  "center": {
+    "lat": 34.8744973,
+    "lon": -82.7450502
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Pickens Bargain Exchange Flea Market (Covered Booths)"
+  }
+},
+{
+  "type": "way",
+  "id": 432785967,
+  "center": {
+    "lat": 34.8737205,
+    "lon": -82.7472324
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Pickens Bargain Exchange Flea Market (Covered Booths)"
+  }
+},
+{
+  "type": "way",
+  "id": 432785968,
+  "center": {
+    "lat": 34.8723915,
+    "lon": -82.7493618
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Pickens Bargain Exchange Flea Market (Covered Booths)"
+  }
+},
+{
+  "type": "way",
+  "id": 437475573,
+  "center": {
+    "lat": 30.2883865,
+    "lon": -81.5324839
+  },
+  "tags": {
+    "landuse": "retail",
+    "name": "Beach Boulevard Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 437711460,
+  "center": {
+    "lat": 41.5461324,
+    "lon": -87.7851730
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 442059791,
+  "center": {
+    "lat": 43.9495445,
+    "lon": -89.8159683
+  },
+  "tags": {
+    "addr:city": "Adams",
+    "addr:country": "US",
+    "addr:housenumber": "556",
+    "addr:postcode": "53910",
+    "addr:state": "WI",
+    "addr:street": "South Main Street",
+    "amenity": "marketplace",
+    "name": "Adams Flea market",
+    "opening_hours": "Sa-Su 08:00-16:00",
+    "website": "https://www.adamsfleamarket.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 451564685,
+  "center": {
+    "lat": 36.4617946,
+    "lon": -82.2835831
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Tri-Cities Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 453465248,
+  "center": {
+    "lat": 32.1741228,
+    "lon": -110.9199883
+  },
+  "tags": {
+    "landuse": "retail",
+    "name": "Tanque Verde Swap Meet"
+  }
+},
+{
+  "type": "way",
+  "id": 455838234,
+  "center": {
+    "lat": 38.8374752,
+    "lon": -104.7316634
+  },
+  "tags": {
+    "landuse": "retail",
+    "name": "Colorado Springs Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 456421857,
+  "center": {
+    "lat": 37.5662520,
+    "lon": -84.3209262
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "building": "yes",
+    "name": "Berea Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 456785739,
+  "center": {
+    "lat": 36.4637506,
+    "lon": -82.2826458
+  },
+  "tags": {
+    "addr:city": "Bluff City",
+    "addr:housenumber": "4571",
+    "addr:postcode": "37618",
+    "addr:state": "TN",
+    "addr:street": "Highway 11E",
+    "amenity": "marketplace",
+    "contact:facebook": "https://www.facebook.com/TriCitiesFleaMarketBluffCity",
+    "contact:instagram": "https://www.instagram.com/tricitiesfleamarket/",
+    "name": "Tri-Cities Flea Market",
+    "opening_hours": "Sa-Su 06:00-17:00",
+    "phone": "+1-423-538-3532",
+    "website": "https://tricitiesfleamarket.com"
+  }
+},
+{
+  "type": "way",
+  "id": 458486466,
+  "center": {
+    "lat": 36.0767420,
+    "lon": -79.2201524
+  },
+  "tags": {
+    "addr:city": "Mebane",
+    "addr:housenumber": "529",
+    "addr:postcode": "27302",
+    "addr:state": "NC",
+    "addr:street": "Buckhorn Road",
+    "landuse": "commercial",
+    "name": "Mebane Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 458942504,
+  "center": {
+    "lat": 38.9547347,
+    "lon": -122.6111518
+  },
+  "tags": {
+    "addr:city": "Clearlake",
+    "addr:housenumber": "16080",
+    "addr:postcode": "95422",
+    "addr:state": "CA",
+    "addr:street": "Davis Avenue",
+    "building": "retail",
+    "name": "Clearlake Flea Market",
+    "phone": "+1-707-995-7070"
+  }
+},
+{
+  "type": "way",
+  "id": 463927209,
+  "center": {
+    "lat": 33.5970617,
+    "lon": -101.8562649
+  },
+  "tags": {
+    "addr:city": "Lubbock",
+    "addr:housenumber": "1808",
+    "addr:postcode": "79415",
+    "addr:state": "TX",
+    "addr:street": "Clovis Road",
+    "building": "yes",
+    "name": "National Flea Market Lubbock"
+  }
+},
+{
+  "type": "way",
+  "id": 465542228,
+  "center": {
+    "lat": 32.7790827,
+    "lon": -96.8805938
+  },
+  "tags": {
+    "building": "retail",
+    "name": "Flea Market",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "way",
+  "id": 468494958,
+  "center": {
+    "lat": 38.5491338,
+    "lon": -121.3896820
+  },
+  "tags": {
+    "addr:city": "Sacramento",
+    "addr:housenumber": "8521",
+    "addr:postcode": "95826",
+    "addr:state": "CA",
+    "addr:street": "Folsom Boulevard",
+    "landuse": "retail",
+    "name": "Folsom Boulevard Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 468923711,
+  "center": {
+    "lat": 33.7064603,
+    "lon": -116.2239394
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "flea market"
+  }
+},
+{
+  "type": "way",
+  "id": 469522936,
+  "center": {
+    "lat": 31.6537804,
+    "lon": -83.2441050
+  },
+  "tags": {
+    "historic": "building",
+    "name": "Lake B Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 469560870,
+  "center": {
+    "lat": 36.7268039,
+    "lon": -119.7503154
+  },
+  "tags": {
+    "name": "Big Freso Fair Flea Market & Swap Meet",
+    "shop": "outdoor"
+  }
+},
+{
+  "type": "way",
+  "id": 469705521,
+  "center": {
+    "lat": 36.7318884,
+    "lon": -91.8529448
+  },
+  "tags": {
+    "addr:city": "West Plains",
+    "addr:housenumber": "601",
+    "addr:postcode": "65775",
+    "addr:state": "MO",
+    "addr:street": "Washington Avenue",
+    "amenity": "marketplace",
+    "building": "yes",
+    "name": "Old Time Flea Market Antique Mall",
+    "opening_hours": "Mo-Sa 09:00-17:00",
+    "phone": "+1 417-256-3322"
+  }
+},
+{
+  "type": "way",
+  "id": 469824267,
+  "center": {
+    "lat": 36.0771023,
+    "lon": -94.1684469
+  },
+  "tags": {
+    "addr:city": "Fayetteville",
+    "addr:country": "US",
+    "addr:full": "693 West North Street",
+    "addr:housenumber": "693",
+    "addr:postcode": "72701",
+    "addr:state": "AR",
+    "addr:street": "West North Street",
+    "building": "retail",
+    "contact:facebook": "https://www.facebook.com/FayettevillesFunkyFlea/",
+    "contact:instagram": "https://www.instagram.com/ffy479/",
+    "description": "Two-story flea market with more than 40 vendors selling furniture, clothing, records, art, antiques, and collectibles.",
+    "name": "Fayetteville's Funky Flea Market",
+    "opening_hours": "Mo-Sa 10:00-19:00; Su 12:00-18:00",
+    "phone": "+1 479 445 6545",
+    "shop": "second_hand",
+    "website": "https://www.funkynwa.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 476464516,
+  "center": {
+    "lat": 29.1645007,
+    "lon": -81.0837385
+  },
+  "tags": {
+    "addr:city": "Daytona Beach",
+    "addr:housenumber": "1425",
+    "addr:postcode": "32124",
+    "addr:state": "FL",
+    "addr:street": "Tamoka",
+    "amenity": "marketplace",
+    "email": "rentaloffice@daytonafleamarket.com",
+    "fax": "+1 386 253 5903",
+    "name": "Daytona Flea & Farmers Market",
+    "phone": "+1 386 253 3330",
+    "website": "https://daytonafleamarket.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 479918437,
+  "center": {
+    "lat": 34.8491490,
+    "lon": -86.9734206
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Weekend Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 480088580,
+  "center": {
+    "lat": 29.9605904,
+    "lon": -90.0582748
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "building": "roof",
+    "check_date": "2025-04-13",
+    "name": "Flea Market",
+    "opening_hours": "Mo-Su 10:00-17:00"
+  }
+},
+{
+  "type": "way",
+  "id": 486881089,
+  "center": {
+    "lat": 32.5633798,
+    "lon": -85.1239496
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 499941952,
+  "center": {
+    "lat": 36.1616749,
+    "lon": -95.8720663
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "landuse": "retail",
+    "name": "Admiral Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 503575891,
+  "center": {
+    "lat": 37.2106254,
+    "lon": -93.2610337
+  },
+  "tags": {
+    "building": "retail",
+    "name": "STD Flea Market East"
+  }
+},
+{
+  "type": "way",
+  "id": 507408128,
+  "center": {
+    "lat": 32.3841773,
+    "lon": -96.8506642
+  },
+  "tags": {
+    "addr:city": "Waxahachie",
+    "addr:housenumber": "305",
+    "addr:postcode": "75165",
+    "addr:state": "TX",
+    "addr:street": "West Madison Street",
+    "amenity": "marketplace",
+    "building": "yes",
+    "name": "Red Barn Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 510016780,
+  "center": {
+    "lat": 37.2107449,
+    "lon": -93.2881656
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "building": "yes",
+    "name": "STD Flea Market Central"
+  }
+},
+{
+  "type": "way",
+  "id": 511865475,
+  "center": {
+    "lat": 38.5229906,
+    "lon": -106.0268641
+  },
+  "tags": {
+    "landuse": "commercial",
+    "name": "Salida Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 517131820,
+  "center": {
+    "lat": 34.8821706,
+    "lon": -82.1509446
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "building": "roof",
+    "name": "Barn Yard Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 517772892,
+  "center": {
+    "lat": 41.1861782,
+    "lon": -88.3170286
+  },
+  "tags": {
+    "demolished:building": "commercial",
+    "name": "indoor flea market"
+  }
+},
+{
+  "type": "way",
+  "id": 529114092,
+  "center": {
+    "lat": 32.8857393,
+    "lon": -98.4515673
+  },
+  "tags": {
+    "addr:city": "Graford",
+    "addr:housenumber": "142",
+    "addr:postcode": "76449",
+    "addr:state": "TX",
+    "addr:street": "Lavilla Road",
+    "amenity": "marketplace",
+    "building": "yes",
+    "name": "PK East VFD Auxiliary Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 532555710,
+  "center": {
+    "lat": 38.2084117,
+    "lon": -85.3432921
+  },
+  "tags": {
+    "building": "yes",
+    "building:levels": "1",
+    "building:material": "metal",
+    "colour": "blue",
+    "name": "Shelby County Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 543610163,
+  "center": {
+    "lat": 42.8481378,
+    "lon": -82.8609714
+  },
+  "tags": {
+    "landuse": "retail",
+    "name": "Armada Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 543668157,
+  "center": {
+    "lat": 34.0067233,
+    "lon": -117.4231679
+  },
+  "tags": {
+    "addr:city": "Riverside",
+    "addr:housenumber": "3770",
+    "addr:postcode": "92509",
+    "addr:state": "CA",
+    "addr:street": "Opal Street",
+    "amenity": "cinema",
+    "drive_in": "yes",
+    "name": "Rubidoux Drive In Theatre & Swap Meet",
+    "outdoor": "yes",
+    "pets_allowed": "no",
+    "screen": "3",
+    "website": "https://rubidouxdrivein.com/",
+    "wikidata": "Q44838422"
+  }
+},
+{
+  "type": "way",
+  "id": 544054325,
+  "center": {
+    "lat": 35.0885855,
+    "lon": -80.9186342
+  },
+  "tags": {
+    "addr:city": "Fort Mill",
+    "addr:housenumber": "3674",
+    "addr:postcode": "29715",
+    "addr:state": "SC",
+    "addr:street": "Highway 51",
+    "amenity": "marketplace",
+    "building": "yes",
+    "name": "Barnyard Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 544171936,
+  "center": {
+    "lat": 39.6591820,
+    "lon": -75.3774270
+  },
+  "tags": {
+    "building": "retail",
+    "name": "Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 544171942,
+  "center": {
+    "lat": 39.6607899,
+    "lon": -75.3756322
+  },
+  "tags": {
+    "building": "retail",
+    "name": "Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 545101364,
+  "center": {
+    "lat": 33.9754983,
+    "lon": -81.1569763
+  },
+  "tags": {
+    "landuse": "retail",
+    "name": "Barnyard Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 545101376,
+  "center": {
+    "lat": 33.9751574,
+    "lon": -81.1337229
+  },
+  "tags": {
+    "landuse": "retail",
+    "name": "US 1 Metro Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 545376853,
+  "center": {
+    "lat": 47.4920066,
+    "lon": -111.2269755
+  },
+  "tags": {
+    "building": "yes",
+    "name": "GF Mini Mall & Flea Market",
+    "shop": "mall"
+  }
+},
+{
+  "type": "way",
+  "id": 546946630,
+  "center": {
+    "lat": 37.1068245,
+    "lon": -82.5960590
+  },
+  "tags": {
+    "building": "commercial",
+    "name": "L&D Indoor Flea Market",
+    "shop": "variety_store"
+  }
+},
+{
+  "type": "way",
+  "id": 549241544,
+  "center": {
+    "lat": 35.0750814,
+    "lon": -78.9371006
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "building": "yes",
+    "name": "Bragg Boulevard Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 549466570,
+  "center": {
+    "lat": 38.1351720,
+    "lon": -90.5556730
+  },
+  "tags": {
+    "addr:city": "De Soto",
+    "addr:housenumber": "500",
+    "addr:postcode": "63020",
+    "addr:state": "MO",
+    "addr:street": "South Main Street",
+    "amenity": "marketplace",
+    "building": "yes",
+    "building:levels": "2",
+    "name": "Redfield's Flea Market",
+    "phone": "+1-636-586-3456"
+  }
+},
+{
+  "type": "way",
+  "id": 549797078,
+  "center": {
+    "lat": 38.4390439,
+    "lon": -90.9141610
+  },
+  "tags": {
+    "addr:city": "Union",
+    "addr:housenumber": "1539",
+    "addr:postcode": "63084",
+    "addr:state": "MO",
+    "addr:street": "State Highway AT",
+    "amenity": "marketplace",
+    "building": "yes",
+    "name": "Great American Flea Market in Union"
+  }
+},
+{
+  "type": "way",
+  "id": 552259944,
+  "center": {
+    "lat": 39.6333292,
+    "lon": -77.4076832
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Eyler's Indoor/Outdoor Flea Market",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "way",
+  "id": 554332212,
+  "center": {
+    "lat": 35.8569047,
+    "lon": -105.9990742
+  },
+  "tags": {
+    "landuse": "retail",
+    "name": "Santa Fe Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 565568309,
+  "center": {
+    "lat": 39.0266012,
+    "lon": -89.7586517
+  },
+  "tags": {
+    "building": "commercial",
+    "name": "Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 569791275,
+  "center": {
+    "lat": 38.7234951,
+    "lon": -90.2287585
+  },
+  "tags": {
+    "building": "commercial",
+    "name": "Odd Lots Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 572940977,
+  "center": {
+    "lat": 36.1391313,
+    "lon": -85.6244645
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Baxter Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 573858732,
+  "center": {
+    "lat": 33.8308439,
+    "lon": -118.0264857
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Swap Meet"
+  }
+},
+{
+  "type": "way",
+  "id": 575042730,
+  "center": {
+    "lat": 43.5235369,
+    "lon": -89.8022355
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 575388827,
+  "center": {
+    "lat": 38.7351112,
+    "lon": -83.8397896
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "building": "warehouse",
+    "building:use": "retail;boat_storage",
+    "name": "Ripley Flea Market",
+    "opening_hours": "Sa-Su 09:00-17:00",
+    "phone": "+1-937-213-0523"
+  }
+},
+{
+  "type": "way",
+  "id": 583252773,
+  "center": {
+    "lat": 38.9141761,
+    "lon": -78.1846829
+  },
+  "tags": {
+    "addr:city": "Front Royal",
+    "addr:housenumber": "240",
+    "addr:postcode": "22630",
+    "addr:state": "VA",
+    "addr:street": "South Commerce Avenue",
+    "amenity": "marketplace",
+    "name": "Andrick's Front Royal Flea Market",
+    "opening_hours": "Sa 08:30-14:30; Su 08:30-20:00"
+  }
+},
+{
+  "type": "way",
+  "id": 583754323,
+  "center": {
+    "lat": 34.8394241,
+    "lon": -84.3389378
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "landuse": "commercial",
+    "name": "Blue Ridge Flea Market",
+    "phone": "+1-706-276-7649"
+  }
+},
+{
+  "type": "way",
+  "id": 584335099,
+  "center": {
+    "lat": 38.1804145,
+    "lon": -94.7119005
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Big G's Flea Market",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "way",
+  "id": 584939795,
+  "center": {
+    "lat": 41.3684420,
+    "lon": -79.3048230
+  },
+  "tags": {
+    "check_date": "2023-08-20",
+    "landuse": "grass",
+    "name": "Leeper Flea Market",
+    "seasonal": "summer",
+    "shop": "flea_market"
+  }
+},
+{
+  "type": "way",
+  "id": 592098812,
+  "center": {
+    "lat": 34.1961565,
+    "lon": -77.9393935
+  },
+  "tags": {
+    "addr:city": "Wilmington",
+    "addr:housenumber": "2346",
+    "addr:postcode": "28401",
+    "addr:street": "Carolina Beach Road",
+    "amenity": "marketplace",
+    "name": "Starway Flea Market",
+    "phone": "+1 910 763 5520",
+    "was:amenity": "theatre",
+    "website": "http://www.starwayfleamarket.com/about.html"
+  }
+},
+{
+  "type": "way",
+  "id": 600849791,
+  "center": {
+    "lat": 33.8149339,
+    "lon": -86.8270878
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Warrior Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 601162633,
+  "center": {
+    "lat": 37.9382768,
+    "lon": -95.4085214
+  },
+  "tags": {
+    "building": "retail",
+    "name": "Tucker's Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 617909950,
+  "center": {
+    "lat": 45.3334085,
+    "lon": -93.4556348
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 624940664,
+  "center": {
+    "lat": 42.7975350,
+    "lon": -71.5949950
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Hollis Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 624940665,
+  "center": {
+    "lat": 42.7969383,
+    "lon": -71.5977250
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Hollis Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 629035739,
+  "center": {
+    "lat": 40.8882535,
+    "lon": -75.3114920
+  },
+  "tags": {
+    "addr:city": "Saylorsburg",
+    "addr:housenumber": "648",
+    "addr:postcode": "18353",
+    "addr:state": "PA",
+    "addr:street": "Old Route 115",
+    "amenity": "marketplace",
+    "name": "Blue Ridge Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 633292613,
+  "center": {
+    "lat": 42.3516670,
+    "lon": -83.1828292
+  },
+  "tags": {
+    "landuse": "retail",
+    "name": "Tireman Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 634010685,
+  "center": {
+    "lat": 31.9958927,
+    "lon": -81.2484755
+  },
+  "tags": {
+    "addr:city": "Savannah",
+    "addr:housenumber": "5901",
+    "addr:postcode": "31419",
+    "addr:state": "GA",
+    "addr:street": "Ogeechee Rd",
+    "landuse": "retail",
+    "name": "Keller's Flea Market",
+    "phone": "+1-912-927-4848",
+    "source": "local knowledge",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 668350719,
+  "center": {
+    "lat": 37.0240551,
+    "lon": -94.7350007
+  },
+  "tags": {
+    "addr:city": "Baxter Springs",
+    "addr:housenumber": "1128",
+    "addr:postcode": "66713",
+    "addr:state": "KS",
+    "addr:street": "Military Avenue",
+    "building": "commercial",
+    "name": "Baxter Flea Market",
+    "source": "esri_USDOT_Kansas"
+  }
+},
+{
+  "type": "way",
+  "id": 671959758,
+  "center": {
+    "lat": 36.9512255,
+    "lon": -94.7871788
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Quapaw Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 672204636,
+  "center": {
+    "lat": 35.8633666,
+    "lon": -82.4857065
+  },
+  "tags": {
+    "addr:housenumber": "3051",
+    "addr:street": "US Highway 19",
+    "building": "retail",
+    "name": "Billy Jack's Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 681004074,
+  "center": {
+    "lat": 36.9865151,
+    "lon": -121.9761247
+  },
+  "tags": {
+    "ID": "1292",
+    "Shape_area": "634037.188899",
+    "Shape_len": "3788.5982868",
+    "Zone": "C-2",
+    "amenity": "marketplace",
+    "name": "Santa Cruz Flea Market",
+    "note": "Flea Market on weekends",
+    "operator": "Goodwill Central Coast",
+    "upload_version": "5"
+  }
+},
+{
+  "type": "way",
+  "id": 688967740,
+  "center": {
+    "lat": 35.4533832,
+    "lon": -97.4790573
+  },
+  "tags": {
+    "addr:city": "Oaklahoma City",
+    "addr:housenumber": "1111",
+    "addr:postcode": "73129",
+    "addr:state": "OK",
+    "addr:street": "South Eastern Avenue",
+    "amenity": "marketplace",
+    "building": "retail",
+    "contact:facebook": "OldParisFleaMarket",
+    "email": "continuingdreams@yahoo.com",
+    "name": "Old Paris Flea Market",
+    "opening_hours": "Sa-Su 09:00-18:00",
+    "phone": "+1 405 670 2611",
+    "second_hand": "only",
+    "website": "https://oldparisfleamarket.website/"
+  }
+},
+{
+  "type": "way",
+  "id": 697293062,
+  "center": {
+    "lat": 37.3710054,
+    "lon": -121.8780662
+  },
+  "tags": {
+    "highway": "residential",
+    "lane_markings": "no",
+    "name": "Flea Market Place",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 698430892,
+  "center": {
+    "lat": 41.2575832,
+    "lon": -95.9023737
+  },
+  "tags": {
+    "addr:city": "Council Bluffs",
+    "addr:postcode": "51501",
+    "addr:state": "IA",
+    "building": "retail",
+    "building:levels": "1",
+    "name": "The Garage Flea Market",
+    "shop": "flea_market",
+    "source": "EsriWorldImagery"
+  }
+},
+{
+  "type": "way",
+  "id": 699752530,
+  "center": {
+    "lat": 40.6986454,
+    "lon": -73.9377007
+  },
+  "tags": {
+    "addr:housenumber": "867",
+    "addr:postcode": "11206",
+    "addr:street": "Broadway",
+    "amenity": "marketplace",
+    "name": "The Alley Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 705023072,
+  "center": {
+    "lat": 30.7538584,
+    "lon": -86.5660505
+  },
+  "tags": {
+    "addr:city": "Crestview",
+    "addr:housenumber": "572",
+    "addr:state": "FL",
+    "addr:street": "South Main Street",
+    "building": "yes",
+    "name": "Old Time Antiques & Flea Market",
+    "shop": "antiques"
+  }
+},
+{
+  "type": "way",
+  "id": 706219845,
+  "center": {
+    "lat": 41.0962051,
+    "lon": -80.6437353
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "building": "yes",
+    "name": "Youngstown Flea"
+  }
+},
+{
+  "type": "way",
+  "id": 708690069,
+  "center": {
+    "lat": 37.5213572,
+    "lon": -77.3663780
+  },
+  "tags": {
+    "addr:city": "Richmond",
+    "addr:housenumber": "3302",
+    "addr:postcode": "23231",
+    "addr:state": "VA",
+    "addr:street": "Williamsburg Road",
+    "building": "yes",
+    "name": "Supreme Flea Market",
+    "shop": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 722820556,
+  "center": {
+    "lat": 36.2464896,
+    "lon": -85.3921825
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "111 Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 723184679,
+  "center": {
+    "lat": 33.4094492,
+    "lon": -81.9917770
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Barnyard Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 726987844,
+  "center": {
+    "lat": 36.7881732,
+    "lon": -108.1060602
+  },
+  "tags": {
+    "landuse": "commercial",
+    "name": "Farmington Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 734478913,
+  "center": {
+    "lat": 39.1746490,
+    "lon": -76.6269008
+  },
+  "tags": {
+    "addr:city": "Glen Burnie",
+    "addr:country": "US",
+    "addr:housenumber": "167",
+    "addr:postcode": "21061",
+    "addr:state": "MD",
+    "addr:street": "8th Avenue Northeast",
+    "amenity": "marketplace",
+    "name": "8th Avenue Flea Market",
+    "opening_hours": "Sa-Su 06:00-14:00",
+    "surface": "paved",
+    "website": "https://www.facebook.com/people/8th-Ave-Flea-Market/100057153592558/"
+  }
+},
+{
+  "type": "way",
+  "id": 740431422,
+  "center": {
+    "lat": 33.5456460,
+    "lon": -117.7821432
+  },
+  "tags": {
+    "addr:city": "Laguna Beach",
+    "addr:housenumber": "450",
+    "addr:postcode": "92651",
+    "addr:street": "Ocean Avenue",
+    "building": "yes",
+    "name": "Flea Market",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "way",
+  "id": 743757868,
+  "center": {
+    "lat": 35.2731956,
+    "lon": -81.5509221
+  },
+  "tags": {
+    "addr:city": "Shelby",
+    "addr:housenumber": "1316",
+    "addr:postcode": "28152",
+    "addr:state": "NC",
+    "addr:street": "South Lafayette Street",
+    "amenity": "marketplace",
+    "building": "yes",
+    "building:levels": "3",
+    "name": "South Side Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 744199209,
+  "center": {
+    "lat": 32.5777499,
+    "lon": -117.0868191
+  },
+  "tags": {
+    "addr:city": "San Diego",
+    "addr:housenumber": "2170",
+    "addr:postcode": "92154",
+    "addr:state": "CA",
+    "addr:street": "Coronado Avenue",
+    "amenity": "cinema",
+    "description": "The South Bay Drive-in first set sail in 1958 and soon became a backyard vacation destination for San Diego area families with kids and young adults looking for an easy breezy date night under the stars.",
+    "drive_in": "yes",
+    "email": "info@southbaydrivein.com",
+    "name": "South Bay Drive-In Theatre & Swap Meet",
+    "outdoor": "yes",
+    "pets_allowed": "no",
+    "phone": "+1-619-423-2727",
+    "screen": "3",
+    "website": "https://southbaydrivein.com/",
+    "wikidata": "Q44838630"
+  }
+},
+{
+  "type": "way",
+  "id": 745242152,
+  "center": {
+    "lat": 33.4157883,
+    "lon": -111.6270515
+  },
+  "tags": {
+    "addr:city": "Mesa",
+    "addr:housenumber": "9452",
+    "addr:postcode": "85207",
+    "addr:state": "AZ",
+    "addr:street": "East Main Street",
+    "amenity": "marketplace",
+    "facebook": "https://www.facebook.com/Apache-Trail-Swap-Meet-220823548010360/",
+    "landuse": "retail",
+    "name": "Apache Trail Swap Meet",
+    "opening_hours": "Fr-Su 08:00-16:00",
+    "phone": "+1-480-220-1915",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 747180015,
+  "center": {
+    "lat": 34.9838897,
+    "lon": -85.2026877
+  },
+  "tags": {
+    "addr:city": "East Ridge",
+    "addr:housenumber": "400",
+    "addr:state": "TN",
+    "addr:street": "Direct Connection Drive",
+    "amenity": "marketplace",
+    "building": "yes",
+    "name": "I-75 Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 759442231,
+  "center": {
+    "lat": 42.5121285,
+    "lon": -70.8572236
+  },
+  "tags": {
+    "amenity": "recycling",
+    "name": "Swap Meet Area",
+    "recycling_type": "centre"
+  }
+},
+{
+  "type": "way",
+  "id": 760686903,
+  "center": {
+    "lat": 34.6882334,
+    "lon": -106.7685173
+  },
+  "tags": {
+    "landuse": "retail",
+    "name": "Belen Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 761915255,
+  "center": {
+    "lat": 30.7589926,
+    "lon": -98.2221243
+  },
+  "tags": {
+    "addr:city": "Burnet",
+    "addr:housenumber": "103",
+    "addr:postcode": "78611",
+    "addr:state": "TX",
+    "addr:street": "South Silver Street",
+    "amenity": "marketplace",
+    "building": "yes",
+    "name": "Pickers Paradise Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 771214802,
+  "center": {
+    "lat": 37.1658643,
+    "lon": -78.1162968
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "building": "commercial",
+    "name": "Crewe Farmer and Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 772217880,
+  "center": {
+    "lat": 42.2232524,
+    "lon": -89.0320881
+  },
+  "tags": {
+    "addr:city": "Rockford",
+    "addr:housenumber": "3913",
+    "addr:postcode": "61109",
+    "addr:state": "IL",
+    "addr:street": "Sandy Hollow Road",
+    "building": "yes",
+    "name": "Sandy Hollow Flea Market",
+    "phone": "+1-815-378-8492",
+    "shop": "variety_store"
+  }
+},
+{
+  "type": "way",
+  "id": 778720100,
+  "center": {
+    "lat": 39.4072915,
+    "lon": -81.4689527
+  },
+  "tags": {
+    "addr:state": "OH",
+    "building": "retail",
+    "building:levels": "1",
+    "name": "Rinky Dink Flea Market",
+    "source": "bing"
+  }
+},
+{
+  "type": "way",
+  "id": 779426230,
+  "center": {
+    "lat": 41.7122938,
+    "lon": -85.9652586
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "building": "yes",
+    "name": "You Never Know Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 783389262,
+  "center": {
+    "lat": 30.5146206,
+    "lon": -81.6368011
+  },
+  "tags": {
+    "addr:housenumber": "614",
+    "addr:street": "Pecan Park Road",
+    "amenity": "marketplace",
+    "name": "Pecan Park Flea & Farmers' Market"
+  }
+},
+{
+  "type": "way",
+  "id": 788244148,
+  "center": {
+    "lat": 40.3860544,
+    "lon": -75.5986167
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Jake's Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 792295432,
+  "center": {
+    "lat": 35.3607933,
+    "lon": -79.7537750
+  },
+  "tags": {
+    "addr:city": "Biscoe",
+    "addr:housenumber": "3177",
+    "addr:postcode": "27209",
+    "addr:state": "NC",
+    "addr:street": "NC-24",
+    "building": "yes",
+    "name": "Patriotic Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 800838052,
+  "center": {
+    "lat": 30.3140373,
+    "lon": -81.7641598
+  },
+  "tags": {
+    "building": "commercial",
+    "name": "Ramona Flea Market Office"
+  }
+},
+{
+  "type": "way",
+  "id": 802798584,
+  "center": {
+    "lat": 34.1517919,
+    "lon": -83.6521819
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Jefferson Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 803728669,
+  "center": {
+    "lat": 36.1034762,
+    "lon": -110.2251079
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Flea Market",
+    "opening_hours:covid19": "restricted"
+  }
+},
+{
+  "type": "way",
+  "id": 812709308,
+  "center": {
+    "lat": 35.5330874,
+    "lon": -100.9479813
+  },
+  "tags": {
+    "addr:city": "Pampa",
+    "addr:housenumber": "918",
+    "addr:postcode": "79065",
+    "addr:state": "TX",
+    "addr:street": "East Frederick Street",
+    "building": "yes",
+    "name": "Jim's Trading City Flea Market",
+    "shop": "antiques"
+  }
+},
+{
+  "type": "way",
+  "id": 815098610,
+  "center": {
+    "lat": 35.8132495,
+    "lon": -78.3317940
+  },
+  "tags": {
+    "addr:city": "Zebulon",
+    "addr:housenumber": "750",
+    "addr:postcode": "27597",
+    "addr:state": "NC",
+    "addr:street": "Pony Road",
+    "amenity": "marketplace",
+    "name": "Zebulon Flea Market",
+    "phone": "+19193755100",
+    "source": "microsoft/BuildingFootprints"
+  }
+},
+{
+  "type": "way",
+  "id": 825211861,
+  "center": {
+    "lat": 30.4712831,
+    "lon": -87.3054666
+  },
+  "tags": {
+    "addr:city": "Pensacola",
+    "addr:housenumber": "6550",
+    "addr:postcode": "32526",
+    "addr:state": "FL",
+    "addr:street": "Mobile Highway",
+    "building": "yes",
+    "name": "Franklin Antiques Flea Market",
+    "opening_hours": "Mo-Su 10:00-17:00",
+    "shop": "antiques"
+  }
+},
+{
+  "type": "way",
+  "id": 825775267,
+  "center": {
+    "lat": 34.4314042,
+    "lon": -84.4363092
+  },
+  "tags": {
+    "highway": "service",
+    "name": "Flea Market Road"
+  }
+},
+{
+  "type": "way",
+  "id": 826353753,
+  "center": {
+    "lat": 29.6128197,
+    "lon": -98.2594083
+  },
+  "tags": {
+    "addr:city": "Schertz",
+    "addr:housenumber": "18738",
+    "addr:postcode": "78108",
+    "addr:state": "TX",
+    "addr:street": "Interstate 35 North",
+    "amenity": "marketplace",
+    "name": "Bussey's Flea Market",
+    "opening_hours": "Sa-Su 07:00-17:00",
+    "phone": "+1-210-651-6830",
+    "website": "https://www.busseysfm.com"
+  }
+},
+{
+  "type": "way",
+  "id": 827889949,
+  "center": {
+    "lat": 35.4930755,
+    "lon": -78.3584125
+  },
+  "tags": {
+    "addr:city": "Smithfield",
+    "addr:housenumber": "1410",
+    "addr:postcode": "27577",
+    "addr:street": "South Brightleaf Boulevard",
+    "building": "yes",
+    "name": "Harper's Flea Market Mall",
+    "source": "microsoft/BuildingFootprints"
+  }
+},
+{
+  "type": "way",
+  "id": 828266072,
+  "center": {
+    "lat": 32.2805592,
+    "lon": -96.5294205
+  },
+  "tags": {
+    "addr:city": "Alma",
+    "addr:housenumber": "7320",
+    "addr:postcode": "75119",
+    "addr:state": "TX",
+    "addr:street": "South Interstate 45 Service Road",
+    "landuse": "commercial",
+    "name": "Alma Trade Center and Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 828605654,
+  "center": {
+    "lat": 34.6977303,
+    "lon": -83.0486140
+  },
+  "tags": {
+    "highway": "unclassified",
+    "name": "Flea Market Drive",
+    "surface": "unpaved"
+  }
+},
+{
+  "type": "way",
+  "id": 830769935,
+  "center": {
+    "lat": 32.2806478,
+    "lon": -96.5305531
+  },
+  "tags": {
+    "addr:city": "Alma",
+    "addr:housenumber": "7250",
+    "addr:street": "South Interstate 45 Service Road",
+    "landuse": "commercial",
+    "name": "Alma Trade Center and Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 840744340,
+  "center": {
+    "lat": 44.0068487,
+    "lon": -97.1144383
+  },
+  "tags": {
+    "addr:city": "Madison",
+    "addr:housenumber": "223",
+    "addr:postcode": "54042",
+    "addr:state": "SD",
+    "addr:street": "North Egan Avenue",
+    "building": "yes",
+    "name": "Four Seasons Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 848670166,
+  "center": {
+    "lat": 36.2101662,
+    "lon": -115.1019415
+  },
+  "tags": {
+    "landuse": "retail",
+    "name": "Broadacres Swap Meet"
+  }
+},
+{
+  "type": "way",
+  "id": 848949805,
+  "center": {
+    "lat": 41.8964202,
+    "lon": -87.8875118
+  },
+  "tags": {
+    "addr:city": "Melrose Park",
+    "addr:housenumber": "4600",
+    "addr:postcode": "60160",
+    "addr:state": "IL",
+    "addr:street": "Lake Street",
+    "amenity": "marketplace",
+    "building": "retail",
+    "building:levels": "2",
+    "name": "Swap-O-Rama Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 851300599,
+  "center": {
+    "lat": 36.4894494,
+    "lon": -94.4636731
+  },
+  "tags": {
+    "building": "yes",
+    "building:levels": "1",
+    "name": "State Line Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 878461530,
+  "center": {
+    "lat": 46.2317301,
+    "lon": -119.0498020
+  },
+  "tags": {
+    "addr:city": "Pasco",
+    "addr:housenumber": "3620",
+    "addr:postcode": "99301",
+    "addr:state": "WA",
+    "addr:street": "East Lewis Place",
+    "amenity": "marketplace",
+    "name": "Pasco Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 912455504,
+  "center": {
+    "lat": 36.1540021,
+    "lon": -83.2765945
+  },
+  "tags": {
+    "landuse": "brownfield",
+    "name": "Former I-81 Flea Market Site"
+  }
+},
+{
+  "type": "way",
+  "id": 928860200,
+  "center": {
+    "lat": 35.8236003,
+    "lon": -86.0865155
+  },
+  "tags": {
+    "landuse": "retail",
+    "name": "Higgins Woodbury Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 930678945,
+  "center": {
+    "lat": 33.4442363,
+    "lon": -94.0951999
+  },
+  "tags": {
+    "addr:city": "Texarkana",
+    "addr:housenumber": "3706",
+    "addr:postcode": "75501",
+    "addr:state": "TX",
+    "addr:street": "New Boston Road",
+    "building": "yes",
+    "name": "Treasure Trove Vintage Flea Market",
+    "shop": "antiques"
+  }
+},
+{
+  "type": "way",
+  "id": 932126514,
+  "center": {
+    "lat": 35.9800988,
+    "lon": -83.6177779
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Great Smokies Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 934085004,
+  "center": {
+    "lat": 41.2113142,
+    "lon": -80.7610537
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Treasures Flea Market",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "way",
+  "id": 938167057,
+  "center": {
+    "lat": 28.3294897,
+    "lon": -82.7035525
+  },
+  "tags": {
+    "landuse": "brownfield",
+    "name": "Old USA Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 954078403,
+  "center": {
+    "lat": 36.1419646,
+    "lon": -96.0826114
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "building": "industrial",
+    "name": "Flea Market Depot",
+    "phone": "+1 918 246 5008"
+  }
+},
+{
+  "type": "way",
+  "id": 957649927,
+  "center": {
+    "lat": 35.2524569,
+    "lon": -91.7005241
+  },
+  "tags": {
+    "building": "yes",
+    "name": "The Bee’s Knees Upscale Flea Market",
+    "shop": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 959808053,
+  "center": {
+    "lat": 41.7440592,
+    "lon": -72.2571088
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Mansfield Drive-In Flea market",
+    "opening_hours": "Su 08:00-14:00",
+    "pets_allowed": "no",
+    "website": "https://mansfielddrivein.com/flea-market/"
+  }
+},
+{
+  "type": "way",
+  "id": 963498607,
+  "center": {
+    "lat": 35.3262814,
+    "lon": -94.3024897
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Stop & Shop Flea Market",
+    "shop": "antiques"
+  }
+},
+{
+  "type": "way",
+  "id": 965998587,
+  "center": {
+    "lat": 32.4584214,
+    "lon": -100.4011073
+  },
+  "tags": {
+    "addr:city": "Sweetwater",
+    "addr:housenumber": "1104",
+    "addr:postcode": "79556",
+    "addr:state": "TX",
+    "addr:street": "Lamar Street",
+    "building": "yes",
+    "name": "Lamar Street Flea Market",
+    "shop": "charity"
+  }
+},
+{
+  "type": "way",
+  "id": 967409326,
+  "center": {
+    "lat": 32.4375395,
+    "lon": -99.6366873
+  },
+  "tags": {
+    "addr:city": "Abilene",
+    "addr:housenumber": "5423",
+    "addr:postcode": "79601",
+    "addr:state": "TX",
+    "addr:street": "East Highway 80",
+    "building": "yes",
+    "name": "Elmdale Flea Market",
+    "shop": "collector"
+  }
+},
+{
+  "type": "way",
+  "id": 978610982,
+  "center": {
+    "lat": 34.0759053,
+    "lon": -117.4340385
+  },
+  "tags": {
+    "addr:city": "Fontana",
+    "addr:housenumber": "9773",
+    "addr:postcode": "92335",
+    "addr:state": "CA",
+    "addr:street": "Sierra Avenue",
+    "building": "retail",
+    "name": "The Fontana Indoor Swap Meet",
+    "opening_hours": "Mo-Su 10:00-18:00; Tu off; Fr,Sa 10:00-18:30",
+    "shop": "supermarket",
+    "website": "https://fontanaindoorswapmeet.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 981710846,
+  "center": {
+    "lat": 33.6557291,
+    "lon": -85.1402691
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "landuse": "commercial",
+    "name": "West Georgia Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 981873937,
+  "center": {
+    "lat": 32.4799163,
+    "lon": -94.0597169
+  },
+  "tags": {
+    "addr:city": "Waskom",
+    "addr:housenumber": "200",
+    "addr:postcode": "75692",
+    "addr:state": "TX",
+    "addr:street": "North Lake Street",
+    "building": "yes",
+    "name": "Waskom Flea Market",
+    "shop": "antiques"
+  }
+},
+{
+  "type": "way",
+  "id": 989705645,
+  "center": {
+    "lat": 34.7654052,
+    "lon": -84.9169344
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Red Barn Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 993362142,
+  "center": {
+    "lat": 41.1860983,
+    "lon": -88.3170336
+  },
+  "tags": {
+    "building": "commercial",
+    "name": "Indoor Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1001180493,
+  "center": {
+    "lat": 30.8288060,
+    "lon": -82.0049449
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Flea Market",
+    "shop": "farm"
+  }
+},
+{
+  "type": "way",
+  "id": 1013616303,
+  "center": {
+    "lat": 35.5918158,
+    "lon": -92.4555999
+  },
+  "tags": {
+    "addr:city": "Clinton",
+    "addr:housenumber": "144",
+    "addr:postcode": "72031",
+    "addr:state": "AR",
+    "addr:street": "Highway 65 South",
+    "amenity": "marketplace",
+    "building": "commercial",
+    "name": "Howard's Flea Market",
+    "phone": "+1-501-757-1725",
+    "second_hand": "only",
+    "source": "esri_USDOT_Arkansas;microsoft/BuildingFootprints"
+  }
+},
+{
+  "type": "way",
+  "id": 1021807259,
+  "center": {
+    "lat": 35.5772431,
+    "lon": -88.8124258
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Cowboy Jim's Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1022457649,
+  "center": {
+    "lat": 38.3986085,
+    "lon": -81.8360980
+  },
+  "tags": {
+    "addr:city": "Nitro",
+    "addr:full": "410 1st Avenue South",
+    "addr:housenumber": "410",
+    "addr:postcode": "25143",
+    "addr:state": "WV",
+    "addr:street": "1st Avenue South",
+    "building": "yes",
+    "name": "Brandywine Flea Market",
+    "source": "microsoft/BuildingFootprints"
+  }
+},
+{
+  "type": "way",
+  "id": 1025840875,
+  "center": {
+    "lat": 40.2237700,
+    "lon": -74.1402805
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "building": "yes",
+    "name": "Collingwood Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1039843163,
+  "center": {
+    "lat": 27.2173040,
+    "lon": -80.8285315
+  },
+  "tags": {
+    "building": "commercial",
+    "name": "Trading Post Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1040228017,
+  "center": {
+    "lat": 40.1778983,
+    "lon": -85.3652395
+  },
+  "tags": {
+    "building": "commercial",
+    "name": "Frankie D's Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1049195468,
+  "center": {
+    "lat": 40.7954742,
+    "lon": -80.6438603
+  },
+  "tags": {
+    "addr:city": "Rogers",
+    "addr:housenumber": "45625",
+    "addr:postcode": "44455",
+    "addr:state": "OH",
+    "addr:street": "Old State Rte 154",
+    "amenity": "marketplace",
+    "landuse": "commercial",
+    "name": "Rogers Community Auction and Flea Market",
+    "website": "https://rogersohio.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 1049968582,
+  "center": {
+    "lat": 38.2069700,
+    "lon": -77.5078223
+  },
+  "tags": {
+    "addr:city": "Fredericksburg",
+    "addr:housenumber": "9030",
+    "addr:postcode": "22407",
+    "addr:state": "VA",
+    "addr:street": "Patriot Highway",
+    "building": "retail",
+    "name": "Massaponax Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1049968584,
+  "center": {
+    "lat": 38.2070889,
+    "lon": -77.5087926
+  },
+  "tags": {
+    "addr:city": "Fredericksburg",
+    "addr:housenumber": "9034",
+    "addr:postcode": "22407",
+    "addr:state": "VA",
+    "addr:street": "Patriot Highway",
+    "building": "retail",
+    "name": "Massaponax Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1049968589,
+  "center": {
+    "lat": 38.2067321,
+    "lon": -77.5075137
+  },
+  "tags": {
+    "addr:city": "Fredericksburg",
+    "addr:housenumber": "9024",
+    "addr:postcode": "22407",
+    "addr:state": "VA",
+    "addr:street": "Patriot Highway",
+    "demolished:building": "retail",
+    "name": "Franks Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1054318140,
+  "center": {
+    "lat": 39.5734947,
+    "lon": -82.5181314
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "building": "yes",
+    "name": "Farmers Flea Market",
+    "not:brand:wikidata": "Q1396863"
+  }
+},
+{
+  "type": "way",
+  "id": 1055562632,
+  "center": {
+    "lat": 42.5409404,
+    "lon": -96.3605529
+  },
+  "tags": {
+    "addr:city": "Sioux City",
+    "addr:housenumber": "3915",
+    "addr:postcode": "51108",
+    "addr:state": "IA",
+    "addr:street": "Floyd Boulevard",
+    "building": "retail",
+    "name": "Kathy's Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1060361896,
+  "center": {
+    "lat": 30.6715868,
+    "lon": -83.2133186
+  },
+  "tags": {
+    "addr:city": "Lake Park",
+    "addr:housenumber": "5465",
+    "addr:postcode": "31636",
+    "addr:state": "GA",
+    "addr:street": "Mill Store Road",
+    "amenity": "marketplace",
+    "contact:facebook": "https://www.facebook.com/barginvillefleamarket/",
+    "name": "Bargainville Flea Market",
+    "opening_hours": "Sa-Su 06:00-17:00",
+    "phone": "+1-229-559-0141"
+  }
+},
+{
+  "type": "way",
+  "id": 1061229879,
+  "center": {
+    "lat": 40.6625436,
+    "lon": -73.8696681
+  },
+  "tags": {
+    "addr:city": "Brooklyn",
+    "addr:housenumber": "700",
+    "addr:postcode": "11208",
+    "addr:state": "NY",
+    "addr:street": "Fountain Avenue",
+    "amenity": "marketplace",
+    "name": "Aquaduck Fleamarket",
+    "opening_hours": "Tu,Fr-Su 08:00-18:00",
+    "second_hand": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1066846367,
+  "center": {
+    "lat": 34.0287128,
+    "lon": -83.3979073
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "landuse": "commercial",
+    "name": "J&J Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1068070901,
+  "center": {
+    "lat": 38.6520982,
+    "lon": -78.6685738
+  },
+  "tags": {
+    "building": "yes",
+    "name": "New Market Flea Market",
+    "shop": "antiques"
+  }
+},
+{
+  "type": "way",
+  "id": 1076089595,
+  "center": {
+    "lat": 42.6642986,
+    "lon": -83.3308762
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "building": "retail",
+    "name": "Dixieland Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1077272698,
+  "center": {
+    "lat": 32.4998809,
+    "lon": -95.5836326
+  },
+  "tags": {
+    "addr:city": "Van",
+    "addr:housenumber": "25114",
+    "addr:postcode": "75790",
+    "addr:state": "TX",
+    "addr:street": "Interstate 20 West",
+    "building": "yes",
+    "name": "I-20 Flea Market",
+    "shop": "antiques"
+  }
+},
+{
+  "type": "way",
+  "id": 1078914743,
+  "center": {
+    "lat": 33.8632503,
+    "lon": -78.6554890
+  },
+  "tags": {
+    "landuse": "retail",
+    "name": "North Myrtle Beach Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1079884027,
+  "center": {
+    "lat": 40.3886527,
+    "lon": -78.4336687
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Leighty's Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1080048821,
+  "center": {
+    "lat": 39.9759435,
+    "lon": -81.8268398
+  },
+  "tags": {
+    "addr:city": "Norwich",
+    "addr:housenumber": "8645",
+    "addr:postcode": "43767",
+    "addr:state": "OH",
+    "addr:street": "East Pike",
+    "building": "yes",
+    "building:levels": "2",
+    "contact:facebook": "https://www.facebook.com/profile.php?id=100057091704851",
+    "contact:phone": "+1 740-605-8685",
+    "name": "National Road Flea Market",
+    "opening_hours": "We-Su 10:00-17:00, Mo-Tu off",
+    "operator": "John Kuhn",
+    "second_hand": "yes",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "way",
+  "id": 1083364200,
+  "center": {
+    "lat": 33.6053070,
+    "lon": -78.9913973
+  },
+  "tags": {
+    "landuse": "retail",
+    "name": "Hudson's Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1084499389,
+  "center": {
+    "lat": 37.3986176,
+    "lon": -77.4288458
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "landuse": "retail",
+    "name": "Bellwood Drive-In Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1086855214,
+  "center": {
+    "lat": 48.1838836,
+    "lon": -117.0126163
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Oldtown Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1090297491,
+  "center": {
+    "lat": 38.7358263,
+    "lon": -82.8596336
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Wheelersburg Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1101820967,
+  "center": {
+    "lat": 38.8176010,
+    "lon": -86.5176850
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "building": "yes",
+    "name": "Hwy 37 Flea Market",
+    "source": "microsoft/BuildingFootprints"
+  }
+},
+{
+  "type": "way",
+  "id": 1121497678,
+  "center": {
+    "lat": 37.2832377,
+    "lon": -83.2313111
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Hazard Village Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1123808067,
+  "center": {
+    "lat": 41.0908563,
+    "lon": -80.5864696
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "building": "yes",
+    "name": "Four Seasons Flea & Farm Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1124516085,
+  "center": {
+    "lat": 35.8574633,
+    "lon": -83.9576900
+  },
+  "tags": {
+    "landuse": "brownfield",
+    "name": "Green Acres Flea Market Site"
+  }
+},
+{
+  "type": "way",
+  "id": 1125349909,
+  "center": {
+    "lat": 29.5959991,
+    "lon": -95.2894302
+  },
+  "tags": {
+    "addr:city": "Pearland",
+    "addr:housenumber": "1014",
+    "addr:postcode": "77581",
+    "addr:state": "TX",
+    "addr:street": "North Main Street",
+    "landuse": "retail",
+    "name": "Cole's Flea Market",
+    "opening_hours": "Sa-Su 08:00-17:00",
+    "phone": "+1-281-485-2277"
+  }
+},
+{
+  "type": "way",
+  "id": 1126357942,
+  "center": {
+    "lat": 35.4040279,
+    "lon": -108.2187914
+  },
+  "tags": {
+    "landuse": "retail",
+    "name": "Diné Bé Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1151618819,
+  "center": {
+    "lat": 41.5203428,
+    "lon": -73.4250167
+  },
+  "tags": {
+    "addr:city": "New Milford",
+    "addr:housenumber": "490",
+    "addr:postcode": "06776",
+    "addr:state": "CT",
+    "addr:street": "Danbury Road",
+    "amenity": "marketplace",
+    "name": "Elephant's Trunk Flea Market",
+    "opening_hours": "Apr-Dec Su 07:00-14:00",
+    "phone": "+1-860-355-1448",
+    "website": "https://www.etflea.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 1156359927,
+  "center": {
+    "lat": 37.8133584,
+    "lon": -90.4504154
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1156378430,
+  "center": {
+    "lat": 37.7282292,
+    "lon": -90.4279971
+  },
+  "tags": {
+    "addr:city": "Farminton",
+    "addr:housenumber": "2325",
+    "addr:postcode": "63640",
+    "addr:state": "MO",
+    "addr:street": "State Highway H",
+    "amenity": "marketplace",
+    "building": "yes",
+    "name": "Red's Flea Market",
+    "opening_hours": "Su-Th 10:00-17:00, Fr-Sa 10:00-18:00"
+  }
+},
+{
+  "type": "way",
+  "id": 1160786190,
+  "center": {
+    "lat": 34.8740462,
+    "lon": -82.7447689
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Pickens Bargain Exchange Flea Market (Covered Booths)"
+  }
+},
+{
+  "type": "way",
+  "id": 1160786191,
+  "center": {
+    "lat": 34.8738656,
+    "lon": -82.7458137
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Pickens Bargain Exchange Flea Market (Covered Booths)"
+  }
+},
+{
+  "type": "way",
+  "id": 1160786192,
+  "center": {
+    "lat": 34.8736685,
+    "lon": -82.7464989
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Pickens Bargain Exchange Flea Market (Covered Booths)"
+  }
+},
+{
+  "type": "way",
+  "id": 1160786193,
+  "center": {
+    "lat": 34.8722359,
+    "lon": -82.7503969
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Pickens Bargain Exchange Flea Market (outdoor Booths)"
+  }
+},
+{
+  "type": "way",
+  "id": 1160786194,
+  "center": {
+    "lat": 34.8723557,
+    "lon": -82.7504604
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Pickens Bargain Exchange Flea Market (outdoor Booths)"
+  }
+},
+{
+  "type": "way",
+  "id": 1160786195,
+  "center": {
+    "lat": 34.8725469,
+    "lon": -82.7504718
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Pickens Bargain Exchange Flea Market (outdoor Booths)"
+  }
+},
+{
+  "type": "way",
+  "id": 1160786200,
+  "center": {
+    "lat": 34.8735275,
+    "lon": -82.7463501
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Pickens Bargain Exchange Flea Market (outdoor Booths)"
+  }
+},
+{
+  "type": "way",
+  "id": 1160786201,
+  "center": {
+    "lat": 34.8734344,
+    "lon": -82.7463020
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Pickens Bargain Exchange Flea Market (outdoor Booths)"
+  }
+},
+{
+  "type": "way",
+  "id": 1160786202,
+  "center": {
+    "lat": 34.8732516,
+    "lon": -82.7462734
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Pickens Bargain Exchange Flea Market (outdoor Booths)"
+  }
+},
+{
+  "type": "way",
+  "id": 1160786203,
+  "center": {
+    "lat": 34.8732136,
+    "lon": -82.7458867
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Pickens Bargain Exchange Flea Market (outdoor Booths)"
+  }
+},
+{
+  "type": "way",
+  "id": 1160786204,
+  "center": {
+    "lat": 34.8740412,
+    "lon": -82.7446003
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Pickens Bargain Exchange Flea Market (outdoor Booths)"
+  }
+},
+{
+  "type": "way",
+  "id": 1160786205,
+  "center": {
+    "lat": 34.8742702,
+    "lon": -82.7444343
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Pickens Bargain Exchange Flea Market (outdoor Booths)"
+  }
+},
+{
+  "type": "way",
+  "id": 1160786206,
+  "center": {
+    "lat": 34.8741600,
+    "lon": -82.7449187
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Pickens Bargain Exchange Flea Market (outdoor Booths)"
+  }
+},
+{
+  "type": "way",
+  "id": 1160786207,
+  "center": {
+    "lat": 34.8742231,
+    "lon": -82.7450149
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Pickens Bargain Exchange Flea Market (outdoor Booths)"
+  }
+},
+{
+  "type": "way",
+  "id": 1160946857,
+  "center": {
+    "lat": 32.3540828,
+    "lon": -97.3665348
+  },
+  "tags": {
+    "addr:city": "Cleburne",
+    "addr:housenumber": "1300",
+    "addr:state": "TX",
+    "addr:street": "East Henderson Street",
+    "amenity": "marketplace",
+    "mapillary": "177305784671595",
+    "name": "Cleburne Flea Market",
+    "second_hand": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1163982330,
+  "center": {
+    "lat": 35.4835907,
+    "lon": -78.3679609
+  },
+  "tags": {
+    "addr:city": "Smithfield",
+    "addr:housenumber": "2320",
+    "addr:postcode": "27577",
+    "addr:street": "South Brightleaf Boulevard",
+    "building": "yes",
+    "name": "Brightleaf Flea Market LLC",
+    "source": "microsoft/BuildingFootprints"
+  }
+},
+{
+  "type": "way",
+  "id": 1167801240,
+  "center": {
+    "lat": 39.5453999,
+    "lon": -77.9065082
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Spring Mills Flea Market",
+    "opening_hours": "Sa,Su 07:00-19:00",
+    "second_hand": "only"
+  }
+},
+{
+  "type": "way",
+  "id": 1168191943,
+  "center": {
+    "lat": 34.0690194,
+    "lon": -117.4215678
+  },
+  "tags": {
+    "addr:city": "Fontana",
+    "addr:housenumber": "17565",
+    "addr:postcode": "92316",
+    "addr:state": "CA",
+    "addr:street": "Valley Boulevard",
+    "landuse": "retail",
+    "name": "Bel- Air Swap Meet",
+    "website": "http://www.belairswapmeet.org"
+  }
+},
+{
+  "type": "way",
+  "id": 1172324478,
+  "center": {
+    "lat": 41.5770278,
+    "lon": -80.5666857
+  },
+  "tags": {
+    "addr:city": "Andover",
+    "addr:housenumber": "6352",
+    "addr:postcode": "44003",
+    "addr:state": "OH",
+    "addr:street": "Marvin Road",
+    "amenity": "marketplace",
+    "name": "Pymatuning Lake Flea Market",
+    "second_hand": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1180782731,
+  "center": {
+    "lat": 33.5282432,
+    "lon": -81.1204202
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Giant Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1189071442,
+  "center": {
+    "lat": 37.7949421,
+    "lon": -122.3926926
+  },
+  "tags": {
+    "addr:unit": "37",
+    "amenity": "marketplace",
+    "check_date": "2026-08-08",
+    "indoor": "room",
+    "level": "0",
+    "name": "Fog City Flea Trading Post",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1193057358,
+  "center": {
+    "lat": 40.6044319,
+    "lon": -77.7217701
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Belleville Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1199666238,
+  "center": {
+    "lat": 38.6720828,
+    "lon": -87.0423560
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Gasthof Flea Market",
+    "shop": "antiques"
+  }
+},
+{
+  "type": "way",
+  "id": 1209187741,
+  "center": {
+    "lat": 33.7317820,
+    "lon": -118.0055939
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Swap Meet"
+  }
+},
+{
+  "type": "way",
+  "id": 1210788722,
+  "center": {
+    "lat": 44.6727303,
+    "lon": -84.1290367
+  },
+  "tags": {
+    "addr:city": "Mio",
+    "addr:housenumber": "317",
+    "addr:postcode": "48647",
+    "addr:state": "MI",
+    "addr:street": "South Mount Tom Road",
+    "building": "roof",
+    "name": "Mio Flea Market",
+    "phone": "+1-989-808-8035",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "way",
+  "id": 1210824525,
+  "center": {
+    "lat": 39.2467606,
+    "lon": -82.4778655
+  },
+  "tags": {
+    "addr:city": "McArthur",
+    "addr:postcode": "45651",
+    "addr:state": "OH",
+    "addr:street": "East Main Street",
+    "building": "retail",
+    "name": "The Outpost Flea Market and Military Surplus Store",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "way",
+  "id": 1216951579,
+  "center": {
+    "lat": 41.6574606,
+    "lon": -87.7279174
+  },
+  "tags": {
+    "addr:city": "Alsip",
+    "addr:housenumber": "4350",
+    "addr:postcode": "60803",
+    "addr:state": "IL",
+    "addr:street": "West 129th Street",
+    "amenity": "marketplace",
+    "building": "industrial",
+    "name": "Swap-O-Rama Flea Market",
+    "operator": "Swap-O-Rama Flea Markets",
+    "website": "http://www.swap-o-rama.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 1219140768,
+  "center": {
+    "lat": 33.7355683,
+    "lon": -84.2326827
+  },
+  "tags": {
+    "building": "commercial",
+    "layer": "1",
+    "name": "285 Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1226757779,
+  "center": {
+    "lat": 35.7905597,
+    "lon": -77.6368480
+  },
+  "tags": {
+    "addr:city": "Pinetops",
+    "addr:housenumber": "120",
+    "addr:postcode": "27864",
+    "addr:state": "NC",
+    "addr:street": "East Hamlet Street",
+    "building": "yes",
+    "name": "Farmer's Flea Market",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "way",
+  "id": 1229087416,
+  "center": {
+    "lat": 36.9734049,
+    "lon": -84.1060304
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Cumberland Parkway Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1230311383,
+  "center": {
+    "lat": 30.3326276,
+    "lon": -97.6304453
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "area": "yes",
+    "landuse": "retail",
+    "name": "Austin Country Flea Market",
+    "note": "Located on former landfill area, see https://www.austintexas.gov/sites/default/files/files/Watershed/regulations/19_us_290_regency_park_travis_co_fs.pdf"
+  }
+},
+{
+  "type": "way",
+  "id": 1240358726,
+  "center": {
+    "lat": 21.3862549,
+    "lon": -157.9442982
+  },
+  "tags": {
+    "disused:amenity": "marketplace",
+    "name": "Kam Swap Meet"
+  }
+},
+{
+  "type": "way",
+  "id": 1245665275,
+  "center": {
+    "lat": 33.8899197,
+    "lon": -118.0345871
+  },
+  "tags": {
+    "addr:city": "Santa Fe Springs",
+    "addr:housenumber": "13963",
+    "addr:postcode": "90670",
+    "addr:state": "CA",
+    "addr:street": "Alondra Boulevard",
+    "landuse": "retail",
+    "name": "Santa Fe Springs Swap Meet",
+    "phone": "+1-562-921-4359",
+    "website": "https://sfsswapmeet.com/",
+    "wikidata": "Q124475018",
+    "wikipedia": "en:Santa Fe Springs Swap Meet"
+  }
+},
+{
+  "type": "way",
+  "id": 1252440891,
+  "center": {
+    "lat": 35.8571168,
+    "lon": -82.0484690
+  },
+  "tags": {
+    "addr:city": "Spruce Pine",
+    "addr:housenumber": "14877",
+    "addr:postcode": "28777",
+    "addr:state": "NC",
+    "addr:street": "NC-226",
+    "amenity": "marketplace",
+    "building": "yes",
+    "name": "Parkway Flea & Farmers Market",
+    "phone": "+1-828-208-5881"
+  }
+},
+{
+  "type": "way",
+  "id": 1258911404,
+  "center": {
+    "lat": 34.0021986,
+    "lon": -118.2405345
+  },
+  "tags": {
+    "addr:city": "Los Angeles",
+    "addr:housenumber": "4500",
+    "addr:postcode": "90058",
+    "addr:state": "CA",
+    "addr:street": "South Alameda Street",
+    "description": "Popular Latino market with individual vendor stalls selling wide range of ethnic products from cooking supplies and food to clothes and electronics. Lively and friendly.",
+    "landuse": "retail",
+    "name": "Alameda Swap Meet",
+    "opening_hours": "Mo-Su 08:00-21:00",
+    "shop": "mall"
+  }
+},
+{
+  "type": "way",
+  "id": 1259559929,
+  "center": {
+    "lat": 33.6880195,
+    "lon": -86.4721616
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "building": "roof",
+    "name": "Margaret Flea Market",
+    "note": "Unsure if this flea market is still in use"
+  }
+},
+{
+  "type": "way",
+  "id": 1264689394,
+  "center": {
+    "lat": 39.0634333,
+    "lon": -78.1422414
+  },
+  "tags": {
+    "landuse": "retail",
+    "name": "Shen-Valley Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1279199211,
+  "center": {
+    "lat": 37.6033413,
+    "lon": -76.5681753
+  },
+  "tags": {
+    "addr:city": "Saluda",
+    "addr:housenumber": "165",
+    "addr:postcode": "23149",
+    "addr:state": "VA",
+    "addr:street": "Urbanna Road",
+    "building": "yes",
+    "name": "Urbanna Flea Market & Antiques",
+    "phone": "+1-804-758-4042",
+    "shop": "antiques"
+  }
+},
+{
+  "type": "way",
+  "id": 1280992264,
+  "center": {
+    "lat": 38.3784088,
+    "lon": -122.7997651
+  },
+  "tags": {
+    "addr:city": "Sebastopol",
+    "addr:housenumber": "2200",
+    "addr:postcode": "95407",
+    "addr:state": "CA",
+    "addr:street": "Gravenstein Highway South",
+    "amenity": "marketplace",
+    "building": "no",
+    "name": "Midgley Flea Market",
+    "opening_hours": "Su 06:30-15:00",
+    "website": "https://mfleamarket.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 1292443574,
+  "center": {
+    "lat": 36.1754345,
+    "lon": -94.2210663
+  },
+  "tags": {
+    "addr:city": "Springdale",
+    "addr:country": "US",
+    "addr:full": "121 Industrial Circle West",
+    "addr:housenumber": "121",
+    "addr:postcode": "72762",
+    "addr:state": "AR",
+    "addr:street": "Industrial Circle West",
+    "amenity": "marketplace",
+    "building": "yes",
+    "name": "Tontitown Flea Market & Antique mall",
+    "source": "microsoft/BuildingFootprints"
+  }
+},
+{
+  "type": "way",
+  "id": 1299894750,
+  "center": {
+    "lat": 36.1786409,
+    "lon": -94.6056895
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Hillbilly Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1305590525,
+  "center": {
+    "lat": 40.5889859,
+    "lon": -74.4475421
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "mapillary": "1034634324679098",
+    "name": "Flea Market",
+    "operator": "Arbor Firehouse",
+    "source": "survey;https://www.fleamarketmalls.com/market/arbor-fire-department-flea-market/"
+  }
+},
+{
+  "type": "way",
+  "id": 1307476444,
+  "center": {
+    "lat": 36.4456167,
+    "lon": -76.3275720
+  },
+  "tags": {
+    "addr:city": "South Mills",
+    "addr:housenumber": "201",
+    "addr:postcode": "27976",
+    "addr:state": "NC",
+    "addr:street": "Main Street",
+    "building": "yes",
+    "name": "Janet's Flea Market",
+    "operator": "Janet Inge",
+    "phone": "+12527715214",
+    "shop": "antiques"
+  }
+},
+{
+  "type": "way",
+  "id": 1307976113,
+  "center": {
+    "lat": 32.3502991,
+    "lon": -97.3772287
+  },
+  "tags": {
+    "addr:city": "Cleburne",
+    "addr:housenumber": "925",
+    "addr:state": "TX",
+    "addr:street": "East Henderson Street",
+    "amenity": "marketplace",
+    "facebook": "https://www.facebook.com/pages/Burds-Flea-Market/221549337873833",
+    "landuse": "retail",
+    "mapillary": "606776058171392",
+    "name": "Burd's Flea Market",
+    "phone": "+1-817-487-8979"
+  }
+},
+{
+  "type": "way",
+  "id": 1309034890,
+  "center": {
+    "lat": 27.4555107,
+    "lon": -99.4788456
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Las Palmas Flea Market/Pulga"
+  }
+},
+{
+  "type": "way",
+  "id": 1312345710,
+  "center": {
+    "lat": 39.3083216,
+    "lon": -77.8062441
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Rt. 340 Harpers Ferry Indoor/Outdoor Flea Market",
+    "shop": "antiques"
+  }
+},
+{
+  "type": "way",
+  "id": 1318428377,
+  "center": {
+    "lat": 42.8599993,
+    "lon": -72.8533044
+  },
+  "tags": {
+    "addr:city": "Wilmington",
+    "addr:housenumber": "236",
+    "addr:postcode": "05363",
+    "addr:state": "VT",
+    "addr:street": "Vermont Route 9",
+    "landuse": "commercial",
+    "name": "Wilmington Antique Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1339125242,
+  "center": {
+    "lat": 34.1984129,
+    "lon": -79.6861330
+  },
+  "tags": {
+    "addr:city": "Florence",
+    "addr:housenumber": "4001",
+    "addr:postcode": "29506",
+    "addr:state": "SC",
+    "addr:street": "East Palmetto Street",
+    "amenity": "marketplace",
+    "name": "Florence Flea Market",
+    "opening_hours": "Sa 07:00-17:00; Su 08:00-17:00"
+  }
+},
+{
+  "type": "way",
+  "id": 1339125246,
+  "center": {
+    "lat": 34.1982674,
+    "lon": -79.6863487
+  },
+  "tags": {
+    "highway": "unclassified",
+    "lanes": "2",
+    "name": "North Flea Market Road",
+    "oneway": "yes",
+    "surface": "unpaved",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Florence, SC",
+    "tiger:name_base": "Flea Market",
+    "tiger:name_direction_prefix": "N",
+    "tiger:name_type": "Rd",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "29506",
+    "tiger:zip_right": "29506"
+  }
+},
+{
+  "type": "way",
+  "id": 1339125247,
+  "center": {
+    "lat": 34.1971410,
+    "lon": -79.6867991
+  },
+  "tags": {
+    "highway": "unclassified",
+    "lanes": "2",
+    "name": "North Flea Market Road",
+    "surface": "paved",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Florence, SC",
+    "tiger:name_base": "Flea Market",
+    "tiger:name_direction_prefix": "N",
+    "tiger:name_type": "Rd",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "29506",
+    "tiger:zip_right": "29506"
+  }
+},
+{
+  "type": "way",
+  "id": 1339125248,
+  "center": {
+    "lat": 34.1989358,
+    "lon": -79.6850814
+  },
+  "tags": {
+    "highway": "unclassified",
+    "lanes": "2",
+    "name": "North Flea Market Road",
+    "surface": "paved",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Florence, SC",
+    "tiger:name_base": "Flea Market",
+    "tiger:name_direction_prefix": "N",
+    "tiger:name_type": "Rd",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "29506",
+    "tiger:zip_right": "29506"
+  }
+},
+{
+  "type": "way",
+  "id": 1347148697,
+  "center": {
+    "lat": 34.0484465,
+    "lon": -86.1822203
+  },
+  "tags": {
+    "addr:city": "Atalla",
+    "addr:housenumber": "11301",
+    "addr:postcode": "35954",
+    "addr:state": "AL",
+    "addr:street": "US 278 W",
+    "amenity": "marketplace",
+    "contact:facebook": "https://www.facebook.com/MountainTop-Flea-Market-107771791420655",
+    "contact:instagram": "https://www.instagram.com/mountaintopfleamarket/",
+    "contact:linkedin": "https://www.linkedin.com/company/mountain-top-flea-market/",
+    "email": "mountaintopfleamarket@gmail.com",
+    "name": "Mountain Top Flea Market",
+    "opening_hours": "Su 05:30-16:00",
+    "organic": "yes",
+    "phone": "+1 256-601-7190",
+    "start_date": "1971",
+    "toilets": "yes",
+    "website": "https://www.mountaintopfleamarket.net"
+  }
+},
+{
+  "type": "way",
+  "id": 1355736808,
+  "center": {
+    "lat": 37.5886579,
+    "lon": -120.9952568
+  },
+  "tags": {
+    "addr:city": "Modesto",
+    "addr:housenumber": "3113",
+    "addr:postcode": "95358",
+    "addr:state": "CA",
+    "addr:street": "Crows Landing Road",
+    "amenity": "marketplace",
+    "name": "El Rematito Flea Market",
+    "opening_hours": "Fr-Su 06:00-18:00",
+    "phone": "+1-209-538-3363",
+    "website": "https://www.facebook.com/pages/category/Local-Business/El-Rematito-Crows-Landing-Flea-Market-119263121488118/"
+  }
+},
+{
+  "type": "way",
+  "id": 1356244295,
+  "center": {
+    "lat": 40.1481256,
+    "lon": -77.0345591
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Flea Market Office"
+  }
+},
+{
+  "type": "way",
+  "id": 1356244296,
+  "center": {
+    "lat": 40.1466920,
+    "lon": -77.0363270
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Williams Grove Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1362073779,
+  "center": {
+    "lat": 34.8682187,
+    "lon": -92.1329299
+  },
+  "tags": {
+    "addr:city": "Jacksonville",
+    "addr:housenumber": "1930",
+    "addr:postcode": "72076",
+    "addr:state": "AR",
+    "addr:street": "West Main Street",
+    "amenity": "marketplace",
+    "building": "commercial",
+    "name": "Grahuntley Flea Market & Pawn",
+    "source": "microsoft/BuildingFootprints;esri/USA_NAD_Addresses"
+  }
+},
+{
+  "type": "way",
+  "id": 1368418655,
+  "center": {
+    "lat": 38.4311982,
+    "lon": -92.8565357
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Versailles Open Air Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1383522545,
+  "center": {
+    "lat": 36.0535811,
+    "lon": -90.4454988
+  },
+  "tags": {
+    "addr:city": "Paragould",
+    "addr:housenumber": "3011",
+    "addr:state": "Ar",
+    "addr:street": "East Kings Highway",
+    "amenity": "marketplace",
+    "name": "Seven Acre's Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1383531131,
+  "center": {
+    "lat": 36.0529056,
+    "lon": -90.4843084
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Amazing Things Antique Mall and Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1383531218,
+  "center": {
+    "lat": 36.0518858,
+    "lon": -90.4851128
+  },
+  "tags": {
+    "addr:city": "Paragould",
+    "addr:housenumber": "505",
+    "addr:state": "AR",
+    "addr:street": "South 2nd Avenue",
+    "amenity": "marketplace",
+    "building": "yes",
+    "name": "Rocking Rooster Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1385144168,
+  "center": {
+    "lat": 32.4598717,
+    "lon": -80.7865751
+  },
+  "tags": {
+    "addr:city": "Beaufort",
+    "addr:housenumber": "484",
+    "addr:postcode": "29906",
+    "addr:street": "Laurel Bay Rd",
+    "area": "yes",
+    "name": "Laurel Bay Flea Market",
+    "website": "https://www.facebook.com/laurelbayfleamarket/"
+  }
+},
+{
+  "type": "way",
+  "id": 1385989336,
+  "center": {
+    "lat": 45.2104948,
+    "lon": -123.8796034
+  },
+  "tags": {
+    "building": "barn",
+    "name": "The Red Barn Flea Market",
+    "opening_hours": "24/7 off",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "way",
+  "id": 1386166186,
+  "center": {
+    "lat": 35.7456856,
+    "lon": -95.3702925
+  },
+  "tags": {
+    "addr:city": "Muskogee",
+    "addr:housenumber": "310",
+    "addr:postcode": "74401",
+    "addr:state": "OK",
+    "addr:street": "South Main Street",
+    "amenity": "marketplace",
+    "building": "yes",
+    "name": "Grand Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1409907899,
+  "center": {
+    "lat": 35.3915097,
+    "lon": -83.2967984
+  },
+  "tags": {
+    "addr:city": "Whittier",
+    "addr:housenumber": "5427",
+    "addr:postcode": "28789",
+    "addr:state": "NC",
+    "addr:street": "Great Smoky Mountains Expressway",
+    "amenity": "marketplace",
+    "name": "Uncle Bill's Fleat Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1420024532,
+  "center": {
+    "lat": 40.4318710,
+    "lon": -75.3291868
+  },
+  "tags": {
+    "addr:city": "Quakertown",
+    "addr:housenumber": "201",
+    "addr:postcode": "18951",
+    "addr:state": "PA",
+    "addr:street": "Station Road",
+    "amenity": "marketplace",
+    "name": "Quakertown Farmers Market - Indoor Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1420690807,
+  "center": {
+    "lat": 36.0472296,
+    "lon": -90.9780695
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Ma & Pa's Flea Market",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "way",
+  "id": 1420741959,
+  "center": {
+    "lat": 26.2349598,
+    "lon": -98.4072818
+  },
+  "tags": {
+    "addr:city": "Palmview",
+    "addr:housenumber": "3501",
+    "addr:postcode": "78572",
+    "addr:state": "TX",
+    "addr:street": "West Palma Vista Drive",
+    "amenity": "marketplace",
+    "landuse": "retail",
+    "name": "Palmview Flea Market",
+    "phone": "+1 956-890-1620"
+  }
+},
+{
+  "type": "way",
+  "id": 1423871522,
+  "center": {
+    "lat": 40.4349213,
+    "lon": -79.2811850
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "building": "yes",
+    "name": "Jonnet Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1425318177,
+  "center": {
+    "lat": 35.6276717,
+    "lon": -108.7838057
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Yah-Ta-Hey Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1434204359,
+  "center": {
+    "lat": 46.7545638,
+    "lon": -95.8789086
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Shady Hollow Flea Market",
+    "website": "https://www.shadyhollowfleamarket.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 1448462993,
+  "center": {
+    "lat": 33.5812190,
+    "lon": -94.9158549
+  },
+  "tags": {
+    "addr:city": "Annona",
+    "addr:housenumber": "227",
+    "addr:postcode": "75550",
+    "addr:state": "TX",
+    "addr:street": "East Main Street",
+    "building": "yes",
+    "name": "Annona Flea Market",
+    "source": "microsoft/BuildingFootprints"
+  }
+},
+{
+  "type": "way",
+  "id": 1455057247,
+  "center": {
+    "lat": 35.0797642,
+    "lon": -84.0327006
+  },
+  "tags": {
+    "addr:city": "Murphy",
+    "addr:housenumber": "153",
+    "addr:postcode": "28906",
+    "addr:state": "NC",
+    "addr:street": "King Street",
+    "amenity": "marketplace",
+    "name": "Murphy Flea Market",
+    "operator": "King Flea Market Properties LLC"
+  }
+},
+{
+  "type": "way",
+  "id": 1456045477,
+  "center": {
+    "lat": 34.5817450,
+    "lon": -94.2346722
+  },
+  "tags": {
+    "addr:city": "Mena",
+    "addr:housenumber": "909",
+    "addr:state": "AR",
+    "addr:street": "Mena Street",
+    "building": "retail",
+    "contact:facebook": "https://www.facebook.com/people/Mena-Flea-Market/100057614079884/",
+    "fixme": "location",
+    "name": "Mena Flea Market",
+    "opening_hours": "Mo,Su off; Tu-Fr 10:00-17:00; Sa 10:00-16:00",
+    "phone": "+1 479-216-3584",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "way",
+  "id": 1458576303,
+  "center": {
+    "lat": 30.2228590,
+    "lon": -93.3759151
+  },
+  "tags": {
+    "addr:city": "Sulphur",
+    "addr:housenumber": "1720",
+    "addr:postcode": "70663",
+    "addr:state": "LA",
+    "addr:street": "Ruth Street",
+    "air_conditioning": "yes",
+    "building": "retail",
+    "check_date": "2026-12-19",
+    "check_date:opening_hours": "2025-12-23",
+    "name": "The Funky Flea Market",
+    "opening_hours": "Mo-Sa 08:00-17:00; PH \"off\"",
+    "payment:american_express": "yes",
+    "payment:cards": "yes",
+    "payment:contactless": "yes",
+    "payment:diners_club": "yes",
+    "payment:discover_card": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "shop": "second_hand",
+    "source:opening_hours": "entrance"
+  }
+},
+{
+  "type": "way",
+  "id": 1460332613,
+  "center": {
+    "lat": 35.2239818,
+    "lon": -114.2392147
+  },
+  "tags": {
+    "addr:city": "Golden Valley",
+    "addr:housenumber": "1125",
+    "addr:postcode": "86413",
+    "addr:state": "AZ",
+    "addr:street": "Lowell Road",
+    "building": "retail",
+    "name": "Neely's Korner Indoor Fleamarket and Outdoor Swap Meet",
+    "second_hand": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1465224522,
+  "center": {
+    "lat": 33.4635968,
+    "lon": -112.4391744
+  },
+  "tags": {
+    "landuse": "brownfield",
+    "name": "Goodyear Marketplace Swap Meet"
+  }
+},
+{
+  "type": "way",
+  "id": 1467545344,
+  "center": {
+    "lat": 37.1071915,
+    "lon": -84.0652584
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "building": "industrial",
+    "name": "Flea Land Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1475467888,
+  "center": {
+    "lat": 29.9991592,
+    "lon": -97.8710248
+  },
+  "tags": {
+    "landuse": "retail",
+    "name": "Kyle Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1489297097,
+  "center": {
+    "lat": 40.0856548,
+    "lon": -74.5355996
+  },
+  "tags": {
+    "landuse": "retail",
+    "name": "New Egypt Flea Market Village"
+  }
+},
+{
+  "type": "way",
+  "id": 1503479598,
+  "center": {
+    "lat": 38.9775236,
+    "lon": -83.0237460
+  },
+  "tags": {
+    "addr:city": "Piketon",
+    "addr:housenumber": "1439",
+    "addr:postcode": "45661",
+    "addr:state": "OH",
+    "addr:street": "US 23",
+    "amenity": "marketplace",
+    "name": "23 Southbound Flea Market",
+    "phone": "+1 740-289-4151",
+    "source": "esri_USDOT_Ohio",
+    "website": "https://southboundco.com/southbound-flea-market/"
+  }
+},
+{
+  "type": "way",
+  "id": 1507562968,
+  "center": {
+    "lat": 35.7938710,
+    "lon": -90.7322969
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Treasure Hunt Flea Market",
+    "shop": "antiques"
+  }
+},
+{
+  "type": "way",
+  "id": 1512413456,
+  "center": {
+    "lat": 37.1063207,
+    "lon": -84.0650070
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "building": "industrial",
+    "name": "Flea Land Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1513014881,
+  "center": {
+    "lat": 38.1153595,
+    "lon": -75.6540209
+  },
+  "tags": {
+    "highway": "track",
+    "name": "Flea Market Lane",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Somerset, MD",
+    "tiger:name_base": "Flea Market",
+    "tiger:name_type": "Ln",
+    "tiger:reviewed": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 1524165632,
+  "center": {
+    "lat": 41.5054796,
+    "lon": -87.3391224
+  },
+  "tags": {
+    "addr:city": "Merrillville",
+    "addr:housenumber": "6144",
+    "addr:postcode": "46410",
+    "addr:state": "IN",
+    "addr:street": "Broadway",
+    "amenity": "marketplace",
+    "building": "retail",
+    "name": "Merrillvilles Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1528265000,
+  "center": {
+    "lat": 39.1361604,
+    "lon": -121.5601690
+  },
+  "tags": {
+    "addr:city": "Marysville",
+    "addr:housenumber": "1468",
+    "addr:postcode": "95901",
+    "addr:state": "CA",
+    "addr:street": "Simpson Lane",
+    "amenity": "marketplace",
+    "name": "Marysville Flea Market",
+    "opening_hours": "Su 05:30-16:00",
+    "phone": "+1-530-743-8713",
+    "website": "https://www.facebook.com/MarysvilleFleaMarket/"
+  }
+},
+{
+  "type": "way",
+  "id": 1528778244,
+  "center": {
+    "lat": 41.6244218,
+    "lon": -93.5820562
+  },
+  "tags": {
+    "building": "retail",
+    "name": "Collectamania - Flea Market",
+    "opening_hours": "10:00-19:00, Mo closed",
+    "phone": "+1 515 261 4550",
+    "shop": "antiques"
+  }
+},
+{
+  "type": "way",
+  "id": 1533089233,
+  "center": {
+    "lat": 38.4318021,
+    "lon": -82.1146242
+  },
+  "tags": {
+    "addr:city": "Milton",
+    "addr:housenumber": "16404",
+    "addr:postcode": "25541",
+    "addr:state": "WV",
+    "addr:street": "US Route 60",
+    "amenity": "marketplace",
+    "marketplace": "flea_market",
+    "name": "Milton Flea Market",
+    "opening_hours": "Mo-Fr off; Sa-Su 08:00-17:00",
+    "wikidata": "Q140383802"
+  }
+},
+{
+  "type": "way",
+  "id": 1550238015,
+  "center": {
+    "lat": 41.4088104,
+    "lon": -85.5456453
+  },
+  "tags": {
+    "addr:city": "Ligonier",
+    "addr:housenumber": "6397 W",
+    "addr:state": "IN",
+    "addr:street": "West Albion Road",
+    "amenity": "marketplace",
+    "name": "Wolf Lake swap meet"
+  }
+},
+{
+  "type": "way",
+  "id": 1554047982,
+  "center": {
+    "lat": 33.6863817,
+    "lon": -117.0822120
+  },
+  "tags": {
+    "addr:city": "Winchester",
+    "addr:housenumber": "33280",
+    "addr:postcode": "92596",
+    "addr:state": "CA",
+    "addr:street": "Newport Road",
+    "landuse": "commercial",
+    "name": "Winchester Swapmeet"
+  }
+},
+{
+  "type": "way",
+  "id": 1554597071,
+  "center": {
+    "lat": 35.1853876,
+    "lon": -89.9330054
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Memphis International Fleamarket"
+  }
+},
+{
+  "type": "way",
+  "id": 1559404615,
+  "center": {
+    "lat": 42.6819848,
+    "lon": -85.8124550
+  },
+  "tags": {
+    "landuse": "recreation_ground",
+    "name": "Flea Market Field"
+  }
+},
+{
+  "type": "way",
+  "id": 1563330025,
+  "center": {
+    "lat": 38.2151260,
+    "lon": -85.2537679
+  },
+  "tags": {
+    "building": "commercial",
+    "building:levels": "1",
+    "name": "Big Time Bargains Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1569607660,
+  "center": {
+    "lat": 42.2869017,
+    "lon": -122.8336608
+  },
+  "tags": {
+    "addr:city": "Medford",
+    "addr:housenumber": "3558",
+    "addr:postcode": "97501",
+    "addr:state": "OR",
+    "addr:street": "South Pacific Highway",
+    "contact:facebook": "https://www.facebook.com/a1selfstorageandfleamarket1/",
+    "email": "A1selfstoragefleamarket@gmail.com",
+    "name": "A1 Self Storage and Flea Market",
+    "phone": "+1-541-535-6505",
+    "shop": "storage_rental"
+  }
+},
+{
+  "type": "way",
+  "id": 1576952636,
+  "center": {
+    "lat": 45.3983534,
+    "lon": -92.5639081
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Pea Pickin' Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1577217314,
+  "center": {
+    "lat": 35.0316733,
+    "lon": -84.0987471
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Decker's Fleamarket"
+  }
+},
+{
+  "type": "way",
+  "id": 1595388355,
+  "center": {
+    "lat": 36.7841584,
+    "lon": -108.6852572
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Begaye Flea Market"
+  }
+},
+{
+  "type": "way",
+  "id": 1596748330,
+  "center": {
+    "lat": 36.3826472,
+    "lon": -80.4535467
+  },
+  "tags": {
+    "addr:city": "Pilot Mountain",
+    "addr:postcode": "27041",
+    "addr:state": "NC",
+    "addr:street": "East 52 Bypass",
+    "building": "yes",
+    "name": "Fork Flea Market",
+    "phone": "+1-336-972-0458",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "way",
+  "id": 1597381485,
+  "center": {
+    "lat": 35.1055669,
+    "lon": -77.0414966
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Poor Charlie's Flea Market & Antiques",
+    "shop": "antiques"
+  }
+},
+{
+  "type": "relation",
+  "id": 5764154,
+  "center": {
+    "lat": 35.7253948,
+    "lon": -81.7383265
+  },
+  "tags": {
+    "addr:city": "Morganton",
+    "addr:housenumber": "709",
+    "addr:postcode": "28655",
+    "addr:state": "NC",
+    "addr:street": "Jamestown Road",
+    "landuse": "retail",
+    "name": "Jamestown Flea Market",
+    "phone": "+18285844038",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 7091958,
+  "center": {
+    "lat": 34.1509877,
+    "lon": -83.6570493
+  },
+  "tags": {
+    "building": "yes",
+    "name": "La Vaquita / Pendergrass Flea Market",
+    "shop": "mall",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 7334228,
+  "center": {
+    "lat": 27.4835840,
+    "lon": -82.5618118
+  },
+  "tags": {
+    "addr:city": "Bradenton",
+    "addr:housenumber": "1707",
+    "addr:state": "FL",
+    "addr:street": "1st Street East",
+    "amenity": "marketplace",
+    "building": "yes",
+    "name": "Red Barn Flea Market",
+    "type": "multipolygon",
+    "website": "https://www.redbarnfleamarket.com/"
+  }
+},
+{
+  "type": "relation",
+  "id": 7793039,
+  "center": {
+    "lat": 35.7686208,
+    "lon": -81.2650115
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "building": "commercial",
+    "name": "Springs Road Flea Market",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 11023536,
+  "center": {
+    "lat": 36.5501901,
+    "lon": -87.3943240
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Clarksville Outdoor Flea Market",
+    "operator": "Wayne Darnell",
+    "type": "multipolygon",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "relation",
+  "id": 12689430,
+  "center": {
+    "lat": 32.5457613,
+    "lon": -117.0335781
+  },
+  "tags": {
+    "addr:city": "San Diego",
+    "addr:country": "US",
+    "addr:housenumber": "648",
+    "addr:postcode": "92173",
+    "addr:state": "CA",
+    "addr:street": "East San Ysidro Boulevard",
+    "amenity": "marketplace",
+    "name": "San Ysidro Tianguis Swap Meet",
+    "opening_hours": "Fr-Su 10:00-16:00",
+    "source": "SanGIS Addresses Public Domain (http://www.sangis.org/)",
+    "type": "multipolygon",
+    "website": "https://tianguissanysidro.com"
+  }
+},
+{
+  "type": "relation",
+  "id": 19299673,
+  "center": {
+    "lat": 29.7269459,
+    "lon": -95.4899424
+  },
+  "tags": {
+    "addr:city": "Houston",
+    "addr:housenumber": "6116",
+    "addr:postcode": "77057",
+    "addr:state": "TX",
+    "addr:street": "Windswept Lane",
+    "landuse": "retail",
+    "name": "Houston Flea Market",
+    "phone": "+1-713-780-0070",
+    "retail": "flea_market",
+    "type": "multipolygon",
+    "website": "https://www.houstonfleamarket.com"
+  }
+},
+{
+  "type": "relation",
+  "id": 20671279,
+  "center": {
+    "lat": 34.2877925,
+    "lon": -118.4236264
+  },
+  "tags": {
+    "addr:city": "San Fernando",
+    "addr:state": "CA",
+    "amenity": "marketplace",
+    "name": "San Fernando Swap Meet",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 21433895,
+  "center": {
+    "lat": 31.7099070,
+    "lon": -106.3480032
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Bronco Swapmeet",
+    "type": "multipolygon"
+  }
+}
+
+  ]
+}

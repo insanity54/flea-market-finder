@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin · Flea Market Finder</title>
+  <link rel="stylesheet" href="/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/app.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script defer src="/assets/admin.js"></script>
+  <script defer src="/vendor/alpine.min.js"></script>
+</head>
+<body x-data="adminApp" x-init="init()" x-cloak>
+  <nav class="navbar fmf-nav">
+    <div class="container">
+      <a class="navbar-brand" href="/"><span class="brand-mark" aria-hidden="true">F</span> Flea Market Finder <span class="badge badge-pro ms-2 align-middle">ADMIN</span></a>
+      <div class="d-flex gap-2">
+        <a class="btn btn-sm btn-outline-light" href="/">View site</a>
+        <button class="btn btn-sm btn-tomato" type="button" @click="logout()">Sign out</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4 py-lg-5">
+    <div class="alert alert-warning" x-show="forbidden">
+      <strong>Admin access required.</strong> You are signed in, but this account is not an admin.
+      <a href="/" class="alert-link">Return to the home page</a> and sign in with an admin passkey.
+    </div>
+
+    <div x-show="!data && !forbidden" class="text-center py-5">
+      <div class="spinner-border text-secondary" role="status" aria-hidden="true"></div>
+      <div class="mt-2 text-secondary" x-show="!error">Loading admin overview…</div>
+      <div class="alert alert-danger mt-3" x-show="error" x-text="error"></div>
+    </div>
+
+    <template x-if="data">
+      <div>
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+          <div>
+            <div class="kicker text-uppercase small fw-bold text-secondary">Operator console</div>
+            <h1 class="mb-0">Admin overview</h1>
+            <div class="small text-secondary">Refreshed <span x-text="new Date(data.generated_at).toLocaleString()"></span></div>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-sm btn-outline-ink" href="/metrics" target="_blank" rel="noopener">Metrics ↗</a>
+            <a class="btn btn-sm btn-outline-ink" href="/status" target="_blank" rel="noopener">Status page ↗</a>
+            <button class="btn btn-sm btn-ink" type="button" @click="reload()" :disabled="busy">Refresh</button>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <template x-for="card in statCards" :key="card.label">
+            <div class="col-6 col-md-4 col-xl-2">
+              <div class="panel panel-pad h-100 py-3">
+                <div class="fs-3 fw-bold serif" x-text="card.value"></div>
+                <div class="small text-secondary" x-text="card.label"></div>
+              </div>
+            </div>
+          </template>
+        </div>
+
+        <div class="row g-4 mb-4">
+          <div class="col-lg-5">
+            <div class="panel panel-pad h-100">
+              <h2 class="h5 mb-3">Components</h2>
+              <div class="d-flex flex-wrap gap-2 mb-3">
+                <span class="badge px-3 py-2" :class="data.components.push ? 'text-bg-success' : 'text-bg-secondary'" x-text="data.components.push ? 'Web Push configured' : 'Web Push not configured'"></span>
+                <span class="badge px-3 py-2" :class="data.components.email ? 'text-bg-success' : 'text-bg-secondary'" x-text="data.components.email ? 'Email: ' + data.components.smtp_mode : 'Email not configured'"></span>
+                <span class="badge px-3 py-2" :class="data.components.btcpay ? 'text-bg-success' : 'text-bg-secondary'" x-text="data.components.btcpay ? 'BTCPay configured' : 'BTCPay not configured'"></span>
+                <span class="badge px-3 py-2" :class="data.components.mcp ? 'text-bg-success' : 'text-bg-secondary'" x-text="data.components.mcp ? 'MCP server on' : 'MCP server off'"></span>
+                <span class="badge px-3 py-2" :class="data.components.osm_sync ? 'text-bg-success' : 'text-bg-secondary'" x-text="data.components.osm_sync ? 'OSM sync scheduled' : 'OSM sync off'"></span>
+              </div>
+              <div class="small text-secondary" x-show="data.components.vapid_public_key">VAPID public key: <code class="feed-url" x-text="data.components.vapid_public_key"></code></div>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="panel panel-pad h-100">
+              <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                <div>
+                  <h2 class="h5 mb-1">Market backend sync</h2>
+                  <div class="small text-secondary">Pulls flea markets nationwide from OpenStreetMap Overpass into SQLite. New markets trigger notifications.</div>
+                </div>
+                <button class="btn btn-tomato" type="button" @click="syncNow()" :disabled="busy || data.sync.running" x-text="syncBusy ? 'Syncing…' : (data.sync.running ? 'Sync running…' : 'Sync now')"></button>
+              </div>
+              <div class="alert py-2 small mt-2 mb-2" :class="syncMessage.type === 'error' ? 'alert-danger' : 'alert-success'" x-show="syncMessage.text" x-text="syncMessage.text"></div>
+              <div class="small" x-show="data.sync.last_run">
+                <strong>Last run:</strong> <span x-text="data.sync.last_run ? (data.sync.last_run.ok ? 'OK' : 'Failed') + ' · ' + data.sync.last_run.source + ' · ' + new Date(data.sync.last_run.finished_at || data.sync.last_run.started_at).toLocaleString() : ''"></span><br>
+                <span class="text-secondary" x-text="data.sync.last_run ? data.sync.last_run.fetched + ' fetched · ' + data.sync.last_run.inserted + ' new · ' + data.sync.last_run.updated + ' updated' + (data.sync.last_run.error ? ' · ' + data.sync.last_run.error : '') : ''"></span>
+              </div>
+              <div class="small text-secondary" x-show="!data.sync.last_run">No live sync has run yet. Seeded markets are being served from the bundled snapshot.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel panel-pad mb-4">
+          <h2 class="h5">Send a notification event</h2>
+          <p class="small text-secondary">Web Push goes to every matching subscribed account. Email goes only to matching Pro accounts that turned email alerts on.</p>
+          <form @submit.prevent="sendEvent()" class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label small fw-semibold" for="evTitle">Title</label>
+              <input id="evTitle" class="form-control" type="text" maxlength="140" placeholder="Holiday weekend flea markets" x-model.trim="eventForm.title" required>
+            </div>
+            <div class="col-md-8">
+              <label class="form-label small fw-semibold" for="evBody">Message</label>
+              <input id="evBody" class="form-control" type="text" maxlength="1200" placeholder="Fresh listings are live for the long weekend." x-model.trim="eventForm.body" required>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label small fw-semibold" for="evUrl">Link path</label>
+              <input id="evUrl" class="form-control" type="text" maxlength="300" placeholder="/?zip=90210&amp;miles=25" x-model.trim="eventForm.url">
+            </div>
+            <div class="col-6 col-md-3">
+              <label class="form-label small fw-semibold" for="evZip">Target ZIP <span class="fw-normal text-secondary">(optional)</span></label>
+              <input id="evZip" class="form-control" type="text" inputmode="numeric" maxlength="5" placeholder="all subscribers" x-model.trim="eventForm.target_zip">
+            </div>
+            <div class="col-6 col-md-2">
+              <label class="form-label small fw-semibold" for="evMiles">Radius</label>
+              <select id="evMiles" class="form-select" x-model.number="eventForm.target_miles" :disabled="!eventForm.target_zip">
+                <option :value="10">10 mi</option><option :value="25">25 mi</option><option :value="50">50 mi</option><option :value="100">100 mi</option><option :value="250">250 mi</option>
+              </select>
+            </div>
+            <div class="col-md-4 d-grid align-self-end">
+              <button class="btn btn-tomato" type="submit" :disabled="busy" x-text="busy ? 'Sending…' : 'Send event'"></button>
+            </div>
+          </form>
+          <div class="alert py-2 small mt-3 mb-0" :class="eventMessage.type === 'error' ? 'alert-danger' : 'alert-success'" x-show="eventMessage.text" x-text="eventMessage.text"></div>
+        </div>
+
+        <div class="panel panel-pad mb-4">
+          <h2 class="h5 mb-3">Recent events</h2>
+          <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 small">
+              <thead><tr><th>When</th><th>Type</th><th>Title</th><th>Source</th><th>Target</th><th class="text-end">Push</th><th class="text-end">Email</th></tr></thead>
+              <tbody>
+                <template x-for="ev in data.recent_events" :key="ev.id">
+                  <tr>
+                    <td class="text-nowrap" x-text="new Date(ev.created_at).toLocaleString()"></td>
+                    <td><span class="badge badge-soft" x-text="ev.type"></span></td>
+                    <td><div class="fw-semibold" x-text="ev.title"></div><div class="text-secondary" x-text="ev.body"></div></td>
+                    <td x-text="ev.source"></td>
+                    <td x-text="ev.target_zip ? ev.target_zip + ' / ' + ev.target_miles + ' mi' : 'all'"></td>
+                    <td class="text-end" x-text="ev.push_sent + ' sent' + (ev.push_failed ? ', ' + ev.push_failed + ' failed' : '')"></td>
+                    <td class="text-end" x-text="ev.email_sent + ' sent' + (ev.email_failed ? ', ' + ev.email_failed + ' failed' : '')"></td>
+                  </tr>
+                </template>
+                <tr x-show="data.recent_events.length === 0"><td colspan="7" class="text-secondary">No events yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel panel-pad mb-4">
+          <h2 class="h5 mb-3">Users <span class="text-secondary fw-normal">(<span x-text="data.recent_users.length"></span> shown)</span></h2>
+          <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 small">
+              <thead><tr><th>User</th><th>Role</th><th>Pro until</th><th class="text-end">Passkeys</th><th class="text-end">Searches</th><th class="text-end">Push</th><th>Joined</th><th></th></tr></thead>
+              <tbody>
+                <template x-for="u in data.recent_users" :key="u.id">
+                  <tr>
+                    <td><div class="fw-semibold" x-text="u.name"></div><div class="text-secondary" x-text="u.email"></div></td>
+                    <td><span class="badge" :class="u.role === 'admin' ? 'text-bg-dark' : 'badge-soft'" x-text="u.role"></span></td>
+                    <td><span :class="u.pro ? 'text-success fw-semibold' : 'text-secondary'" x-text="u.pro_until ? new Date(u.pro_until).toLocaleDateString() + (u.pro ? ' (active)' : ' (expired)') : '—'"></span></td>
+                    <td class="text-end" x-text="u.passkeys"></td>
+                    <td class="text-end" x-text="u.searches"></td>
+                    <td class="text-end" x-text="u.push_subscriptions"></td>
+                    <td class="text-nowrap" x-text="new Date(u.created_at).toLocaleDateString()"></td>
+                    <td class="text-nowrap text-end">
+                      <button class="btn btn-sm btn-outline-ink py-0" type="button" @click="grantPro(u, 30)">+30d Pro</button>
+                      <button class="btn btn-sm btn-outline-danger py-0" type="button" x-show="u.pro" @click="revokePro(u)">Revoke</button>
+                    </td>
+                  </tr>
+                </template>
+                <tr x-show="data.recent_users.length === 0"><td colspan="8" class="text-secondary">No passkey accounts yet. Register one on the home page; admin emails need the ADMIN_SIGNUP_CODE.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel panel-pad">
+          <h2 class="h5 mb-3">Recent Bitcoin orders</h2>
+          <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 small">
+              <thead><tr><th>Created</th><th>Order</th><th>User</th><th>Plan</th><th class="text-end">Amount</th><th>BTCPay status</th><th>Credited</th></tr></thead>
+              <tbody>
+                <template x-for="p in data.recent_payments" :key="p.order_id">
+                  <tr>
+                    <td class="text-nowrap" x-text="new Date(p.created_at).toLocaleString()"></td>
+                    <td><code x-text="p.order_id"></code></td>
+                    <td x-text="p.email"></td>
+                    <td x-text="p.plan"></td>
+                    <td class="text-end" x-text="p.amount + ' ' + p.currency"></td>
+                    <td><span class="badge badge-soft" x-text="p.status"></span></td>
+                    <td x-text="p.credited_at ? new Date(p.credited_at).toLocaleString() : '—'"></td>
+                  </tr>
+                </template>
+                <tr x-show="data.recent_payments.length === 0"><td colspan="7" class="text-secondary">No checkout attempts yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </template>
+  </main>
+  <div class="toast-stack" aria-live="polite">
+    <template x-for="t in toasts" :key="t.id"><div class="toast-card" :class="t.type === 'error' ? 'error' : ''" x-text="t.text"></div></template>
+  </div>
+</body>
+</html>

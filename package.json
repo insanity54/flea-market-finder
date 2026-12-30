@@ -1,0 +1,35 @@
+{
+  "name": "flea-market-finder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Find US flea markets by ZIP code and mile radius. RSS, status page, web push, email alerts, MCP, passkeys and Bitcoin Pro.",
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch src/index.ts",
+    "start": "bun src/index.ts",
+    "test": "bun test",
+    "typecheck": "bunx tsc --noEmit",
+    "vendor": "bun scripts/vendor.ts",
+    "markets:build": "bun scripts/build-markets.ts",
+    "markets:sync": "bun scripts/sync-osm.ts",
+    "vapid": "bun scripts/generate-vapid.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "@simplewebauthn/browser": "14.2.0",
+    "@simplewebauthn/server": "14.2.1",
+    "nodemailer": "11.4.1",
+    "web-push": "4.0.0",
+    "zipcodes": "8.0.0",
+    "zod": "4.3.6"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/nodemailer": "latest",
+    "@types/web-push": "latest",
+    "alpinejs": "3.17.6",
+    "bootstrap": "5.3.9",
+    "playwright-core": "latest",
+    "typescript": "latest"
+  }
+}

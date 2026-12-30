@@ -1,0 +1,23 @@
+# Local / generic production compose file. Coolify deploys this repo with the Dockerfile build pack.
+services:
+  app:
+    build: .
+    image: flea-market-finder:local
+    env_file: .env
+    environment:
+      DB_PATH: /app/storage/flea-market-finder.db
+      PORT: "3000"
+    ports:
+      - "3000:3000"
+    volumes:
+      - fmf-data:/app/storage
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "bun", "-e", "fetch('http://127.0.0.1:3000/healthz').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  fmf-data:
