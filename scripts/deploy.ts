@@ -193,21 +193,48 @@ async function publicHealth(): Promise<{ status: number; body: any; headers: Hea
   }
 }
 
-let healthy = false;
-let lastStatus = "";
-for (let attempt = 0; attempt < 60; attempt += 1) {
+const deploymentUuid: string | undefined = deployResponse?.deployments?.[0]?.deployment_uuid;
+let deployStatus = "queued";
+let lastDeployStatus = "";
+for (let attempt = 0; attempt < 72; attempt += 1) {
   await Bun.sleep(5000);
-  let appStatus = "";
+  if (!deploymentUuid) break;
   try {
-    const app = await coolify<any>(`/applications/${appUuid}`);
-    appStatus = app.status || "";
-    if (appStatus !== lastStatus) {
-      console.log(`[${(attempt + 1) * 5}s] coolify status: ${appStatus}`);
-      lastStatus = appStatus;
+    const deployment = await coolify<any>(`/deployments/${deploymentUuid}`);
+    deployStatus = deployment.status || "";
+    if (deployStatus !== lastDeployStatus) {
+      console.log(`[${(attempt + 1) * 5}s] deployment ${deploymentUuid}: ${deployStatus}`);
+      lastDeployStatus = deployStatus;
     }
+    if (["finished", "failed", "cancelled"].includes(deployStatus)) break;
   } catch (error) {
-    console.log(`[${(attempt + 1) * 5}s] status check failed: ${(error as Error).message.slice(0, 160)}`);
+    console.log(`[${(attempt + 1) * 5}s] deployment poll failed: ${(error as Error).message.slice(0, 160)}`);
   }
+}
+if (deployStatus !== "finished") {
+  if (deploymentUuid) {
+    try {
+      const deployment = await coolify<any>(`/deployments/${deploymentUuid}`);
+      let logs: any = deployment.logs;
+      if (typeof logs === "string") {
+        try {
+          logs = JSON.parse(logs);
+        } catch {
+          logs = [];
+        }
+      }
+      const lines = (Array.isArray(logs) ? logs : []).filter((l) => !l.hidden).slice(-25).map((l) => l.output);
+      console.log("last deployment log lines:\n" + lines.join("\n"));
+    } catch {
+      /* ignore */
+    }
+  }
+  throw new Error(`Deployment ${deploymentUuid || ""} did not finish successfully (status: ${deployStatus}).`);
+}
+
+let healthy = false;
+for (let attempt = 0; attempt < 12; attempt += 1) {
+  await Bun.sleep(attempt === 0 ? 2000 : 5000);
   const health = await publicHealth();
   if (health && health.status === 200 && health.body?.ok === true) {
     console.log("LIVE:", JSON.stringify(health.body));
@@ -215,13 +242,10 @@ for (let attempt = 0; attempt < 60; attempt += 1) {
     healthy = true;
     break;
   }
-  if (attempt % 6 === 5) {
-    console.log(`[${(attempt + 1) * 5}s] public health: ${health ? `${health.status} ${JSON.stringify(health.body).slice(0, 120)}` : "unreachable"}`);
-  }
+  console.log(`[health ${attempt + 1}] ${health ? `${health.status} ${JSON.stringify(health.body).slice(0, 120)}` : "unreachable"}`);
 }
 if (!healthy) {
-  console.log("application status object:", JSON.stringify(await coolify(`/applications/${appUuid}`)).slice(0, 800));
-  throw new Error("Deployment did not become healthy within 5 minutes; check Coolify deployment logs.");
+  throw new Error("Deployment finished but the public health endpoint did not return ok.");
 }
 
 // 7. Verify Bunny pull zone
