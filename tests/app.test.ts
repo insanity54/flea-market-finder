@@ -166,7 +166,7 @@ describe("public search, RSS, status, metrics and llms.txt", () => {
     expect(res.status).toBe(200);
     const body = await res.json();
     expect(body.ok).toBe(true);
-    expect(body.markets).toBeGreaterThanOrEqual(505);
+    expect(body.markets).toBeGreaterThanOrEqual(517);
     expect(body.app).toBe("fleamarketfinder");
     expect(body.components.push).toBe(true);
     expect(body.components.mcp).toBe(true);
@@ -250,6 +250,64 @@ describe("public search, RSS, status, metrics and llms.txt", () => {
     expect(rose.social_links.some((s: any) => s.platform === "instagram")).toBe(true);
   });
 
+  test("all 50 states, DC and the five inhabited US territories have markets and searchable ZIPs", async () => {
+    const status = await (await call("/api/status")).json();
+    expect(status.markets).toBeGreaterThanOrEqual(517);
+    expect(status.states).toBe(56);
+    const present = (
+      app.db.query<{ state: string }, []>("SELECT DISTINCT state FROM markets ORDER BY state").all()
+    ).map((row) => row.state);
+    for (const code of ["PR", "GU", "VI", "AS", "MP"]) expect(present).toContain(code);
+    expect(present.length).toBe(56);
+
+    const pr = await (await call("/api/markets?zip=00909&miles=25&limit=100")).json();
+    expect(pr.center.state).toBe("PR");
+    const bayamon = pr.markets.find((m: any) => m.name === "Pulguero de Bayamon");
+    expect(bayamon).toBeTruthy();
+    expect(bayamon.state).toBe("PR");
+    expect(bayamon.opening_hours).toBe("Sa,Su 09:00-18:00");
+    expect(bayamon.next_open.local_start).toBe("09:00");
+    expect(bayamon.phone).toBe("+1 787-607-3975");
+    expect(pr.markets.some((m: any) => m.name === "El Pulguero Santurce")).toBe(true);
+    const sabana = await (await call("/api/markets?zip=00637&miles=25&limit=100")).json();
+    const granPulguero = sabana.markets.find((m: any) => m.name === "Gran Pulguero de Sabana Grande");
+    expect(granPulguero).toBeTruthy();
+    expect(granPulguero.state).toBe("PR");
+    expect(granPulguero.next_open.local_start).toBe("07:00");
+
+    const guam = await (await call("/api/markets?zip=96910&miles=50&limit=100")).json();
+    const dededo = guam.markets.find((m: any) => m.name === "Dededo Flea Market");
+    expect(dededo).toBeTruthy();
+    expect(dededo.state).toBe("GU");
+    expect(dededo.next_open.local_start).toBe("05:30");
+    expect(dededo.admission_display).toBe("Free");
+    expect(dededo.website).toContain("visitguam.com");
+
+    const usvi = await (await call("/api/markets?zip=00802&miles=25&limit=100")).json();
+    expect(usvi.center.state).toBe("VI");
+    const vendors = usvi.markets.find((m: any) => m.name === "Vendors Plaza");
+    expect(vendors).toBeTruthy();
+    expect(vendors.state).toBe("VI");
+    expect(vendors.next_open.local_start).toBe("07:00");
+    expect(usvi.markets.some((m: any) => m.name === "Rothschild Francis Market Square")).toBe(true);
+
+    const samoa = await (await call("/api/markets?zip=96799&miles=25&limit=100")).json();
+    expect(samoa.center.state).toBe("AS");
+    const fagatogo = samoa.markets.find((m: any) => m.name === "Fagatogo Market");
+    expect(fagatogo).toBeTruthy();
+    expect(fagatogo.next_open.local_start).toBe("06:00");
+    expect(fagatogo.opening_hours).toBe("Mo-Sa 06:00-15:00");
+    expect(fagatogo.timezone).toMatch(/^Pacific\//);
+
+    const cnmi = await (await call("/api/markets?zip=96950&miles=25&limit=100")).json();
+    expect(cnmi.center.state).toBe("MP");
+    const saipan = cnmi.markets.find((m: any) => m.name === "Saturday Flea Market");
+    expect(saipan).toBeTruthy();
+    expect(saipan.state).toBe("MP");
+    expect(saipan.next_open.local_start).toBe("06:00");
+    expect(saipan.next_open.local_end).toBe("12:00");
+  });
+
   test("search validates ZIP and radius", async () => {
     expect((await call("/api/markets?zip=abc&miles=25")).status).toBe(400);
     expect((await call("/api/markets?zip=00000&miles=25")).status).toBe(404);
@@ -319,6 +377,35 @@ describe("public search, RSS, status, metrics and llms.txt", () => {
     const html = await (await call("/")).text();
     expect(html).not.toMatch(/\/admin/);
     expect(html.toLowerCase()).not.toContain("admin dashboard");
+  });
+
+  test("humans.txt credits Chris Grimmett and documents OpenGraph; public pages expose OG metadata", async () => {
+    const humans = await call("/humans.txt");
+    expect(humans.status).toBe(200);
+    expect(humans.headers.get("content-type")).toContain("text/plain");
+    const text = await humans.text();
+    expect(text).toContain("Chris Grimmett <chris@grimtech.net>");
+    expect(text).toContain("OpenGraph");
+    expect(text).toContain("og:image");
+    expect(text).toContain("Bootswatch Sandstone");
+    expect(text).toContain("Myna UI Icons");
+
+    const home = await (await call("/")).text();
+    expect(home).toContain('property="og:title"');
+    expect(home).toContain('property="og:image"');
+    expect(home).toContain("/og-image.png");
+    expect(home).toContain('href="/humans.txt"');
+    expect(home).toContain('rel="author" href="https://fleamarketfinder.grimtech.net/humans.txt"');
+    for (const path of ["/status", "/sources", "/metrics"]) {
+      const html = await (await call(path, { headers: { accept: "text/html" } })).text();
+      expect(html).toContain('property="og:title"');
+      expect(html).toContain('property="og:image"');
+      expect(html).toContain(`${BASE}/og-image.png`);
+    }
+    const og = await call("/og-image.png");
+    expect(og.status).toBe(200);
+    expect(og.headers.get("content-type")).toContain("image/png");
+    expect((await og.arrayBuffer()).byteLength).toBeGreaterThan(10000);
   });
 
   test("security headers and origin checks are applied", async () => {

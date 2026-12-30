@@ -14,7 +14,7 @@ import { normalizeMarketName, normalizeOsmElements, type OsmElement, type SeedMa
 const ROOT = join(import.meta.dir, "..");
 const DATA = join(ROOT, "data");
 const STATE_CODES = new Set(
-  "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" "),
+  "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY PR GU VI AS MP".split(" "),
 );
 
 function defaults(entry: Partial<SeedMarket> & { id: string; name: string; city: string; state: string }): SeedMarket {
@@ -44,10 +44,14 @@ function defaults(entry: Partial<SeedMarket> & { id: string; name: string; city:
 }
 
 function main() {
-  const snapshotName = readdirSync(DATA).filter((f) => /^osm-snapshot-.*\.json$/.test(f)).sort().at(-1);
-  if (!snapshotName) throw new Error("No data/osm-snapshot-*.json found");
-  const snapshot = JSON.parse(readFileSync(join(DATA, snapshotName), "utf8")) as { elements: OsmElement[] };
-  const osm = normalizeOsmElements(snapshot.elements);
+  const snapshotNames = readdirSync(DATA).filter((f) => /^osm-snapshot-.*\.json$/.test(f)).sort();
+  if (snapshotNames.length === 0) throw new Error("No data/osm-snapshot-*.json found");
+  const elementsByKey = new Map<string, OsmElement>();
+  for (const name of snapshotNames) {
+    const snapshot = JSON.parse(readFileSync(join(DATA, name), "utf8")) as { elements: OsmElement[] };
+    for (const element of snapshot.elements ?? []) elementsByKey.set(`${element.type}/${element.id}`, element);
+  }
+  const osm = normalizeOsmElements([...elementsByKey.values()]);
   const curatedRaw = JSON.parse(readFileSync(join(DATA, "curated-markets.json"), "utf8")) as Array<Partial<SeedMarket> & { id: string; name: string; city: string; state: string }>;
 
   const all: SeedMarket[] = osm.map((market) => ({ ...market }));
@@ -68,7 +72,7 @@ function main() {
   all.sort((a, b) => a.state.localeCompare(b.state) || a.city.localeCompare(b.city) || a.name.localeCompare(b.name));
   const output = {
     generated_at: new Date().toISOString(),
-    osm_snapshot: snapshotName,
+    osm_snapshots: snapshotNames,
     attribution: "© OpenStreetMap contributors, ODbL 1.0. Curated entries and market intel by Flea Market Finder.",
     count: all.length,
     markets: all,
@@ -78,10 +82,10 @@ function main() {
   const withSchedule = all.filter((m) => m.opening_hours || m.schedule_rules).length;
   const withFees = all.filter((m) => m.admission || m.vendor_fee).length;
   const withSocial = all.filter((m) => m.social_links.length > 0).length;
-  console.log(`Built ${all.length} markets (${osm.length} OSM + ${all.length - osm.length} curated) across ${states.size} states/DC.`);
+  console.log(`Built ${all.length} markets (${osm.length} OSM + ${all.length - osm.length} curated) across ${states.size} states, DC and territories.`);
   console.log(`Intel: ${withSchedule} with machine-readable schedules, ${withFees} with fee data, ${withSocial} with social links, ${all.filter((m) => m.website).length} with websites.`);
   const missing = [...STATE_CODES].filter((state) => !states.has(state));
-  console.log(missing.length ? `Missing: ${missing.join(", ")}` : "All 50 states + DC covered.");
+  console.log(missing.length ? `Missing: ${missing.join(", ")}` : "All 50 states, DC and 5 US territories (PR, GU, VI, AS, MP) covered.");
 }
 
 main();

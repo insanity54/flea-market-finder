@@ -11,7 +11,7 @@ import { handleMcp } from "./mcp";
 import { countMarkets, countStates, presentMarket, searchMarkets, seedMarkets, type MarketRow, type MarketWithDistance } from "./markets";
 import { Metrics, type GaugeSample } from "./metrics";
 import { EmailService, NotificationService, PushService, settingsFromUser } from "./notifications";
-import { renderLlmsTxt, renderMetricsPage, renderRobotsTxt, renderSitemapXml, renderSourcesPage, renderStatusPage, type StatusData } from "./pages";
+import { renderHumansTxt, renderLlmsTxt, renderMetricsPage, renderRobotsTxt, renderSitemapXml, renderSourcesPage, renderStatusPage, type StatusData } from "./pages";
 import { renderRss } from "./rss";
 import {
   HttpError,
@@ -796,7 +796,7 @@ export function createApp(configOverride?: AppConfig) {
         path === "/manifest.webmanifest" ||
         path === "/favicon.ico" ||
         path === "/favicon.svg" ||
-        /^\/(icon-192|icon-512|badge-72|apple-touch-icon)\.png$/.test(path) ||
+        /^\/(icon-192|icon-512|badge-72|apple-touch-icon|og-image)\.png$/.test(path) ||
         path.startsWith("/vendor/") ||
         path.startsWith("/icons/") ||
         path.startsWith("/assets/");
@@ -861,7 +861,7 @@ export function createApp(configOverride?: AppConfig) {
       const exposition = buildExposition();
       const wantsHtml = url.searchParams.get("format") === "html" || (url.searchParams.get("format") !== "prometheus" && (req.headers.get("accept") || "").includes("text/html"));
       if (wantsHtml) {
-        return text(renderMetricsPage(exposition, { version: config.version, now: nowIso() }), 200, "text/html; charset=utf-8", { "cache-control": "no-store" });
+        return text(renderMetricsPage(exposition, { version: config.version, now: nowIso(), baseUrl: config.baseUrl }), 200, "text/html; charset=utf-8", { "cache-control": "no-store" });
       }
       return text(exposition, 200, "text/plain; version=0.0.4; charset=utf-8", { "cache-control": "no-store" });
     }
@@ -871,6 +871,7 @@ export function createApp(configOverride?: AppConfig) {
       });
     }
     if (path === "/robots.txt" && method === "GET") return text(renderRobotsTxt(config.baseUrl), 200, "text/plain; charset=utf-8");
+    if (path === "/humans.txt" && method === "GET") return text(renderHumansTxt(config.baseUrl), 200, "text/plain; charset=utf-8", { "cache-control": "public, max-age=300" });
     if (path === "/sitemap.xml" && method === "GET") return text(renderSitemapXml(config.baseUrl), 200, "application/xml; charset=utf-8");
 
     const authResponse = await handleAuth(req, path);

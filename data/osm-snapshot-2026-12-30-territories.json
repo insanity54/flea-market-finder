@@ -1,0 +1,117 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.5.0",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-30T05:24:36Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 4560405189,
+  "lat": 18.3580243,
+  "lon": -66.1906869,
+  "tags": {
+    "name": "Pulguero",
+    "name:es": "Pulguero",
+    "shop": "department_store"
+  }
+},
+{
+  "type": "node",
+  "id": 4753113626,
+  "lat": 18.4511843,
+  "lon": -66.0799722,
+  "tags": {
+    "leisure": "common",
+    "name": "El Pulguero Santurce"
+  }
+},
+{
+  "type": "node",
+  "id": 12714874697,
+  "lat": 18.4455429,
+  "lon": -66.0617952,
+  "tags": {
+    "name": "Pulguero",
+    "place": "neighbourhood",
+    "wikidata": "Q7259300",
+    "wikipedia": "en:Pulguero (Santurce)"
+  }
+},
+{
+  "type": "way",
+  "id": 32198194,
+  "center": {
+    "lat": 13.5148212,
+    "lon": 144.8354906
+  },
+  "tags": {
+    "addr:city": "Dededo",
+    "addr:country": "GU",
+    "addr:full": "Dededo Flea Market, Dededo, Guam",
+    "addr:postcode": "96929",
+    "addr:street": "Marine Corps Drive",
+    "is_in:city": "Dededo",
+    "is_in:country": "Guam",
+    "name": "Dededo Flea Market",
+    "shop": "outdoor"
+  }
+},
+{
+  "type": "way",
+  "id": 330601626,
+  "center": {
+    "lat": 18.4482956,
+    "lon": -66.0597572
+  },
+  "tags": {
+    "bridge": "yes",
+    "foot": "yes",
+    "highway": "footway",
+    "layer": "1",
+    "lit": "no",
+    "name": "Puente Peatonal Pulguero - Parque",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 532087153,
+  "center": {
+    "lat": 18.0723388,
+    "lon": -66.9564718
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Gran Pulguero de Sabana Grande"
+  }
+},
+{
+  "type": "way",
+  "id": 543318686,
+  "center": {
+    "lat": 18.4586847,
+    "lon": -66.7512234
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Pulguero de Arecibo"
+  }
+},
+{
+  "type": "way",
+  "id": 560845787,
+  "center": {
+    "lat": 18.4465311,
+    "lon": -67.1105422
+  },
+  "tags": {
+    "landuse": "retail",
+    "name": "Pulguero de Aguadilla"
+  }
+}
+
+  ]
+}

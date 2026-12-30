@@ -69,10 +69,15 @@ export type OsmElement = {
 export const US_OVERPASS_QUERY = `[out:json][timeout:180];
 area["ISO3166-1"="US"][admin_level=2]->.us;
 (
-  nwr["amenity"="marketplace"]["name"~"flea|swap meet|swapmeet|swap-meet",i](area.us);
-  nwr["name"~"flea market|flea mkt|swap meet|swapmeet",i]["amenity"!="marketplace"](area.us);
+  nwr["amenity"="marketplace"]["name"~"flea|swap meet|swapmeet|swap-meet|pulguero|pulga",i](area.us);
+  nwr["name"~"flea market|flea mkt|swap meet|swapmeet|pulguero|mercado de pulgas",i]["amenity"!="marketplace"](area.us);
   nwr["amenity"="marketplace"]["second_hand"="only"](area.us);
   nwr["amenity"="marketplace"]["marketplace"~"flea",i](area.us);
+  nwr["name"~"flea|swap meet|swapmeet|pulguero|pulga|mercado de pulgas",i](17.7,-67.5,18.7,-65.1);
+  nwr["name"~"flea|swap meet|swapmeet",i](13.2,144.5,13.8,145.1);
+  nwr["name"~"flea|swap meet|swapmeet",i](17.5,-65.2,18.6,-64.4);
+  nwr["name"~"flea|swap meet|swapmeet",i](-14.7,-171.3,-13.8,-168.0);
+  nwr["name"~"flea|swap meet|swapmeet",i](13.9,144.7,15.5,146.2);
 );
 out center tags;`;
 
@@ -80,7 +85,7 @@ const NAME_BAD = /(bar\s*&\s*grill|restaurant|rv park|campground|mobile home|apa
 const NON_POI_KEYS = new Set(["highway", "place", "waterway", "railway", "boundary", "route", "aeroway"]);
 const BAD_AMENITY = new Set(["restaurant", "bar", "pub", "fast_food", "cafe", "ice_cream", "nightclub"]);
 const STATE_CODES = new Set(
-  "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" "),
+  "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY PR GU VI AS MP".split(" "),
 );
 
 export const normalizeMarketName = (value: string) =>
@@ -118,11 +123,12 @@ export function normalizeOsmElements(elements: OsmElement[]): SeedMarket[] {
     if (!name || name.length > 95 || NAME_BAD.test(name)) continue;
     if (Object.keys(tags).some((key) => NON_POI_KEYS.has(key))) continue;
     if (BAD_AMENITY.has(tags.amenity ?? "")) continue;
-    if (!/flea|swap\s*meet|swapmeet|second.?hand|bargain/i.test(name) && tags.amenity !== "marketplace") continue;
+    if (!/flea|swap\s*meet|swapmeet|second.?hand|bargain|pulguero|pulga/i.test(name) && tags.amenity !== "marketplace") continue;
     const lat = element.lat ?? element.center?.lat;
     const lon = element.lon ?? element.center?.lon;
     if (typeof lat !== "number" || typeof lon !== "number") continue;
-    if (lat < 18 || lat > 72 || lon < -180 || lon > -65) continue;
+    // Include the inhabited US territories: Guam and the Marianas are east longitude, American Samoa is south of the equator.
+    if (lat < -15 || lat > 72 || lon < -180 || lon > 180) continue;
 
     const near = zipcodes.lookupByCoords(lat, lon);
     let state = (tags["addr:state"] ?? "").trim().toUpperCase();

@@ -57,6 +57,7 @@ export function renderStatusPage(status: StatusData): string {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="refresh" content="60">
 <title>Status · Flea Market Finder</title>
+${ogMetaTags(status.baseUrl, "Flea Market Finder Status", "Live status and component health for Flea Market Finder.", "/status")}
 <link rel="stylesheet" href="/vendor/bootstrap.min.css">
 <link rel="stylesheet" href="/assets/app.css">
 <style>
@@ -78,10 +79,10 @@ export function renderStatusPage(status: StatusData): string {
       </div>
       <span class="badge ${badgeClass} fs-6 px-3 py-2">${escapeHtml(overallLabel)}</span>
     </div>
-    <p class="text-secondary mb-4">ZIP-code flea market search, RSS feeds, status page and notifications for the whole United States.</p>
+    <p class="text-secondary mb-4">ZIP-code flea market search, RSS feeds, status page and notifications for the United States, DC and US territories.</p>
     <div class="row g-3 mb-4">
       <div class="col-6 col-md-3"><div class="border rounded-3 p-3 h-100"><div class="fs-4 fw-bold">${status.markets}</div><div class="small text-secondary">Markets indexed</div></div></div>
-      <div class="col-6 col-md-3"><div class="border rounded-3 p-3 h-100"><div class="fs-4 fw-bold">${status.states}</div><div class="small text-secondary">States + DC</div></div></div>
+      <div class="col-6 col-md-3"><div class="border rounded-3 p-3 h-100"><div class="fs-4 fw-bold">${status.states}</div><div class="small text-secondary">States, DC + territories</div></div></div>
       <div class="col-6 col-md-3"><div class="border rounded-3 p-3 h-100"><div class="fs-4 fw-bold">${status.users}</div><div class="small text-secondary">Passkey accounts</div></div></div>
       <div class="col-6 col-md-3"><div class="border rounded-3 p-3 h-100"><div class="fs-4 fw-bold">${status.events}</div><div class="small text-secondary">Events emitted</div></div></div>
     </div>
@@ -114,7 +115,7 @@ export function renderStatusPage(status: StatusData): string {
 </html>`;
 }
 
-export function renderMetricsPage(exposition: string, status: { version: string; now: string }): string {
+export function renderMetricsPage(exposition: string, status: { version: string; now: string; baseUrl: string }): string {
   const samples = parseExposition(exposition);
   const groups = new Map<string, typeof samples>();
   for (const sample of samples) {
@@ -138,6 +139,7 @@ export function renderMetricsPage(exposition: string, status: { version: string;
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Metrics · Flea Market Finder</title>
+${ogMetaTags(status.baseUrl, "Flea Market Finder Metrics", "Prometheus metrics for Flea Market Finder.", "/metrics")}
 <link rel="stylesheet" href="/vendor/bootstrap.min.css">
 <link rel="stylesheet" href="/assets/app.css">
 </head>
@@ -171,13 +173,13 @@ export function renderLlmsTxt(status: StatusData, proPrice: string): string {
   const base = status.baseUrl;
   return `# Flea Market Finder
 
-> Find flea markets across the United States by ZIP code and mile radius, with researched intel on when each market is open, entry and vendor costs, websites and social links. Get a live RSS feed, a plain HTML status page, advance market-open alerts, digests, optional Pro email alerts, and MCP event sending.
+> Find flea markets across the United States, DC and US territories by ZIP code and mile radius, with researched intel on when each market is open, entry and vendor costs, websites and social links. Get a live RSS feed, a plain HTML status page, advance market-open alerts, digests, optional Pro email alerts, and MCP event sending.
 
 Canonical site: ${base}
 Status page: ${base}/status
 RSS feed: ${base}/rss?zip=90210&miles=25
 Last updated: ${status.now}
-Markets indexed: ${status.markets} across ${status.states} states + DC
+Markets indexed: ${status.markets} across ${status.states} states/territory codes (50 states, DC, PR, GU, VI, AS, MP)
 
 ## What this service does
 
@@ -197,6 +199,7 @@ Markets indexed: ${status.markets} across ${status.states} states + DC
 - [Status](${base}/status): simple HTML status page with component health, sync state and latest event.
 - [Metrics](${base}/metrics): Prometheus metrics; send Accept: text/html for the human table, or scrape the default text exposition.
 - [llms.txt](${base}/llms.txt): this file.
+- [humans.txt](${base}/humans.txt): team credits (Chris Grimmett, chris@grimtech.net) and site standards including OpenGraph metadata.
 - [Data sources](${base}/sources): provenance for every listing - OpenStreetMap elements and the curated market entries.
 - [RSS example](${base}/rss?zip=90210&miles=25): RSS 2.0 for Beverly Hills, CA and 25 miles around it.
 - [Health JSON](${base}/healthz): liveness and component configuration flags.
@@ -293,10 +296,50 @@ export function renderRobotsTxt(baseUrl: string): string {
 }
 
 export function renderSitemapXml(baseUrl: string): string {
-  const urls = ["/", "/status", "/sources", "/llms.txt", "/rss?zip=90210&miles=25"];
+  const urls = ["/", "/status", "/sources", "/humans.txt", "/llms.txt", "/rss?zip=90210&miles=25"];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
     .map((path) => `  <url><loc>${escapeHtml(baseUrl)}${escapeHtml(path)}</loc></url>`)
     .join("\n")}\n</urlset>\n`;
+}
+
+/** OpenGraph and Twitter card metadata for public pages. */
+export function ogMetaTags(baseUrl: string, title: string, description: string, path: string, type = "website"): string {
+  const url = `${baseUrl}${path}`;
+  const image = `${baseUrl}/og-image.png`;
+  return `<meta property="og:type" content="${escapeHtml(type)}">
+<meta property="og:site_name" content="Flea Market Finder">
+<meta property="og:title" content="${escapeHtml(title)}">
+<meta property="og:description" content="${escapeHtml(description)}">
+<meta property="og:url" content="${escapeHtml(url)}">
+<meta property="og:image" content="${escapeHtml(image)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Flea Market Finder: flea markets by US ZIP code and radius">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${escapeHtml(title)}">
+<meta name="twitter:description" content="${escapeHtml(description)}">
+<meta name="twitter:image" content="${escapeHtml(image)}">`;
+}
+
+export function renderHumansTxt(baseUrl: string): string {
+  return `/* TEAM */
+Developer: Chris Grimmett <chris@grimtech.net>
+Contact: chris@grimtech.net
+Role: Developer and operator of Flea Market Finder
+
+/* SITE */
+Name: Flea Market Finder
+URL: ${baseUrl}
+Language: English
+Standards: HTML5, CSS3, JavaScript, RSS 2.0, llms.txt, OpenGraph (opengraph metadata)
+OpenGraph: og:title, og:description, og:url, og:image, og:type and twitter:card on public pages
+Theme: Bootswatch Sandstone
+Icons: Myna UI Icons
+Frontend: Alpine.js, Bootstrap CSS (Sandstone)
+Backend: Bun, SQLite, Web Push (VAPID), WebAuthn passkeys, MCP server
+Data: OpenStreetMap contributors (ODbL 1.0), curated and researched market intel
+Source: https://github.com/insanity54/flea-market-finder
+`;
 }
 
 export function renderSourcesPage(
@@ -341,6 +384,7 @@ export function renderSourcesPage(
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Data sources · Flea Market Finder</title>
 <meta name="description" content="Where Flea Market Finder listings come from: OpenStreetMap and the hand-curated market list.">
+${ogMetaTags(meta.baseUrl, "Flea Market Finder Data Sources", "Provenance and attribution for Flea Market Finder listings.", "/sources")}
 <link rel="stylesheet" href="/vendor/bootstrap.min.css">
 <link rel="stylesheet" href="/assets/app.css">
 <style>
@@ -364,7 +408,7 @@ export function renderSourcesPage(
 
   <section class="panel p-4 p-md-5 mb-4" id="openstreetmap">
     <h2 class="h4">OpenStreetMap</h2>
-    <p>Most listings come from the <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap</a> community, queried through the Overpass API for flea markets, swap meets and second-hand marketplaces across the United States. Data is © OpenStreetMap contributors and available under the <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">Open Database License (ODbL) 1.0</a>.</p>
+    <p>Most listings come from the <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap</a> community, queried through the Overpass API for flea markets, swap meets, pulgueros and second-hand marketplaces across the United States, DC and US territories. Data is © OpenStreetMap contributors and available under the <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">Open Database License (ODbL) 1.0</a>.</p>
     <p class="mb-0">A card marked “Source: OpenStreetMap” opens the exact underlying element, for example <a href="https://www.openstreetmap.org/way/259715236" target="_blank" rel="noopener">way 259715236 (Shipshewana Auction &amp; Flea Market)</a>. Our backend periodically refreshes these records from the live Overpass API; see the <a href="/status">status page</a> for the last sync.</p>
   </section>
 

@@ -4,7 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Flea Market Finder - Find flea markets near any US ZIP code</title>
-  <meta name="description" content="Find flea markets across the United States by ZIP code and mile radius. Get an RSS feed, web push alerts, optional Pro email alerts and more.">
+  <meta name="description" content="Find flea markets across the United States, DC and US territories by ZIP code and mile radius. Get an RSS feed, web push alerts, optional Pro email alerts and more.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Flea Market Finder">
+  <meta property="og:title" content="Flea Market Finder - Find flea markets near any US ZIP code">
+  <meta property="og:description" content="Find flea markets across the United States, DC and territories by ZIP code and radius. Next open dates, admission, vendor fees, RSS, web push and more.">
+  <meta property="og:url" content="https://fleamarketfinder.grimtech.net/">
+  <meta property="og:image" content="https://fleamarketfinder.grimtech.net/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Flea Market Finder: flea markets by US ZIP code and radius">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Flea Market Finder - Find flea markets near any US ZIP code">
+  <meta name="twitter:description" content="Find flea markets across the United States, DC and territories by ZIP code and radius.">
+  <meta name="twitter:image" content="https://fleamarketfinder.grimtech.net/og-image.png">
+  <link rel="author" href="https://fleamarketfinder.grimtech.net/humans.txt">
   <meta name="theme-color" content="#325d88">
   <link rel="stylesheet" href="/vendor/bootstrap.min.css">
   <link rel="stylesheet" href="/assets/app.css">
@@ -55,10 +69,10 @@
         <div class="col-lg-6">
           <div class="eyebrow text-primary"><svg class="myna-icon" aria-hidden="true"><use href="/vendor/mynaui-sprite.svg#mynaui-sparkles"></use></svg> Nationwide flea market finder</div>
           <h1>Treasure is <span class="underline">closer</span> than you think.</h1>
-          <p class="lead">Type in your ZIP code and how far you will wander. We scan flea markets across all 50 states, then hand you the nearest picks, a ready-to-paste RSS feed and alerts for new finds.</p>
+          <p class="lead">Type in your ZIP code and how far you will wander. We scan flea markets across all 50 states, DC and US territories, then hand you the nearest picks, a ready-to-paste RSS feed and alerts for new finds.</p>
           <div class="hero-stats" aria-label="Service statistics">
             <span class="stat-pill"><strong x-text="status ? status.markets : '-'"></strong> markets indexed</span>
-            <span class="stat-pill"><strong x-text="status ? status.states : '-'"></strong> states + DC</span>
+            <span class="stat-pill"><strong x-text="status ? status.states : '-'"></strong> states, DC + territories</span>
             <span class="stat-pill">Open data · OpenStreetMap</span>
           </div>
         </div>
@@ -560,7 +574,7 @@
       <div class="row g-4">
         <div class="col-lg-5">
           <div class="footer-title fs-4 mb-2"><svg class="myna-icon myna-icon-lg me-2" aria-hidden="true"><use href="/vendor/mynaui-sprite.svg#mynaui-store"></use></svg>Flea Market Finder</div>
-          <p class="small mb-0" style="max-width:32rem">A small, fast directory for flea markets, swap meets and second-hand markets across the United States. Search by ZIP, take the RSS feed, get pinged when new spots turn up.</p>
+          <p class="small mb-0" style="max-width:32rem">A small, fast directory for flea markets, swap meets and second-hand markets across the United States and its territories. Search by ZIP, take the RSS feed, get pinged when new spots turn up.</p>
         </div>
         <div class="col-6 col-lg-3">
           <div class="footer-title mb-2">Explore</div>
@@ -576,6 +590,7 @@
           <div class="footer-title mb-2">For humans &amp; agents</div>
           <ul class="list-unstyled small d-grid gap-2 mb-0">
             <li><a href="/llms.txt">llms.txt - service guide for all users</a></li>
+            <li><a href="/humans.txt">humans.txt - team and site standards</a></li>
             <li><a href="/healthz">Health check JSON</a></li>
             <li><a href="mailto:chris@grimtech.net?subject=fleamarketfinder"><svg class="myna-icon" aria-hidden="true"><use href="/vendor/mynaui-sprite.svg#mynaui-mail"></use></svg> Support: chris@grimtech.net</a></li>
             <li><span class="text-white-50">MCP event server: <code class="text-white-50">POST /mcp</code></span></li>

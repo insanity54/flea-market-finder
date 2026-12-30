@@ -25,7 +25,7 @@ function adminApp() {
       const c = this.data.counts;
       return [
         { label: "Markets indexed", value: c.markets },
-        { label: "States + DC", value: c.states },
+        { label: "States, DC + territories", value: c.states },
         { label: "Accounts", value: c.users },
         { label: "Pro members", value: c.pro_users },
         { label: "Saved searches", value: c.saved_searches },

@@ -69,7 +69,7 @@ export function applyIntelOverlays(markets: SeedMarket[], overlays: IntelOverlay
   for (const overlay of overlays) {
     const target = findTarget(markets, overlay);
     if (!target) continue;
-    for (const field of ["schedule", "opening_hours", "schedule_rules", "admission", "vendor_fee", "website", "phone", "description", "address", "zip"] as const) {
+    for (const field of ["name", "schedule", "opening_hours", "schedule_rules", "admission", "vendor_fee", "website", "phone", "description", "address", "zip", "city", "state"] as const) {
       const value = overlay[field];
       if (typeof value === "string" && value.trim()) target[field] = value.trim();
     }

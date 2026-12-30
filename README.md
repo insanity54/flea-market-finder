@@ -1,10 +1,10 @@
 # Flea Market Finder
 
-Find flea markets across the United States by US ZIP code and mile radius. Built with **Bun**, **SQLite**, **Alpine.js**, **Bootstrap CSS** using the **Bootswatch Sandstone** theme and **Myna UI Icons**, and deployed at [fleamarketfinder.grimtech.net](https://fleamarketfinder.grimtech.net).
+Find flea markets across the United States, DC and US territories by US ZIP code and mile radius. Built with **Bun**, **SQLite**, **Alpine.js**, **Bootstrap CSS** using the **Bootswatch Sandstone** theme and **Myna UI Icons**, and deployed at [fleamarketfinder.grimtech.net](https://fleamarketfinder.grimtech.net).
 
 ## What it does
 
-- **Search:** ZIP + radius (1-500 miles) over a nationwide SQLite index of 507 flea markets, swap meets and second-hand markets across all 50 states + DC. Data is a bundled OpenStreetMap snapshot plus curated independent markets.
+- **Search:** ZIP + radius (1-500 miles) over a nationwide SQLite index of 517 flea markets, swap meets, pulgueros and second-hand markets across all 50 states, DC and the five inhabited US territories (PR, GU, VI, AS, MP). Data is a bundled OpenStreetMap snapshot plus curated independent markets.
 - **Market intel:** each card shows **next open date/time in the market's local timezone**, opening hours, admission cost, vendor space cost (if available), website, social media links and research sources. Schedules are computed from OSM `opening_hours`, curated rules (e.g. Paris Flea Market Livermore: Thursday-Sunday of the second weekend monthly; CDA Flea: second + last Sundays May-September) and explicit dates. Unknown fees are labelled “Not published” rather than invented.
 - **Alerts:** saved-search alerts default to **one notification per upcoming flea market occurrence, 24 hours before it opens**. Users can change the advance window (1-336 hours) in account settings. **Digest mode** sends at most N digests per day or per week, each covering all upcoming markets in the next 24 hours or 7 days; minimum spacing is period ÷ N. Settings are never requested during signup.
 - **RSS:** `/rss?zip=90210&miles=25` returns an RSS 2.0 feed for any search. Saved searches get private token feeds at `/feeds/{token}.xml`.

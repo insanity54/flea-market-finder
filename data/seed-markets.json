@@ -1,8 +1,11 @@
 {
-  "generated_at": "2026-12-30T05:16:56.126Z",
-  "osm_snapshot": "osm-snapshot-2026-12-30.json",
+  "generated_at": "2026-12-30T05:29:00.479Z",
+  "osm_snapshots": [
+    "osm-snapshot-2026-12-30-territories.json",
+    "osm-snapshot-2026-12-30.json"
+  ],
   "attribution": "© OpenStreetMap contributors, ODbL 1.0. Curated entries and market intel by Flea Market Finder.",
-  "count": 507,
+  "count": 517,
   "markets": [
     {
       "id": "curated-anchorage-market",
@@ -767,6 +770,38 @@
       "indoor": false,
       "source": "openstreetmap",
       "source_id": "node/11352493980"
+    },
+    {
+      "id": "curated-fagatogo-market",
+      "name": "Fagatogo Market",
+      "address": "Route 001, Fagatogo waterfront (opposite the High Court)",
+      "city": "Fagatogo",
+      "state": "AS",
+      "zip": "96799",
+      "lat": -14.2770827,
+      "lon": -170.6908581,
+      "schedule": "Mon-Sat, roughly 6am-3pm (closed Sunday; stall hours vary)",
+      "opening_hours": "Mo-Sa 06:00-15:00",
+      "schedule_rules": "",
+      "admission": "Free",
+      "vendor_fee": "Not published - contact the American Samoa Department of Agriculture Public Market Division",
+      "social_links": [],
+      "intel_sources": [
+        {
+          "label": "American Samoa Department of Agriculture - Public Market Division",
+          "url": "https://doa.as.gov/divisions/public-market-division"
+        },
+        {
+          "label": "American Samoa Pocket Guide - Fagatogo Market hours",
+          "url": "http://americansamoapocketguide.com/a-guide-to-supermarkets-food-shopping-in-american-samoa"
+        }
+      ],
+      "website": "https://doa.as.gov/divisions/public-market-division",
+      "phone": "",
+      "description": "American Samoa's public market in Fagatogo, Pago Pago Harbor. Farmers and fishermen sell local produce, fresh catch, baked goods, plate lunches and handicrafts, with the liveliest crowd on Saturday mornings.",
+      "indoor": false,
+      "source": "curated",
+      "source_id": "curated-fagatogo-market"
     },
     {
       "id": "osm-way-211707787",
@@ -3845,6 +3880,38 @@
       "source_id": "node/13507808552"
     },
     {
+      "id": "osm-way-32198194",
+      "name": "Dededo Flea Market",
+      "address": "Marine Corps Drive (Guam Farmers Cooperative grounds)",
+      "city": "Dededo",
+      "state": "GU",
+      "zip": "96929",
+      "lat": 13.514821,
+      "lon": 144.835491,
+      "schedule": "Saturdays and Sundays, about 5:30am-10am",
+      "opening_hours": "Sa,Su 05:30-10:00",
+      "schedule_rules": "",
+      "admission": "Free",
+      "vendor_fee": "Not published - contact the Guam Farmers Cooperative",
+      "social_links": [],
+      "intel_sources": [
+        {
+          "label": "Guam Visitors Bureau - flea markets",
+          "url": "https://www.visitguam.com/things-to-do/shopping/flea-markets"
+        },
+        {
+          "label": "Guam Headlines - Dededo Flea Market event",
+          "url": "https://guamheadlines.com/events/dededo-flea-market"
+        }
+      ],
+      "website": "https://www.visitguam.com/things-to-do/shopping/flea-markets",
+      "phone": "",
+      "description": "Guam's weekend morning flea market at the Guam Farmers Cooperative grounds on Marine Corps Drive, with local produce, plants, breakfast plates, clothes and second-hand finds.",
+      "indoor": false,
+      "source": "openstreetmap",
+      "source_id": "way/32198194"
+    },
+    {
       "id": "osm-way-1240358726",
       "name": "Kam Swap Meet",
       "address": "",
@@ -6142,6 +6209,38 @@
       "indoor": true,
       "source": "openstreetmap",
       "source_id": "way/469705521"
+    },
+    {
+      "id": "curated-saipan-saturday-flea-market",
+      "name": "Saturday Flea Market",
+      "address": "Susupe",
+      "city": "Susupe",
+      "state": "MP",
+      "zip": "96950",
+      "lat": 15.1569562,
+      "lon": 145.7057137,
+      "schedule": "Saturdays 6am-12pm",
+      "opening_hours": "Sa 06:00-12:00",
+      "schedule_rules": "",
+      "admission": "Free",
+      "vendor_fee": "Not published - contact the organizer",
+      "social_links": [],
+      "intel_sources": [
+        {
+          "label": "Google Maps - Saturday Flea Market, Susupe, Saipan",
+          "url": "https://www.google.com/maps/place?q=place_id:ChIJ4bMo24Sx2GYRQK0up4M_Mw0"
+        },
+        {
+          "label": "Tripadvisor - Saipan flea and street markets",
+          "url": "https://www.tripadvisor.com/Attractions-g60716-Activities-c26-t142-Saipan_Northern_Mariana_Islands.html"
+        }
+      ],
+      "website": "",
+      "phone": "",
+      "description": "Weekly Saturday morning flea market in Susupe, Saipan, with local vendors selling second-hand goods, produce, clothes and household finds.",
+      "indoor": false,
+      "source": "curated",
+      "source_id": "curated-saipan-saturday-flea-market"
     },
     {
       "id": "osm-node-6901210572",
@@ -9242,6 +9341,155 @@
       "source_id": "way/629035739"
     },
     {
+      "id": "osm-way-560845787",
+      "name": "Pulguero de Aguadilla",
+      "address": "",
+      "city": "Aguadilla",
+      "state": "PR",
+      "zip": "00603",
+      "lat": 18.446531,
+      "lon": -67.110542,
+      "schedule": "Saturdays 6am-2pm, Sundays 7am-2pm",
+      "opening_hours": "Sa 06:00-14:00; Su 07:00-14:00",
+      "schedule_rules": "",
+      "admission": "Free",
+      "vendor_fee": "Not published - contact the organizer",
+      "social_links": [],
+      "intel_sources": [
+        {
+          "label": "Google Maps - Pulguero de Aguadilla",
+          "url": "https://www.google.com/maps/place?place_id=ChIJ-8Ya68y9AowR6c4d_qv_9Rs"
+        }
+      ],
+      "website": "",
+      "phone": "+1 787-249-7244",
+      "description": "Weekend flea market in Aguadilla on Puerto Rico's northwest coast, with vendors selling clothing, household items, produce and antiques.",
+      "indoor": false,
+      "source": "openstreetmap",
+      "source_id": "way/560845787"
+    },
+    {
+      "id": "osm-way-543318686",
+      "name": "Pulguero de Arecibo",
+      "address": "Exit 77A, Autopista Jose de Diego",
+      "city": "Arecibo",
+      "state": "PR",
+      "zip": "00612",
+      "lat": 18.458685,
+      "lon": -66.751223,
+      "schedule": "Weekend flea market (hours vary)",
+      "opening_hours": "",
+      "schedule_rules": "",
+      "admission": "Free",
+      "vendor_fee": "Not published - contact the organizer",
+      "social_links": [],
+      "intel_sources": [
+        {
+          "label": "TravelSafe Abroad - flea markets in Puerto Rico",
+          "url": "https://www.travelsafe-abroad.com/flea-markets-in-puerto-rico"
+        }
+      ],
+      "website": "",
+      "phone": "",
+      "description": "Weekend flea market in Arecibo near Exit 77A of Autopista Jose de Diego, with vendors selling household goods, clothes, produce and collectibles.",
+      "indoor": false,
+      "source": "openstreetmap",
+      "source_id": "way/543318686"
+    },
+    {
+      "id": "osm-node-4560405189",
+      "name": "Pulguero de Bayamon",
+      "address": "3023 Ramon Luis Rivera Ave",
+      "city": "Bayamon",
+      "state": "PR",
+      "zip": "00957",
+      "lat": 18.358024,
+      "lon": -66.190687,
+      "schedule": "Saturdays and Sundays, 9am-6pm",
+      "opening_hours": "Sa,Su 09:00-18:00",
+      "schedule_rules": "",
+      "admission": "Free",
+      "vendor_fee": "Not published - contact the organizer",
+      "social_links": [
+        {
+          "platform": "facebook",
+          "url": "https://facebook.com/PulguerodeBayamon"
+        }
+      ],
+      "intel_sources": [
+        {
+          "label": "Google Maps - Pulguero de Bayamon",
+          "url": "https://www.google.com/maps/place?q=place_id:ChIJL-CNljJAA4wRdvCb8sBYmlY"
+        },
+        {
+          "label": "Facebook - Pulguero de Bayamon",
+          "url": "https://facebook.com/PulguerodeBayamon"
+        }
+      ],
+      "website": "https://www.superfleamarketpuertorico.com/",
+      "phone": "+1 787-607-3975",
+      "description": "Large weekend pulguero in Bayamon with rows of vendors selling clothes, household goods, collectibles, produce and Puerto Rican snacks.",
+      "indoor": false,
+      "source": "openstreetmap",
+      "source_id": "node/4560405189"
+    },
+    {
+      "id": "osm-way-532087153",
+      "name": "Gran Pulguero de Sabana Grande",
+      "address": "Av. Vicente Quilinchini",
+      "city": "Sabana Grande",
+      "state": "PR",
+      "zip": "00637",
+      "lat": 18.072339,
+      "lon": -66.956472,
+      "schedule": "Sundays, 7am-5pm",
+      "opening_hours": "Su 07:00-17:00",
+      "schedule_rules": "",
+      "admission": "Free",
+      "vendor_fee": "Not published - contact the organizer",
+      "social_links": [],
+      "intel_sources": [
+        {
+          "label": "Google Maps - Gran Pulguero de Sabana Grande",
+          "url": "https://www.google.com/maps/place?q=place_id:ChIJV7PeMgE1HYwRqDcrWNp27gw"
+        }
+      ],
+      "website": "",
+      "phone": "+1 787-221-0643",
+      "description": "Southwest Puerto Rico's big Sunday morning pulguero, with vendors selling antiques, plants, produce, clothes, electronics and food.",
+      "indoor": false,
+      "source": "openstreetmap",
+      "source_id": "way/532087153"
+    },
+    {
+      "id": "osm-node-4753113626",
+      "name": "El Pulguero Santurce",
+      "address": "Santurce street market area",
+      "city": "San Juan",
+      "state": "PR",
+      "zip": "00909",
+      "lat": 18.451184,
+      "lon": -66.079972,
+      "schedule": "Weekends (street flea market; vendor days vary)",
+      "opening_hours": "",
+      "schedule_rules": "",
+      "admission": "Free",
+      "vendor_fee": "Not published - informal street vendors",
+      "social_links": [],
+      "intel_sources": [
+        {
+          "label": "Pick Best Places - San Juan local markets",
+          "url": "https://pickbestplaces.com/puerto-rico/san-juan/local-markets"
+        }
+      ],
+      "website": "",
+      "phone": "",
+      "description": "Santurce's open-air pulguero district, where street vendors set up second-hand goods, antiques, books and collectibles, busiest on weekends.",
+      "indoor": false,
+      "source": "openstreetmap",
+      "source_id": "node/4753113626"
+    },
+    {
       "id": "osm-node-11246110637",
       "name": "Old Mill Vintage Flea Market",
       "address": "3 Bridal Avenue",
@@ -11433,6 +11681,70 @@
       "indoor": false,
       "source": "openstreetmap",
       "source_id": "way/1264689394"
+    },
+    {
+      "id": "curated-market-square-st-thomas",
+      "name": "Rothschild Francis Market Square",
+      "address": "19 Kronprindsens Gade",
+      "city": "Charlotte Amalie",
+      "state": "VI",
+      "zip": "00802",
+      "lat": 18.341265,
+      "lon": -64.934735,
+      "schedule": "Daily 7am-9pm (many stalls close earlier; Saturday mornings are busiest)",
+      "opening_hours": "Mo-Su 07:00-21:00",
+      "schedule_rules": "",
+      "admission": "Free",
+      "vendor_fee": "Not published - contact the market management",
+      "social_links": [],
+      "intel_sources": [
+        {
+          "label": "Vinow - Market Square, St. Thomas",
+          "url": "https://vinow.com/stt/stt-a/charlotte-amalie/market-square-a-the-former-st-thomas-bank"
+        },
+        {
+          "label": "US Virgin Islands Tourism - farmers markets",
+          "url": "https://www.visitusvi.com/experience/shop-local-farmers-markets"
+        }
+      ],
+      "website": "https://vinow.com/stt/stt-a/charlotte-amalie/market-square-a-the-former-st-thomas-bank",
+      "phone": "+1 340-774-5182",
+      "description": "Historic market square at the end of Main Street in Charlotte Amalie with produce, spices, fish, crafts and souvenir vendors under the old cast-iron shed.",
+      "indoor": false,
+      "source": "curated",
+      "source_id": "curated-market-square-st-thomas"
+    },
+    {
+      "id": "curated-vendors-plaza-st-thomas",
+      "name": "Vendors Plaza",
+      "address": "Veterans Dr at Tolbod Gade, near Emancipation Garden",
+      "city": "Charlotte Amalie",
+      "state": "VI",
+      "zip": "00802",
+      "lat": 18.3406528,
+      "lon": -64.9304012,
+      "schedule": "Daily 7am-6pm (some vendors only set up on cruise-ship days)",
+      "opening_hours": "Mo-Su 07:00-18:00",
+      "schedule_rules": "",
+      "admission": "Free",
+      "vendor_fee": "Not published - contact Vendors Plaza management or the USVI Department of Licensing and Consumer Affairs",
+      "social_links": [],
+      "intel_sources": [
+        {
+          "label": "US Virgin Islands Tourism - St. Thomas shopping guide",
+          "url": "https://www.visitusvi.com/experience/st-thomas-shopping-guide"
+        },
+        {
+          "label": "Wanderlog - Vendors Plaza hours and details",
+          "url": "https://wanderlog.com/place/details/990522"
+        }
+      ],
+      "website": "https://www.visitusvi.com/experience/st-thomas-shopping-guide",
+      "phone": "",
+      "description": "Open-air vendor plaza by Emancipation Garden and Fort Christian in downtown Charlotte Amalie. Local artisans sell handmade goods, sarongs, carved bowls, jewelry, souvenirs and food.",
+      "indoor": false,
+      "source": "curated",
+      "source_id": "curated-vendors-plaza-st-thomas"
     },
     {
       "id": "osm-node-2507839377",

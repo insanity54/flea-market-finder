@@ -210,7 +210,7 @@
     "vendor_fee": "Not published - spaces are rented monthly; contact the organizer",
     "website": "https://www.parisfleamarket.com/",
     "phone": "+1 925-960-0400",
-    "description": "Livermore's monthly vintage home-decor flea market, open just 3\u00bd days a month. Around 35 vendors fill the shop with French, farmhouse, shabby-chic and rustic finds.",
+    "description": "Livermore's monthly vintage home-decor flea market, open just 3½ days a month. Around 35 vendors fill the shop with French, farmhouse, shabby-chic and rustic finds.",
     "indoor": true,
     "social_links": [
       {
@@ -250,7 +250,7 @@
     "opening_hours": "May-Sep Su[2,-1] 10:00-15:00",
     "schedule_rules": "",
     "admission": "Not published - check with the organizer",
-    "vendor_fee": "$80/event (10x10) \u00b7 $160/event (10x20) \u00b7 $700 full season \u00b7 $400 half-season (second or last Sundays)",
+    "vendor_fee": "$80/event (10x10) · $160/event (10x20) · $700 full season · $400 half-season (second or last Sundays)",
     "website": "https://www.cdaflea.com/",
     "phone": "",
     "description": "Community flea market with 60+ vendors of vintage, antiques, handmade goods and artisan food at the Museum of North Idaho. Two Sundays a month, May through September.",
@@ -273,6 +273,126 @@
       {
         "label": "CDA Flea - vendor application & fees",
         "url": "https://www.cdaflea.com/sell"
+      }
+    ]
+  },
+  {
+    "id": "curated-vendors-plaza-st-thomas",
+    "name": "Vendors Plaza",
+    "address": "Veterans Dr at Tolbod Gade, near Emancipation Garden",
+    "city": "Charlotte Amalie",
+    "state": "VI",
+    "zip": "00802",
+    "lat": 18.3406528,
+    "lon": -64.9304012,
+    "schedule": "Daily 7am-6pm (some vendors only set up on cruise-ship days)",
+    "opening_hours": "Mo-Su 07:00-18:00",
+    "schedule_rules": "",
+    "admission": "Free",
+    "vendor_fee": "Not published - contact Vendors Plaza management or the USVI Department of Licensing and Consumer Affairs",
+    "website": "https://www.visitusvi.com/experience/st-thomas-shopping-guide",
+    "phone": "",
+    "description": "Open-air vendor plaza by Emancipation Garden and Fort Christian in downtown Charlotte Amalie. Local artisans sell handmade goods, sarongs, carved bowls, jewelry, souvenirs and food.",
+    "indoor": false,
+    "social_links": [],
+    "intel_sources": [
+      {
+        "label": "US Virgin Islands Tourism - St. Thomas shopping guide",
+        "url": "https://www.visitusvi.com/experience/st-thomas-shopping-guide"
+      },
+      {
+        "label": "Wanderlog - Vendors Plaza hours and details",
+        "url": "https://wanderlog.com/place/details/990522"
+      }
+    ]
+  },
+  {
+    "id": "curated-market-square-st-thomas",
+    "name": "Rothschild Francis Market Square",
+    "address": "19 Kronprindsens Gade",
+    "city": "Charlotte Amalie",
+    "state": "VI",
+    "zip": "00802",
+    "lat": 18.341265,
+    "lon": -64.934735,
+    "schedule": "Daily 7am-9pm (many stalls close earlier; Saturday mornings are busiest)",
+    "opening_hours": "Mo-Su 07:00-21:00",
+    "schedule_rules": "",
+    "admission": "Free",
+    "vendor_fee": "Not published - contact the market management",
+    "website": "https://vinow.com/stt/stt-a/charlotte-amalie/market-square-a-the-former-st-thomas-bank",
+    "phone": "+1 340-774-5182",
+    "description": "Historic market square at the end of Main Street in Charlotte Amalie with produce, spices, fish, crafts and souvenir vendors under the old cast-iron shed.",
+    "indoor": false,
+    "social_links": [],
+    "intel_sources": [
+      {
+        "label": "Vinow - Market Square, St. Thomas",
+        "url": "https://vinow.com/stt/stt-a/charlotte-amalie/market-square-a-the-former-st-thomas-bank"
+      },
+      {
+        "label": "US Virgin Islands Tourism - farmers markets",
+        "url": "https://www.visitusvi.com/experience/shop-local-farmers-markets"
+      }
+    ]
+  },
+  {
+    "id": "curated-fagatogo-market",
+    "name": "Fagatogo Market",
+    "address": "Route 001, Fagatogo waterfront (opposite the High Court)",
+    "city": "Fagatogo",
+    "state": "AS",
+    "zip": "96799",
+    "lat": -14.2770827,
+    "lon": -170.6908581,
+    "schedule": "Mon-Sat, roughly 6am-3pm (closed Sunday; stall hours vary)",
+    "opening_hours": "Mo-Sa 06:00-15:00",
+    "schedule_rules": "",
+    "admission": "Free",
+    "vendor_fee": "Not published - contact the American Samoa Department of Agriculture Public Market Division",
+    "website": "https://doa.as.gov/divisions/public-market-division",
+    "phone": "",
+    "description": "American Samoa's public market in Fagatogo, Pago Pago Harbor. Farmers and fishermen sell local produce, fresh catch, baked goods, plate lunches and handicrafts, with the liveliest crowd on Saturday mornings.",
+    "indoor": false,
+    "social_links": [],
+    "intel_sources": [
+      {
+        "label": "American Samoa Department of Agriculture - Public Market Division",
+        "url": "https://doa.as.gov/divisions/public-market-division"
+      },
+      {
+        "label": "American Samoa Pocket Guide - Fagatogo Market hours",
+        "url": "http://americansamoapocketguide.com/a-guide-to-supermarkets-food-shopping-in-american-samoa"
+      }
+    ]
+  },
+  {
+    "id": "curated-saipan-saturday-flea-market",
+    "name": "Saturday Flea Market",
+    "address": "Susupe",
+    "city": "Susupe",
+    "state": "MP",
+    "zip": "96950",
+    "lat": 15.1569562,
+    "lon": 145.7057137,
+    "schedule": "Saturdays 6am-12pm",
+    "opening_hours": "Sa 06:00-12:00",
+    "schedule_rules": "",
+    "admission": "Free",
+    "vendor_fee": "Not published - contact the organizer",
+    "website": "",
+    "phone": "",
+    "description": "Weekly Saturday morning flea market in Susupe, Saipan, with local vendors selling second-hand goods, produce, clothes and household finds.",
+    "indoor": false,
+    "social_links": [],
+    "intel_sources": [
+      {
+        "label": "Google Maps - Saturday Flea Market, Susupe, Saipan",
+        "url": "https://www.google.com/maps/place?q=place_id:ChIJ4bMo24Sx2GYRQK0up4M_Mw0"
+      },
+      {
+        "label": "Tripadvisor - Saipan flea and street markets",
+        "url": "https://www.tripadvisor.com/Attractions-g60716-Activities-c26-t142-Saipan_Northern_Mariana_Islands.html"
       }
     ]
   }
