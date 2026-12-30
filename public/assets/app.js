@@ -1,4 +1,4 @@
-/* Flea Market Finder front end — Alpine.js component. No build step, no framework. */
+/* Flea Market Finder front end - Alpine.js component. No build step, no framework. */
 class ApiError extends Error {
   constructor(message, data, status) {
     super(message);
@@ -187,9 +187,9 @@ function fleaMarketFinderApp() {
     },
 
     formatDate(value) {
-      if (!value) return "—";
+      if (!value) return "-";
       const date = new Date(value);
-      if (Number.isNaN(date.getTime())) return "—";
+      if (Number.isNaN(date.getTime())) return "-";
       return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
     },
 
@@ -517,8 +517,13 @@ function fleaMarketFinderApp() {
     },
 
     socialLabel(platform) {
-      const labels = { facebook: "Facebook", instagram: "Instagram", twitter: "X / Twitter", youtube: "YouTube", tiktok: "TikTok", pinterest: "Pinterest" };
+      const labels = { facebook: "Facebook", instagram: "Instagram", twitter: "X / Twitter", youtube: "YouTube", tiktok: "TikTok", pinterest: "Pinterest", linkedin: "LinkedIn" };
       return labels[platform] || platform;
+    },
+
+    socialIcon(platform) {
+      const icons = { facebook: "facebook", instagram: "instagram", twitter: "x-twitter", x: "x-twitter", youtube: "youtube", pinterest: "pinterest", linkedin: "linkedin" };
+      return icons[platform] || "link";
     },
 
     async saveNotificationSettings() {
@@ -570,7 +575,7 @@ function fleaMarketFinderApp() {
       try {
         const result = await api("/api/pro/mcp-token", { method: "POST" });
         this.mcpTokenPlain = result.token;
-        this.mcpMessage = { type: "success", text: "New MCP token generated. Copy it now — only a hash is stored on the server." };
+        this.mcpMessage = { type: "success", text: "New MCP token generated. Copy it now - only a hash is stored on the server." };
         await this.loadMe();
         this.notify("MCP token ready. Copy it before leaving the page.");
       } catch (error) {
@@ -613,7 +618,7 @@ function fleaMarketFinderApp() {
         this.me = await api("/api/me").catch(() => this.me);
         const status = data.order.status;
         if (data.order.credited) {
-          this.proMessage = { type: "success", text: "Payment seen — Pro is active now! No confirmation wait. If the payment later fails or is invalidated, Pro will be cancelled automatically." };
+          this.proMessage = { type: "success", text: "Payment seen - Pro is active now! No confirmation wait. If the payment later fails or is invalidated, Pro will be cancelled automatically." };
           this.notify("Pro activated. Happy hunting!");
           const url = new URL(window.location.href);
           url.searchParams.delete("pro");
@@ -629,7 +634,7 @@ function fleaMarketFinderApp() {
           this.proMessage = { type: "error", text: "That BTCPay invoice expired or became invalid. You can start a new checkout below." };
           return;
         }
-        this.proMessage = { type: "info", text: "Waiting for your Bitcoin payment. Pro activates the moment BTCPay sees it — this page checks every few seconds." };
+        this.proMessage = { type: "info", text: "Waiting for your Bitcoin payment. Pro activates the moment BTCPay sees it - this page checks every few seconds." };
         if (attempt < 40) window.setTimeout(() => void this.pollOrder(orderId, attempt + 1), 5000);
       } catch (error) {
         this.proMessage = { type: "error", text: error.message || "Could not check the order status yet. Refresh in a minute." };

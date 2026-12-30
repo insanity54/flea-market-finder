@@ -251,19 +251,19 @@ export class NotificationService {
 
   emailHtml(title: string, intro: string, bodyHtml: string, ctaUrl: string, ctaLabel: string): string {
     const base = this.config.baseUrl;
-    return `<!doctype html><html><body style="margin:0;background:#f7f1e3;font-family:Georgia,'Times New Roman',serif;color:#1f2a24">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f7f1e3;padding:24px 12px"><tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fffdf7;border:1px solid #e2d7c3;border-radius:14px;overflow:hidden">
-<tr><td style="background:#1f2a24;color:#fffdf7;padding:20px 28px;font-size:20px;font-weight:bold">Flea Market Finder</td></tr>
+    return `<!doctype html><html><body style="margin:0;background:#f8f5f0;font-family:Roboto,Arial,sans-serif;color:#3e3f3a">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8f5f0;padding:24px 12px"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border:1px solid #dfd7ca;border-radius:14px;overflow:hidden">
+<tr><td style="background:#3e3f3a;color:#ffffff;padding:20px 28px;font-size:20px;font-weight:bold">Flea Market Finder</td></tr>
 <tr><td style="padding:28px">
 <h1 style="margin:0 0 12px;font-size:26px;line-height:1.2">${escapeHtml(title)}</h1>
-<p style="margin:0 0 18px;font-size:16px;line-height:1.55;color:#46534b;font-family:system-ui,sans-serif">${escapeHtml(intro)}</p>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.55;color:#3e3f3a;font-family:system-ui,sans-serif">${escapeHtml(intro)}</p>
 ${bodyHtml}
-<p style="margin:24px 0 8px"><a href="${escapeHtml(ctaUrl)}" style="display:inline-block;background:#c94f2d;color:#fff;text-decoration:none;padding:12px 20px;border-radius:8px;font-family:system-ui,sans-serif;font-weight:600">${escapeHtml(ctaLabel)}</a></p>
+<p style="margin:24px 0 8px"><a href="${escapeHtml(ctaUrl)}" style="display:inline-block;background:#325d88;color:#fff;text-decoration:none;padding:12px 20px;border-radius:8px;font-family:system-ui,sans-serif;font-weight:600">${escapeHtml(ctaLabel)}</a></p>
 </td></tr>
-<tr><td style="padding:16px 28px;background:#f3ead8;color:#6b6257;font-size:12px;font-family:system-ui,sans-serif">
+<tr><td style="padding:16px 28px;background:#f8f5f0;color:#8e8c84;font-size:12px;font-family:system-ui,sans-serif">
 You are receiving this because you enabled email alerts on your Flea Market Finder Pro account.
-<a href="${escapeHtml(base)}/llms.txt" style="color:#2f6b63">How this service works</a>.
+<a href="${escapeHtml(base)}/llms.txt" style="color:#325d88">How this service works</a>.
 </td></tr></table></td></tr></table></body></html>`;
   }
 
@@ -376,21 +376,21 @@ You are receiving this because you enabled email alerts on your Flea Market Find
         const rowsHtml = markets
           .map(
             (entry) =>
-              `<tr><td style="padding:10px 0;border-bottom:1px solid #eee5d5"><strong style="font-size:16px">${escapeHtml(entry.item.name)}</strong><br><span style="color:#5d6a61;font-family:system-ui,sans-serif;font-size:14px">${entry.distance} mi away · ${escapeHtml([entry.item.address, entry.item.city, entry.item.state].filter(Boolean).join(", "))}</span></td><td align="right" style="font-family:system-ui,sans-serif;color:#c94f2d;font-weight:600">${entry.distance} mi</td></tr>`,
+              `<tr><td style="padding:10px 0;border-bottom:1px solid #dfd7ca"><strong style="font-size:16px">${escapeHtml(entry.item.name)}</strong><br><span style="color:#8e8c84;font-family:system-ui,sans-serif;font-size:14px">${entry.distance} mi away · ${escapeHtml([entry.item.address, entry.item.city, entry.item.state].filter(Boolean).join(", "))}</span></td><td align="right" style="font-family:system-ui,sans-serif;color:#325d88;font-weight:600">${entry.distance} mi</td></tr>`,
           )
           .join("");
         const html = this.emailHtml(
           `New flea markets near ${search.zip}`,
           `Good hunting! ${markets.length} new listing${markets.length === 1 ? "" : "s"} just landed within ${search.miles} miles of ${search.zip}.`,
           `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rowsHtml}</table>
-           <p style="margin:16px 0 0;font-size:14px;font-family:system-ui,sans-serif;color:#46534b">Prefer a reader? Your RSS feed: <a href="${escapeHtml(this.config.baseUrl)}/feeds/${escapeHtml(search.feed_token)}.xml" style="color:#2f6b63">${escapeHtml(this.config.baseUrl)}/feeds/${escapeHtml(search.feed_token)}.xml</a></p>`,
+           <p style="margin:16px 0 0;font-size:14px;font-family:system-ui,sans-serif;color:#3e3f3a">Prefer a reader? Your RSS feed: <a href="${escapeHtml(this.config.baseUrl)}/feeds/${escapeHtml(search.feed_token)}.xml" style="color:#325d88">${escapeHtml(this.config.baseUrl)}/feeds/${escapeHtml(search.feed_token)}.xml</a></p>`,
           `${this.config.baseUrl}${url}`,
           "See them on the map",
         );
         const text = [
           `New flea markets near ${search.zip} (within ${search.miles} miles)`,
           "",
-          ...markets.map((entry) => `- ${entry.item.name} — ${entry.distance} mi — ${[entry.item.address, entry.item.city, entry.item.state].filter(Boolean).join(", ")}`),
+          ...markets.map((entry) => `- ${entry.item.name} - ${entry.distance} mi - ${[entry.item.address, entry.item.city, entry.item.state].filter(Boolean).join(", ")}`),
           "",
           `View: ${this.config.baseUrl}${url}`,
           `RSS: ${this.config.baseUrl}/feeds/${search.feed_token}.xml`,
@@ -592,9 +592,9 @@ You are receiving this because you enabled email alerts on your Flea Market Find
     const windowLabel = frequency === "weekly" ? "next 7 days" : "next 24 hours";
     const unit = frequency === "weekly" ? "week" : "day";
     const count = entries.length;
-    const title = `${count} upcoming flea market${count === 1 ? "" : "s"} — ${windowLabel}`;
+    const title = `${count} upcoming flea market${count === 1 ? "" : "s"} - ${windowLabel}`;
     const shown = entries.slice(0, 10);
-    const pushLines = shown.map((entry) => `• ${entry.market.name} — ${formatOccurrence(entry.occurrence)} (${entry.market.distance_miles} mi)`);
+    const pushLines = shown.map((entry) => `• ${entry.market.name} - ${formatOccurrence(entry.occurrence)} (${entry.market.distance_miles} mi)`);
     if (count > shown.length) pushLines.push(`+ ${count - shown.length} more in your saved searches`);
     let pushBody = pushLines.join("\n");
     if (pushBody.length > 1100) pushBody = `${pushBody.slice(0, 1080)}…`;
@@ -608,7 +608,7 @@ You are receiving this because you enabled email alerts on your Flea Market Find
         .slice(0, 50)
         .map(
           (entry) =>
-            `<tr><td style="padding:10px 8px 10px 0;border-bottom:1px solid #eee5d5;vertical-align:top"><strong>${escapeHtml(entry.market.name)}</strong><br><span style="color:#5d6a61;font-size:14px;font-family:system-ui,sans-serif">${escapeHtml(formatOccurrence(entry.occurrence))} · ${entry.market.distance_miles} mi from ${escapeHtml(entry.search.zip)}</span><br><span style="color:#5d6a61;font-size:13px;font-family:system-ui,sans-serif">Entry: ${escapeHtml(entry.market.admission || "Not published")} · Vendor: ${escapeHtml(entry.market.vendor_fee || "Not published")}</span></td></tr>`,
+            `<tr><td style="padding:10px 8px 10px 0;border-bottom:1px solid #dfd7ca;vertical-align:top"><strong>${escapeHtml(entry.market.name)}</strong><br><span style="color:#8e8c84;font-size:14px;font-family:system-ui,sans-serif">${escapeHtml(formatOccurrence(entry.occurrence))} · ${entry.market.distance_miles} mi from ${escapeHtml(entry.search.zip)}</span><br><span style="color:#8e8c84;font-size:13px;font-family:system-ui,sans-serif">Entry: ${escapeHtml(entry.market.admission || "Not published")} · Vendor: ${escapeHtml(entry.market.vendor_fee || "Not published")}</span></td></tr>`,
         )
         .join("");
       const html = this.emailHtml(
@@ -618,7 +618,7 @@ You are receiving this because you enabled email alerts on your Flea Market Find
         `${this.config.baseUrl}${url}`,
         "See upcoming flea markets",
       );
-      const text = [title, "", ...entries.map((entry) => `- ${entry.market.name} — ${formatOccurrence(entry.occurrence)} (${entry.market.distance_miles} mi from ${entry.search.zip})`), "", `${this.config.baseUrl}${url}`].join("\n");
+      const text = [title, "", ...entries.map((entry) => `- ${entry.market.name} - ${formatOccurrence(entry.occurrence)} (${entry.market.distance_miles} mi from ${entry.search.zip})`), "", `${this.config.baseUrl}${url}`].join("\n");
       const ok = await this.sendEmailToUser(user, title, html, text, null);
       if (ok) emailSent = 1;
       else emailFailed = 1;
@@ -680,11 +680,11 @@ You are receiving this because you enabled email alerts on your Flea Market Find
     if (!isPro(user)) throw new HttpError(403, "pro_required", "Email alerts are a Pro feature.");
     if (!contactEmail(user)) throw new HttpError(400, "email_required", "Add an email address for Pro alerts first.");
     if (!this.emailService.configured) throw new HttpError(503, "email_not_configured", "Email delivery is not configured yet.");
-    const subject = `Flea Market Finder email test — ${search.label || search.zip}`;
+    const subject = `Flea Market Finder email test - ${search.label || search.zip}`;
     const html = this.emailHtml(
       "Email alerts are ready",
       `This is a test for your saved search “${search.label || `${search.miles} miles around ${search.zip}`}”. New market drops in that area will arrive here.`,
-      `<p style="margin:0;font-family:system-ui,sans-serif">Your RSS feed: <a href="${escapeHtml(this.config.baseUrl)}/feeds/${escapeHtml(search.feed_token)}.xml" style="color:#2f6b63">${escapeHtml(this.config.baseUrl)}/feeds/${escapeHtml(search.feed_token)}.xml</a></p>`,
+      `<p style="margin:0;font-family:system-ui,sans-serif">Your RSS feed: <a href="${escapeHtml(this.config.baseUrl)}/feeds/${escapeHtml(search.feed_token)}.xml" style="color:#325d88">${escapeHtml(this.config.baseUrl)}/feeds/${escapeHtml(search.feed_token)}.xml</a></p>`,
       `${this.config.baseUrl}/?zip=${search.zip}&miles=${search.miles}`,
       "Open your search",
     );

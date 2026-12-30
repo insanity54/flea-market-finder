@@ -18,7 +18,7 @@ const shipshewana = { lat: 41.6723682, lon: -85.577686, opening_hours: "May-Sep 
 const roseBowl = { lat: 34.1598085, lon: -118.1666423, opening_hours: "Su[2] 05:00-15:00", schedule_rules: "" };
 
 describe("schedule engine", () => {
-  test("Paris Flea Market (Livermore) opens the Thursday–Sunday of the second weekend each month, matching the published 2027 dates", () => {
+  test("Paris Flea Market (Livermore) opens the Thursday-Sunday of the second weekend each month, matching the published 2027 dates", () => {
     const list = getOccurrences(paris, new Date("2026-12-30T00:00:00Z"), new Date("2027-05-01T00:00:00Z"), 16);
     const dates = list.map((o) => o.local_date);
     expect(dates).toEqual([
@@ -35,10 +35,10 @@ describe("schedule engine", () => {
     expect(list[0].start).toBe("2027-01-08T00:00:00.000Z");
     expect(list[12].start).toBe("2027-04-08T23:00:00.000Z");
     expect(timezoneFor(paris.lat, paris.lon)).toBe("America/Los_Angeles");
-    expect(formatOccurrence(list[0])).toBe("Thu, Jan 7 · 4:00 PM–8:00 PM");
+    expect(formatOccurrence(list[0])).toBe("Thu, Jan 7 · 4:00 PM-8:00 PM");
   });
 
-  test("Coeur d'Alene Flea (CDA Flea) opens second + last Sundays, May–September", () => {
+  test("Coeur d'Alene Flea (CDA Flea) opens second + last Sundays, May-September", () => {
     const list = getOccurrences(cdaFlea, new Date("2026-12-30T00:00:00Z"), new Date("2027-09-30T00:00:00Z"), 12);
     expect(list.map((o) => o.local_date)).toEqual([
       "2027-05-09", "2027-05-30", "2027-06-13", "2027-06-27",

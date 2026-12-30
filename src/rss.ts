@@ -17,7 +17,7 @@ export function renderRss(options: {
   const now = options.now ?? new Date();
   const pageUrl = `${origin}/?zip=${zip}&miles=${miles}`;
   const selfUrl = feedToken ? `${origin}/feeds/${feedToken}.xml` : `${origin}/rss?zip=${zip}&miles=${miles}`;
-  const title = feedTitle || `${center.city}, ${center.state} flea markets — ${miles} miles from ${zip}`;
+  const title = feedTitle || `${center.city}, ${center.state} flea markets - ${miles} miles from ${zip}`;
   const description = `${markets.length} flea market${markets.length === 1 ? "" : "s"} within ${miles} miles of ZIP ${zip} (${center.city}, ${center.state}). Updated by Flea Market Finder.`;
 
   const items = markets
@@ -29,12 +29,12 @@ export function renderRss(options: {
         .map((social) => `<a href="${escapeHtml(social.url)}">${escapeHtml(social.platform)}</a>`)
         .join(" · ");
       const details = [
-        `<p><strong>${escapeHtml(market.name)}</strong> — ${market.distance_miles} mi from ${escapeHtml(zip)}</p>`,
+        `<p><strong>${escapeHtml(market.name)}</strong> - ${market.distance_miles} mi from ${escapeHtml(zip)}</p>`,
         where ? `<p>${escapeHtml(where)}</p>` : "",
         next ? `<p><strong>Next open:</strong> ${escapeHtml(formatOccurrence(next))}</p>` : "",
         market.schedule ? `<p>Hours: ${escapeHtml(market.schedule)}</p>` : "",
-        `<p>Admission: ${escapeHtml(market.admission || "Not published — check with the market")}</p>`,
-        `<p>Vendor space: ${escapeHtml(market.vendor_fee || "Not published — check with the market")}</p>`,
+        `<p>Admission: ${escapeHtml(market.admission || "Not published - check with the market")}</p>`,
+        `<p>Vendor space: ${escapeHtml(market.vendor_fee || "Not published - check with the market")}</p>`,
         socials ? `<p>Social: ${socials}</p>` : "",
         market.description ? `<p>${escapeHtml(market.description)}</p>` : "",
         `<p><a href="${escapeHtml(link)}">View listing</a></p>`,
@@ -49,7 +49,7 @@ export function renderRss(options: {
       ].join("");
       return [
         "    <item>",
-        `      <title>${escapeXml(`${market.name} — ${market.distance_miles} mi from ${zip}`)}</title>`,
+        `      <title>${escapeXml(`${market.name} - ${market.distance_miles} mi from ${zip}`)}</title>`,
         `      <link>${escapeXml(link)}</link>`,
         `      <guid isPermaLink="false">${escapeXml(`fmf:${market.id}`)}</guid>`,
         `      <pubDate>${xmlDate(published)}</pubDate>`,

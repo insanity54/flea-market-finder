@@ -39,7 +39,7 @@ export function renderStatusPage(status: StatusData): string {
   const syncOk = status.sync.last ? status.sync.last.ok === 1 : status.markets > 0;
   const overall = status.markets > 0 ? (syncOk ? "operational" : "degraded") : "outage";
   const badgeClass = overall === "operational" ? "text-bg-success" : overall === "degraded" ? "text-bg-warning" : "text-bg-danger";
-  const overallLabel = overall === "operational" ? "All systems operational" : overall === "degraded" ? "Degraded — using saved market index" : "Outage";
+  const overallLabel = overall === "operational" ? "All systems operational" : overall === "degraded" ? "Degraded - using saved market index" : "Outage";
   const lastSync = status.sync.last;
   const syncSummary = lastSync
     ? `${lastSync.ok === 1 ? "Succeeded" : "Failed"} ${formatDateShort(lastSync.finished_at)} (${escapeHtml(lastSync.source)}): ${lastSync.fetched} fetched, ${lastSync.inserted} new, ${lastSync.updated} updated.${lastSync.error ? ` ${escapeHtml(lastSync.error)}` : ""}`
@@ -58,18 +58,16 @@ export function renderStatusPage(status: StatusData): string {
 <meta http-equiv="refresh" content="60">
 <title>Status · Flea Market Finder</title>
 <link rel="stylesheet" href="/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="/assets/app.css">
 <style>
-body{background:#f7f1e3;color:#1f2a24;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 .status-shell{max-width:860px}
-.status-card{background:#fffdf7;border:1px solid #e2d7c3;border-radius:16px;box-shadow:0 10px 30px rgba(31,42,36,.06)}
-h1,h2{font-family:Georgia,"Times New Roman",serif}
-a{color:#2f6b63}
+.status-card{background:var(--bs-body-bg);border:1px solid var(--bs-border-color);border-radius:var(--bs-border-radius-lg);box-shadow:var(--bs-box-shadow)}
 </style>
 </head>
 <body>
 <main class="container status-shell py-5">
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-    <a href="/" class="text-decoration-none fw-bold text-dark">← Flea Market Finder</a>
+    <a href="/" class="text-decoration-none fw-bold text-dark"><svg class="myna-icon" aria-hidden="true"><use href="/vendor/mynaui-sprite.svg#mynaui-arrow-left"></use></svg> Flea Market Finder</a>
     <div class="small text-secondary">Checked ${escapeHtml(formatDateShort(status.now))} · refreshes every 60s</div>
   </div>
   <div class="status-card p-4 p-md-5">
@@ -129,7 +127,7 @@ export function renderMetricsPage(exposition: string, status: { version: string;
       ([name, list]) => `
       <tr>
         <td><code>${escapeHtml(name)}</code></td>
-        <td class="small text-secondary">${list.map((s) => `<div><code>${escapeHtml(s.labels || "—")}</code></div>`).join("")}</td>
+        <td class="small text-secondary">${list.map((s) => `<div><code>${escapeHtml(s.labels || "-")}</code></div>`).join("")}</td>
         <td class="text-end font-monospace">${list.map((s) => `<div>${escapeHtml(s.value)}</div>`).join("")}</td>
       </tr>`,
     )
@@ -141,12 +139,12 @@ export function renderMetricsPage(exposition: string, status: { version: string;
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Metrics · Flea Market Finder</title>
 <link rel="stylesheet" href="/vendor/bootstrap.min.css">
-<style>body{background:#f7f1e3;color:#1f2a24;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.card{background:#fffdf7;border-color:#e2d7c3}h1{font-family:Georgia,"Times New Roman",serif}</style>
+<link rel="stylesheet" href="/assets/app.css">
 </head>
 <body>
 <main class="container py-5" style="max-width:980px">
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-    <a href="/" class="text-decoration-none fw-bold text-dark">← Flea Market Finder</a>
+    <a href="/" class="text-decoration-none fw-bold text-dark"><svg class="myna-icon" aria-hidden="true"><use href="/vendor/mynaui-sprite.svg#mynaui-arrow-left"></use></svg> Flea Market Finder</a>
     <span class="small text-secondary">Metrics snapshot ${escapeHtml(formatDateShort(status.now))}</span>
   </div>
   <div class="card shadow-sm">
@@ -183,7 +181,7 @@ Markets indexed: ${status.markets} across ${status.states} states + DC
 
 ## What this service does
 
-- Search ${status.markets} flea markets by US ZIP code and radius (1–500 miles; common choices 10, 25, 50, 100, 250, 500).
+- Search ${status.markets} flea markets by US ZIP code and radius (1-500 miles; common choices 10, 25, 50, 100, 250, 500).
 - Each listing carries market intel: machine-readable opening schedule and computed next open date/time in the market's local timezone, opening hours, admission cost, vendor space cost, website, social media links, and research sources. Unknown values are labelled "Not published" rather than guessed.
 - Saved-search alerts notify you before every flea market in your area opens: default individual mode sends one notification per market occurrence 24 hours before it opens (user-configurable). Digest mode sends at most N digests per day or per week, each listing all upcoming flea markets in the next 24 hours or 7 days. These are settings in the account area, never questions at sign-up.
 - Generate an RSS 2.0 feed for any ZIP + radius search, or a private token feed for a saved search.
@@ -199,7 +197,7 @@ Markets indexed: ${status.markets} across ${status.states} states + DC
 - [Status](${base}/status): simple HTML status page with component health, sync state and latest event.
 - [Metrics](${base}/metrics): Prometheus metrics; send Accept: text/html for the human table, or scrape the default text exposition.
 - [llms.txt](${base}/llms.txt): this file.
-- [Data sources](${base}/sources): provenance for every listing — OpenStreetMap elements and the curated market entries.
+- [Data sources](${base}/sources): provenance for every listing - OpenStreetMap elements and the curated market entries.
 - [RSS example](${base}/rss?zip=90210&miles=25): RSS 2.0 for Beverly Hills, CA and 25 miles around it.
 - [Health JSON](${base}/healthz): liveness and component configuration flags.
 
@@ -223,16 +221,16 @@ All API responses are JSON. No API key is needed for read-only market search.
 
 Accounts are passwordless and use WebAuthn passkeys (discoverable credentials supported). No passwords are stored. Passkey endpoints are browser-oriented; the site's JavaScript calls them with the @simplewebauthn/browser package.
 
-- POST /api/auth/register/options {email, name} → PublicKeyCredentialCreationOptions; sets a short-lived HttpOnly challenge cookie.
-- POST /api/auth/register/verify {response} → creates the account and a session cookie.
-- POST /api/auth/login/options {email} → PublicKeyCredentialRequestOptions.
-- POST /api/auth/login/verify {response} → session cookie.
+- POST /api/auth/register/options {email, name} -> PublicKeyCredentialCreationOptions; sets a short-lived HttpOnly challenge cookie.
+- POST /api/auth/register/verify {response} -> creates the account and a session cookie.
+- POST /api/auth/login/options {email} -> PublicKeyCredentialRequestOptions.
+- POST /api/auth/login/verify {response} -> session cookie.
 - POST /api/auth/logout, GET /api/me.
 - Saved searches (session required): GET/POST /api/searches, PATCH/DELETE /api/searches/{id}.
 - Web Push (session required): GET /api/push/key, POST /api/push/subscribe, POST /api/push/unsubscribe, POST /api/push/test.
 - Notification settings (session required, optional, never requested at sign-up):
-  - GET /api/settings/notifications → {enabled, mode, advance_hours, digest_frequency, digest_limit, last_digest_at}.
-  - PATCH /api/settings/notifications with any of enabled (boolean), mode ("individual" | "digest"), advance_hours (1–336, default 24), digest_frequency ("daily" | "weekly"), digest_limit (1–24 per day, 1–28 per week).
+  - GET /api/settings/notifications -> {enabled, mode, advance_hours, digest_frequency, digest_limit, last_digest_at}.
+  - PATCH /api/settings/notifications with any of enabled (boolean), mode ("individual" | "digest"), advance_hours (1-336, default 24), digest_frequency ("daily" | "weekly"), digest_limit (1-24 per day, 1-28 per week).
   - Individual mode (default): one push notification for every upcoming flea market occurrence in your saved search areas, sent advance_hours before it opens. Each market occurrence alerts once.
   - Digest mode: at most digest_limit notifications per day or per week (minimum spacing = period / limit). Each digest lists all upcoming flea markets in your saved searches during the next 24 hours (daily) or 7 days (weekly). Digest emails are sent only to Pro accounts with Pro email alerts enabled on a saved search.
   - Delivery uses Web Push for all accounts. Email is optional and Pro-only: the Pro alert email is collected only when a Pro user adds one for email alerts, and email is sent only for saved searches with email_alerts=true.
@@ -262,10 +260,10 @@ Accounts are passwordless and use WebAuthn passkeys (discoverable credentials su
 - Pro tokens can use every tool: find_flea_markets, get_status, list_recent_events, and send_event. send_event with a Pro token delivers only to the token owner's own notifications (their Web Push devices, plus email if they enabled email alerts on a saved search); it never broadcasts to other subscribers. Broadcast/targeted send_event is reserved for the operator key.
 - Protocol: MCP JSON-RPC 2.0. Send Accept: application/json, text/event-stream.
 - Tools:
-  - find_flea_markets {zip, miles?, limit?} → nearest flea markets plus RSS URL and source_url links.
-  - get_status {} → current service snapshot.
-  - list_recent_events {limit?} → latest notification events.
-  - send_event {title, body, url?, target_zip?, target_miles?} → Pro token: notifies only your own channels. Operator key: broadcasts or targets a ZIP + mile radius, sending Web Push to matching subscribers and email to matching Pro subscribers with alerts enabled.
+  - find_flea_markets {zip, miles?, limit?} -> nearest flea markets plus RSS URL and source_url links.
+  - get_status {} -> current service snapshot.
+  - list_recent_events {limit?} -> latest notification events.
+  - send_event {title, body, url?, target_zip?, target_miles?} -> Pro token: notifies only your own channels. Operator key: broadcasts or targets a ZIP + mile radius, sending Web Push to matching subscribers and email to matching Pro subscribers with alerts enabled.
 - Example initialize request:
   curl -sS ${base}/mcp -H "Authorization: Bearer $MCP_API_KEY" -H "Content-Type: application/json" -H "Accept: application/json, text/event-stream" -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"example","version":"1.0"}}}'
 - The backend also emits events automatically when its OpenStreetMap sync inserts new flea markets that fall inside saved searches.
@@ -274,14 +272,14 @@ Accounts are passwordless and use WebAuthn passkeys (discoverable credentials su
 
 - Flea market listings come from a bundled OpenStreetMap snapshot (© OpenStreetMap contributors, ODbL 1.0) plus curated entries.
 - Every listing has a source_url. OSM listings link to the exact openstreetmap.org node/way/relation; curated listings link to their entry at ${base}/sources with its provenance note.
-- Market intel (schedules, admission, vendor fees, social links) is merged from OpenStreetMap tags, the curated market list, and researched overlays with per-market intel_sources links. Unknown fees are not invented; they display "Not published — check with the market".
+- Market intel (schedules, admission, vendor fees, social links) is merged from OpenStreetMap tags, the curated market list, and researched overlays with per-market intel_sources links. Unknown fees are not invented; they display "Not published - check with the market".
 - The backend refreshes listings from the Overpass API and stores them in SQLite. Always confirm hours and dates with the market before traveling.
 - ZIP centroids come from the public zipcodes dataset (GeoNames / Creative Commons Attribution 4.0).
 
 ## Configuration notes for operators
 
 - Secrets live in .env locally and in Coolify environment variables in production (never in git).
-- Stack: Bun, bun:sqlite, Alpine.js, Bootstrap CSS, Web Push (VAPID), Nodemailer, @simplewebauthn/server, official MCP SDK, BTCPay Greenfield API.
+- Stack: Bun, bun:sqlite, Alpine.js, Bootstrap CSS with the Bootswatch Sandstone theme, Myna UI Icons, Web Push (VAPID), Nodemailer, @simplewebauthn/server, official MCP SDK, BTCPay Greenfield API.
 - A misconfigured optional component (push/email/BTCPay/MCP) does not break search or RSS; the status page reports each component.
 
 ## Contact
@@ -329,9 +327,9 @@ export function renderSourcesPage(
         <p class="small mb-2 mt-2">${escapeHtml(market.description)}</p>
         <div class="small text-secondary d-flex flex-wrap gap-3">
           ${market.schedule ? `<span><strong>Typically open:</strong> ${escapeHtml(market.schedule)}</span>` : ""}
-          ${market.website ? `<a href="${escapeHtml(market.website)}" target="_blank" rel="noopener nofollow">Market website ↗</a>` : ""}
+          ${market.website ? `<a href="${escapeHtml(market.website)}" target="_blank" rel="noopener nofollow">Market website <svg class="myna-icon" aria-hidden="true"><use href="/vendor/mynaui-sprite.svg#mynaui-arrow-up-right"></use></svg></a>` : ""}
         </div>
-        <p class="source-note small mb-0 mt-2">Source: hand-curated by Flea Market Finder from public market information and the organizer's website. Hours and dates change seasonally — confirm with the market before traveling.</p>
+        <p class="source-note small mb-0 mt-2">Source: hand-curated by Flea Market Finder from public market information and the organizer's website. Hours and dates change seasonally - confirm with the market before traveling.</p>
       </article>`,
     )
     .join("");
@@ -344,21 +342,18 @@ export function renderSourcesPage(
 <title>Data sources · Flea Market Finder</title>
 <meta name="description" content="Where Flea Market Finder listings come from: OpenStreetMap and the hand-curated market list.">
 <link rel="stylesheet" href="/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="/assets/app.css">
 <style>
-body{background:#f7f1e3;color:#1f2a24;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-h1,h2,h3{font-family:Georgia,"Times New Roman",serif}
-a{color:#2f6b63}
-.panel{background:#fffdf7;border:1px solid #e2d7c3;border-radius:16px;box-shadow:0 12px 30px rgba(31,42,36,.06)}
-.source-entry{padding:1.1rem 0;border-top:1px solid #e8decd;scroll-margin-top:1rem}
+.source-entry{padding:1.1rem 0;border-top:1px solid var(--bs-border-color);scroll-margin-top:1rem}
 .source-entry:first-of-type{border-top:0}
-.source-entry:target{background:#fff6df;border-radius:10px;padding-left:.8rem;padding-right:.8rem}
-.source-note{color:#5d6a61;background:#f3ead8;border-radius:8px;padding:.5rem .7rem}
+.source-entry:target{background:var(--bs-warning-bg-subtle);border-radius:var(--bs-border-radius);padding-left:.8rem;padding-right:.8rem}
+.source-note{color:var(--bs-secondary-color);background:var(--bs-tertiary-bg);border-radius:var(--bs-border-radius);padding:.5rem .7rem}
 </style>
 </head>
 <body>
 <main class="container py-5" style="max-width:920px">
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-    <a href="/" class="text-decoration-none fw-bold text-dark">← Flea Market Finder</a>
+    <a href="/" class="text-decoration-none fw-bold text-dark"><svg class="myna-icon" aria-hidden="true"><use href="/vendor/mynaui-sprite.svg#mynaui-arrow-left"></use></svg> Flea Market Finder</a>
     <span class="small text-secondary">Data sources · v${escapeHtml(meta.version)}</span>
   </div>
   <div class="panel p-4 p-md-5 mb-4">

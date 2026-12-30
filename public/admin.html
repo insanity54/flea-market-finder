@@ -13,12 +13,12 @@
   <script defer src="/vendor/alpine.min.js"></script>
 </head>
 <body x-data="adminApp" x-init="init()" x-cloak>
-  <nav class="navbar fmf-nav">
+  <nav class="navbar bg-primary" data-bs-theme="dark">
     <div class="container">
-      <a class="navbar-brand" href="/"><span class="brand-mark" aria-hidden="true">F</span> Flea Market Finder <span class="badge badge-pro ms-2 align-middle">ADMIN</span></a>
+      <a class="navbar-brand" href="/"><svg class="myna-icon myna-icon-lg" aria-hidden="true"><use href="/vendor/mynaui-sprite.svg#mynaui-store"></use></svg> Flea Market Finder <span class="badge badge-pro ms-2 align-middle">ADMIN</span></a>
       <div class="d-flex gap-2">
         <a class="btn btn-sm btn-outline-light" href="/">View site</a>
-        <button class="btn btn-sm btn-tomato" type="button" @click="logout()">Sign out</button>
+        <button class="btn btn-sm btn-primary" type="button" @click="logout()">Sign out</button>
       </div>
     </div>
   </nav>
@@ -51,7 +51,7 @@
           </div>
           <div class="alert alert-danger py-2 small" role="alert" x-show="authError" x-text="authError"></div>
           <div class="d-grid">
-            <button class="btn btn-tomato" type="submit" :disabled="authBusy" x-text="authBusy ? 'Waiting for your passkey…' : 'Create admin passkey'"></button>
+            <button class="btn btn-primary" type="submit" :disabled="authBusy" x-text="authBusy ? 'Waiting for your passkey…' : 'Create admin passkey'"></button>
           </div>
         </form>
       </div>
@@ -64,7 +64,7 @@
         </div>
         <div class="alert alert-danger py-2 small" role="alert" x-show="authError" x-text="authError"></div>
         <div class="d-grid">
-          <button class="btn btn-tomato" type="button" @click="adminLogin()" :disabled="authBusy" x-text="authBusy ? 'Waiting for your passkey…' : 'Sign in with admin passkey'"></button>
+          <button class="btn btn-primary" type="button" @click="adminLogin()" :disabled="authBusy" x-text="authBusy ? 'Waiting for your passkey…' : 'Sign in with admin passkey'"></button>
         </div>
       </div>
     </div>
@@ -84,9 +84,9 @@
             <div class="small text-secondary">Refreshed <span x-text="new Date(data.generated_at).toLocaleString()"></span></div>
           </div>
           <div class="d-flex flex-wrap gap-2">
-            <a class="btn btn-sm btn-outline-ink" href="/metrics" target="_blank" rel="noopener">Metrics ↗</a>
-            <a class="btn btn-sm btn-outline-ink" href="/status" target="_blank" rel="noopener">Status page ↗</a>
-            <button class="btn btn-sm btn-ink" type="button" @click="reload()" :disabled="busy">Refresh</button>
+            <a class="btn btn-sm btn-outline-primary" href="/metrics" target="_blank" rel="noopener">Metrics <svg class="myna-icon" aria-hidden="true"><use href="/vendor/mynaui-sprite.svg#mynaui-arrow-up-right"></use></svg></a>
+            <a class="btn btn-sm btn-outline-primary" href="/status" target="_blank" rel="noopener">Status page <svg class="myna-icon" aria-hidden="true"><use href="/vendor/mynaui-sprite.svg#mynaui-arrow-up-right"></use></svg></a>
+            <button class="btn btn-sm btn-primary" type="button" @click="reload()" :disabled="busy">Refresh</button>
           </div>
         </div>
 
@@ -123,8 +123,8 @@
                   <div class="small text-secondary">Pulls flea markets nationwide from OpenStreetMap Overpass into SQLite. New markets trigger notifications.</div>
                 </div>
                 <div class="d-flex flex-wrap gap-2">
-                  <button class="btn btn-tomato" type="button" @click="syncNow()" :disabled="busy || data.sync.running" x-text="syncBusy ? 'Syncing…' : (data.sync.running ? 'Sync running…' : 'Sync now')"></button>
-                  <button class="btn btn-outline-ink" type="button" @click="runNotifications()" :disabled="busy || notifyBusy" x-text="notifyBusy ? 'Running alerts…' : 'Run notification scheduler'"></button>
+                  <button class="btn btn-primary" type="button" @click="syncNow()" :disabled="busy || data.sync.running" x-text="syncBusy ? 'Syncing…' : (data.sync.running ? 'Sync running…' : 'Sync now')"></button>
+                  <button class="btn btn-outline-primary" type="button" @click="runNotifications()" :disabled="busy || notifyBusy" x-text="notifyBusy ? 'Running alerts…' : 'Run notification scheduler'"></button>
                 </div>
               </div>
               <div class="alert py-2 small mt-2 mb-2" :class="syncMessage.type === 'error' ? 'alert-danger' : 'alert-success'" x-show="syncMessage.text" x-text="syncMessage.text"></div>
@@ -165,7 +165,7 @@
               </select>
             </div>
             <div class="col-md-4 d-grid align-self-end">
-              <button class="btn btn-tomato" type="submit" :disabled="busy" x-text="busy ? 'Sending…' : 'Send event'"></button>
+              <button class="btn btn-primary" type="submit" :disabled="busy" x-text="busy ? 'Sending…' : 'Send event'"></button>
             </div>
           </form>
           <div class="alert py-2 small mt-3 mb-0" :class="eventMessage.type === 'error' ? 'alert-danger' : 'alert-success'" x-show="eventMessage.text" x-text="eventMessage.text"></div>
@@ -204,18 +204,18 @@
                   <tr>
                     <td><div class="fw-semibold" x-text="u.name"></div><div class="text-secondary" x-text="u.email || 'passkey-only account · no email'"></div></td>
                     <td><span class="badge" :class="u.role === 'admin' ? 'text-bg-dark' : 'badge-soft'" x-text="u.role"></span></td>
-                    <td><span :class="u.pro ? 'text-success fw-semibold' : 'text-secondary'" x-text="u.pro_until ? new Date(u.pro_until).toLocaleDateString() + (u.pro ? ' (active)' : ' (expired)') : '—'"></span></td>
+                    <td><span :class="u.pro ? 'text-success fw-semibold' : 'text-secondary'" x-text="u.pro_until ? new Date(u.pro_until).toLocaleDateString() + (u.pro ? ' (active)' : ' (expired)') : '-'"></span></td>
                     <td class="text-end" x-text="u.passkeys"></td>
                     <td class="text-end" x-text="u.searches"></td>
                     <td class="text-end" x-text="u.push_subscriptions"></td>
                     <td class="text-nowrap" x-text="new Date(u.created_at).toLocaleDateString()"></td>
                     <td class="text-nowrap text-end">
-                      <button class="btn btn-sm btn-outline-ink py-0" type="button" @click="grantPro(u, 30)">+30d Pro</button>
+                      <button class="btn btn-sm btn-outline-primary py-0" type="button" @click="grantPro(u, 30)">+30d Pro</button>
                       <button class="btn btn-sm btn-outline-danger py-0" type="button" x-show="u.pro" @click="revokePro(u)">Revoke</button>
                     </td>
                   </tr>
                 </template>
-                <tr x-show="data.recent_users.length === 0"><td colspan="8" class="text-secondary">No passkey accounts yet. Users register on the home page with a passkey — no email required.</td></tr>
+                <tr x-show="data.recent_users.length === 0"><td colspan="8" class="text-secondary">No passkey accounts yet. Users register on the home page with a passkey - no email required.</td></tr>
               </tbody>
             </table>
           </div>
@@ -235,7 +235,7 @@
                     <td x-text="p.plan"></td>
                     <td class="text-end" x-text="p.amount + ' ' + p.currency"></td>
                     <td><span class="badge badge-soft" x-text="p.status"></span></td>
-                    <td x-text="p.credited_at ? new Date(p.credited_at).toLocaleString() : '—'"></td>
+                    <td x-text="p.credited_at ? new Date(p.credited_at).toLocaleString() : '-'"></td>
                   </tr>
                 </template>
                 <tr x-show="data.recent_payments.length === 0"><td colspan="7" class="text-secondary">No checkout attempts yet.</td></tr>

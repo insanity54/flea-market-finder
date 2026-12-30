@@ -235,9 +235,9 @@ export function isoOrNull(value: unknown): string | null {
 }
 
 export function formatDateShort(value: string | null | undefined): string {
-  if (!value) return "—";
+  if (!value) return "-";
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "—";
+  if (Number.isNaN(date.getTime())) return "-";
   return date.toLocaleString("en-US", {
     month: "short",
     day: "numeric",

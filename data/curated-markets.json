@@ -203,11 +203,11 @@
     "zip": "94551",
     "lat": 37.7096891,
     "lon": -121.7184535,
-    "schedule": "Second Thursday\u2013Sunday of each month: Thu 4\u20138pm, Fri\u2013Sat 9am\u20135pm, Sun 10am\u20134pm",
+    "schedule": "Second Thursday-Sunday of each month: Thu 4-8pm, Fri-Sat 9am-5pm, Sun 10am-4pm",
     "opening_hours": "",
     "schedule_rules": "{\"kind\":\"monthly_second_weekend\",\"times\":{\"Thu\":\"16:00-20:00\",\"Fri\":\"09:00-17:00\",\"Sat\":\"09:00-17:00\",\"Sun\":\"10:00-16:00\"}}",
     "admission": "Free",
-    "vendor_fee": "Not published \u2014 spaces are rented monthly; contact the organizer",
+    "vendor_fee": "Not published - spaces are rented monthly; contact the organizer",
     "website": "https://www.parisfleamarket.com/",
     "phone": "+1 925-960-0400",
     "description": "Livermore's monthly vintage home-decor flea market, open just 3\u00bd days a month. Around 35 vendors fill the shop with French, farmhouse, shabby-chic and rustic finds.",
@@ -228,11 +228,11 @@
     ],
     "intel_sources": [
       {
-        "label": "Paris Flea Market \u2014 2027 open dates",
+        "label": "Paris Flea Market - 2027 open dates",
         "url": "https://www.parisfleamarket.com/openings"
       },
       {
-        "label": "Paris Flea Market \u2014 vendor info",
+        "label": "Paris Flea Market - vendor info",
         "url": "https://www.parisfleamarket.com/vendor"
       }
     ]
@@ -246,10 +246,10 @@
     "zip": "83814",
     "lat": 47.6698684,
     "lon": -116.7762977,
-    "schedule": "Second + last Sundays, May\u2013September, 10am\u20133pm",
+    "schedule": "Second + last Sundays, May-September, 10am-3pm",
     "opening_hours": "May-Sep Su[2,-1] 10:00-15:00",
     "schedule_rules": "",
-    "admission": "Not published \u2014 check with the organizer",
+    "admission": "Not published - check with the organizer",
     "vendor_fee": "$80/event (10x10) \u00b7 $160/event (10x20) \u00b7 $700 full season \u00b7 $400 half-season (second or last Sundays)",
     "website": "https://www.cdaflea.com/",
     "phone": "",
@@ -267,11 +267,11 @@
     ],
     "intel_sources": [
       {
-        "label": "CDA Flea \u2014 official site",
+        "label": "CDA Flea - official site",
         "url": "https://www.cdaflea.com/"
       },
       {
-        "label": "CDA Flea \u2014 vendor application & fees",
+        "label": "CDA Flea - vendor application & fees",
         "url": "https://www.cdaflea.com/sell"
       }
     ]

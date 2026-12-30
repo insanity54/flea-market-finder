@@ -1,4 +1,4 @@
-# Secrets — real values live in .env locally and in Coolify in production
+# Secrets - real values live in .env locally and in Coolify in production
 .env
 .env.*
 !.env.example

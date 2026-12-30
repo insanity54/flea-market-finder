@@ -16,7 +16,7 @@ const results: string[] = [];
 
 function step(name: string) {
   results.push(name);
-  console.log(`✓ ${name}`);
+  console.log(`[ok] ${name}`);
 }
 
 const browser = await chromium.launch({
@@ -74,6 +74,38 @@ try {
   const socialChip = firstCard.locator(".social-chip").first();
   if (!(await socialChip.count())) throw new Error("Result card missing social links");
   step("Result cards include source link, next-open date, hours, entry, vendor fee, socials and intel sources");
+
+  // Policies: Bootswatch Sandstone theme, Myna UI icons, no em dashes, no hover lift.
+  const theme = await page.evaluate(() => ({
+    primary: getComputedStyle(document.documentElement).getPropertyValue("--bs-primary").trim(),
+    bodyBg: getComputedStyle(document.body).backgroundColor,
+    iconHref: document.querySelector("svg.myna-icon use")?.getAttribute("href") || "",
+    iconBox: (() => {
+      const svg = document.querySelector("svg.myna-icon");
+      if (!svg) return null;
+      const rect = svg.getBoundingClientRect();
+      return { width: rect.width, height: rect.height };
+    })(),
+    text: document.body.innerText,
+  }));
+  if (theme.primary.toLowerCase() !== "#325d88") throw new Error(`Sandstone primary missing: ${theme.primary}`);
+  if (theme.bodyBg !== "rgb(255, 255, 255)") throw new Error(`Sandstone body background missing: ${theme.bodyBg}`);
+  if (!theme.iconHref.includes("mynaui-sprite.svg#mynaui-")) throw new Error(`Myna icon sprite not used: ${theme.iconHref}`);
+  if (!theme.iconBox || theme.iconBox.width <= 0) throw new Error("Myna icon did not render");
+  if (theme.text.includes(String.fromCharCode(0x2014))) throw new Error("Em dash found on the page");
+  if (/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(theme.text)) throw new Error("Emoji found on the page");
+  const card = page.locator(".result-card").first();
+  await card.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(250);
+  const cardBefore = await card.boundingBox();
+  await card.hover();
+  await page.waitForTimeout(350);
+  const cardAfter = await card.boundingBox();
+  const cardTransform = await card.evaluate((el) => getComputedStyle(el).transform);
+  if (!cardBefore || !cardAfter || Math.abs(cardAfter.y - cardBefore.y) > 0.5 || cardTransform !== "none") {
+    throw new Error(`Card moved on hover: transform=${cardTransform}`);
+  }
+  step("Policies verified: Sandstone theme, Myna UI icons, no em dashes, no emojis, no card hover movement");
 
   await page.locator("#signupName").fill("E2E Picker");
   await page.getByRole("button", { name: "Create account with a passkey" }).click();

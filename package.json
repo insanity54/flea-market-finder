@@ -27,11 +27,13 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@iconify-json/mynaui": "^1.2.20",
     "@types/bun": "latest",
     "@types/nodemailer": "latest",
     "@types/web-push": "latest",
     "alpinejs": "3.17.6",
     "bootstrap": "5.3.9",
+    "bootswatch": "^5.3.8",
     "playwright-core": "latest",
     "typescript": "latest"
   }

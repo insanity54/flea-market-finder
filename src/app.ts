@@ -798,6 +798,7 @@ export function createApp(configOverride?: AppConfig) {
         path === "/favicon.svg" ||
         /^\/(icon-192|icon-512|badge-72|apple-touch-icon)\.png$/.test(path) ||
         path.startsWith("/vendor/") ||
+        path.startsWith("/icons/") ||
         path.startsWith("/assets/");
       if (isStatic) {
         const file = await serveStatic(req, path);
@@ -901,7 +902,7 @@ export function createApp(configOverride?: AppConfig) {
     if (path.startsWith("/api/")) throw new HttpError(404, "not_found", "API endpoint not found.");
     if (method === "GET" || method === "HEAD") {
       return text(
-        `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found · Flea Market Finder</title></head><body style="font-family:system-ui;background:#f7f1e3;color:#1f2a24;padding:48px"><h1>404 — page not found</h1><p><a href="/" style="color:#2f6b63">Back to Flea Market Finder</a></p></body></html>`,
+        `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found · Flea Market Finder</title></head><body style="font-family:system-ui;background:#f7f1e3;color:#1f2a24;padding:48px"><h1>404 - page not found</h1><p><a href="/" style="color:#2f6b63">Back to Flea Market Finder</a></p></body></html>`,
         404,
         "text/html; charset=utf-8",
       );

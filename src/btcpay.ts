@@ -111,7 +111,7 @@ export class BtcPayService {
       amount,
       currency: "USD",
       metadata: {
-        itemDesc: "Flea Market Finder Pro — 12 months",
+        itemDesc: "Flea Market Finder Pro - 12 months",
         orderId,
         userId: user.id,
         plan,

@@ -58,7 +58,7 @@ beforeAll(() => {
           zip: "10001",
           lat: 40.7128,
           lon: -74.006,
-          schedule: "Daily, 10am–4pm",
+          schedule: "Daily, 10am-4pm",
           opening_hours: "Mo-Su 10:00-16:00",
           schedule_rules: "",
           admission: "$5",

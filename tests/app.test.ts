@@ -223,7 +223,7 @@ describe("public search, RSS, status, metrics and llms.txt", () => {
     expect(["15:00", "16:00"]).toContain(paris.next_open.local_start);
     expect(paris.next_open.local_date.endsWith("-07") || paris.next_open.local_date.endsWith("-08") || paris.next_open.local_date.endsWith("-09") || paris.next_open.local_date.endsWith("-10") || paris.next_open.local_date.endsWith("-11") || paris.next_open.local_date.endsWith("-12")).toBe(true);
     expect(paris.upcoming_opens.length).toBe(3);
-    expect(paris.upcoming_opens[0].label).toContain("–");
+    expect(paris.upcoming_opens[0].label).toContain("-");
 
     const cda = await (await call("/api/markets?zip=83814&miles=25&limit=100")).json();
     const cdaFlea = cda.markets.find((m: any) => m.name.includes("CDA Flea"));

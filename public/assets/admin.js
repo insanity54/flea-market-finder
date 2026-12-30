@@ -1,4 +1,4 @@
-/* Flea Market Finder admin console — Alpine.js component. */
+/* Flea Market Finder admin console - Alpine.js component. */
 function adminApp() {
   return {
     data: null,

@@ -18,7 +18,7 @@ const server = Bun.serve({
 });
 
 console.log(
-  `[flea-market-finder] listening on :${server.port} (${app.config.env}) — ${app.seeded.total} markets, base ${app.config.baseUrl}`,
+  `[flea-market-finder] listening on :${server.port} (${app.config.env}) - ${app.seeded.total} markets, base ${app.config.baseUrl}`,
 );
 
 let shuttingDown = false;

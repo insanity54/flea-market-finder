@@ -121,7 +121,7 @@ function makeOccurrence(
   const startDate = wallTimeToUtc(y, m, d, start[0], start[1], tz);
   let endDate = wallTimeToUtc(y, m, d, end[0], end[1], tz);
   if (endDate.getTime() <= startDate.getTime()) {
-    // Overnight (e.g. 22:00-02:00 or end 24:00) — end on the next local day.
+    // Overnight (e.g. 22:00-02:00 or end 24:00) - end on the next local day.
     const next = new Date(Date.UTC(y, m - 1, d + 1));
     endDate = wallTimeToUtc(next.getUTCFullYear(), next.getUTCMonth() + 1, next.getUTCDate(), end[0], end[1], tz);
   }
@@ -343,7 +343,7 @@ export function formatOccurrence(occ: Occurrence): string {
   }
   const start = new Date(occ.start);
   const end = new Date(occ.end);
-  return `${df.format(start)} · ${tf.format(start)}–${tf.format(end)}`;
+  return `${df.format(start)} · ${tf.format(start)}-${tf.format(end)}`;
 }
 
 export function zoneAbbreviation(occ: Occurrence): string {

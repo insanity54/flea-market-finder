@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Flea Market Finder — Find flea markets near any US ZIP code</title>
+  <title>Flea Market Finder - Find flea markets near any US ZIP code</title>
   <meta name="description" content="Find flea markets across the United States by ZIP code and mile radius. Get an RSS feed, web push alerts, optional Pro email alerts and more.">
-  <meta name="theme-color" content="#1f2a24">
+  <meta name="theme-color" content="#325d88">
   <link rel="stylesheet" href="/vendor/bootstrap.min.css">
   <link rel="stylesheet" href="/assets/app.css">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="alternate" type="application/rss+xml" title="Flea Market Finder — 25 miles around 90210" href="/rss?zip=90210&amp;miles=25">
+  <link rel="alternate" type="application/rss+xml" title="Flea Market Finder - 25 miles around 90210" href="/rss?zip=90210&amp;miles=25">
   <link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt">
   <script defer src="/vendor/bootstrap.bundle.min.js"></script>
   <script defer src="/vendor/simplewebauthn.js"></script>
@@ -21,9 +21,9 @@
 <body x-data="app" x-init="init()" x-cloak>
   <a class="skip-link" href="#find">Skip to search</a>
 
-  <nav class="navbar navbar-expand-lg fmf-nav sticky-top" aria-label="Main navigation">
+  <nav class="navbar navbar-expand-lg bg-primary sticky-top" data-bs-theme="dark" aria-label="Main navigation">
     <div class="container">
-      <a class="navbar-brand" href="/"><span class="brand-mark" aria-hidden="true">F</span> Flea Market Finder</a>
+      <a class="navbar-brand" href="/"><svg class="myna-icon myna-icon-lg" aria-hidden="true"><use href="/vendor/mynaui-sprite.svg#mynaui-store"></use></svg> Flea Market Finder</a>
       <button class="navbar-toggler border-0 text-light" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
@@ -35,7 +35,7 @@
           <li class="nav-item"><a class="nav-link" href="/status">Status</a></li>
           <li class="nav-item"><a class="nav-link" href="/llms.txt">llms.txt</a></li>
           <li class="nav-item ms-lg-2">
-            <button class="btn btn-sm btn-tomato rounded-pill px-3" type="button" @click="goToAccount()">
+            <button class="btn btn-sm btn-primary rounded-pill px-3" type="button" @click="goToAccount()">
               <span x-show="!me">Sign in</span>
               <span x-show="me" x-text="me ? me.user.name.split(' ')[0] : ''"></span>
             </button>
@@ -53,18 +53,18 @@
     <div class="container">
       <div class="row align-items-center g-4 g-lg-5">
         <div class="col-lg-6">
-          <div class="eyebrow"><span aria-hidden="true">✦</span> Nationwide flea market finder</div>
+          <div class="eyebrow text-primary"><svg class="myna-icon" aria-hidden="true"><use href="/vendor/mynaui-sprite.svg#mynaui-sparkles"></use></svg> Nationwide flea market finder</div>
           <h1>Treasure is <span class="underline">closer</span> than you think.</h1>
           <p class="lead">Type in your ZIP code and how far you will wander. We scan flea markets across all 50 states, then hand you the nearest picks, a ready-to-paste RSS feed and alerts for new finds.</p>
           <div class="hero-stats" aria-label="Service statistics">
-            <span class="stat-pill"><strong x-text="status ? status.markets : '—'"></strong> markets indexed</span>
-            <span class="stat-pill"><strong x-text="status ? status.states : '—'"></strong> states + DC</span>
+            <span class="stat-pill"><strong x-text="status ? status.markets : '-'"></strong> markets indexed</span>
+            <span class="stat-pill"><strong x-text="status ? status.states : '-'"></strong> states + DC</span>
             <span class="stat-pill">Open data · OpenStreetMap</span>
           </div>
         </div>
         <div class="col-lg-6">
           <div class="ticket">
-            <div class="price-stamp">Free to search</div>
+            <div class="price-stamp badge bg-warning text-dark">Free to search</div>
             <div class="ticket-inner">
               <div class="ticket-label mb-1">Admit one · Flea market trail</div>
               <h2 class="h4 mb-3">Where are we digging this weekend?</h2>
@@ -87,7 +87,7 @@
                   </div>
                 </div>
                 <div class="d-grid mt-3">
-                  <button class="btn btn-tomato btn-lg d-inline-flex align-items-center justify-content-center gap-2" type="submit" :disabled="loading">
+                  <button class="btn btn-primary btn-lg d-inline-flex align-items-center justify-content-center gap-2" type="submit" :disabled="loading">
                     <span class="spinner-border spinner-border-sm" aria-hidden="true" x-show="loading"></span>
                     <span x-text="loading ? 'Searching the map…' : 'Find flea markets'"></span>
                   </button>
@@ -118,8 +118,8 @@
             <p class="text-secondary mb-0 mt-1" x-show="center && !loading" x-text="center ? 'Centered on ' + center.city + ', ' + center.state + ' · nearest first' : ''"></p>
           </div>
           <div class="d-flex flex-wrap gap-2" x-show="searched && !loading">
-            <a class="btn btn-sm btn-outline-ink" :href="rssUrl" target="_blank" rel="noopener">RSS feed ↗</a>
-            <button class="btn btn-sm btn-outline-ink" type="button" @click="copyRss()" x-text="copied === 'rss' ? 'Copied!' : 'Copy RSS URL'"></button>
+            <a class="btn btn-sm btn-outline-primary" :href="rssUrl" target="_blank" rel="noopener">RSS feed <svg class="myna-icon" aria-hidden="true"><use href="/vendor/mynaui-sprite.svg#mynaui-arrow-up-right"></use></svg></a>
+            <button class="btn btn-sm btn-outline-primary" type="button" @click="copyRss()" x-text="copied === 'rss' ? 'Copied!' : 'Copy RSS URL'"></button>
           </div>
         </div>
 
@@ -151,18 +151,21 @@
                 </div>
                 <div class="d-flex flex-wrap gap-2 mb-2" x-show="m.social_links && m.social_links.length > 0">
                   <template x-for="s in m.social_links" :key="s.platform">
-                    <a class="social-chip" :href="s.url" target="_blank" rel="noopener nofollow" x-text="socialLabel(s.platform) + ' ↗'"></a>
+                    <a class="social-chip" :href="s.url" target="_blank" rel="noopener nofollow">
+                      <svg class="myna-icon" aria-hidden="true"><use :href="'/vendor/mynaui-sprite.svg#mynaui-' + socialIcon(s.platform)"></use></svg>
+                      <span x-text="socialLabel(s.platform)"></span>
+                    </a>
                   </template>
                 </div>
                 <div class="result-links d-flex flex-wrap gap-3 mt-auto">
-                  <a x-show="m.website" :href="m.website" target="_blank" rel="noopener nofollow">Market website ↗</a>
-                  <a :href="mapUrl(m)" target="_blank" rel="noopener">Map ↗</a>
-                  <a :href="m.source_url" target="_blank" rel="noopener" x-text="m.source === 'openstreetmap' ? 'Source: OpenStreetMap ↗' : 'Source: curated listing ↗'"></a>
+                  <a x-show="m.website" :href="m.website" target="_blank" rel="noopener nofollow">Market website <svg class="myna-icon" aria-hidden="true"><use href="/vendor/mynaui-sprite.svg#mynaui-arrow-up-right"></use></svg></a>
+                  <a :href="mapUrl(m)" target="_blank" rel="noopener">Map <svg class="myna-icon" aria-hidden="true"><use href="/vendor/mynaui-sprite.svg#mynaui-arrow-up-right"></use></svg></a>
+                  <a :href="m.source_url" target="_blank" rel="noopener"><span x-text="m.source === 'openstreetmap' ? 'Source: OpenStreetMap' : 'Source: curated listing'"></span><svg class="myna-icon" aria-hidden="true"><use href="/vendor/mynaui-sprite.svg#mynaui-arrow-up-right"></use></svg></a>
                 </div>
                 <div class="intel-sources d-flex flex-wrap gap-2 mt-2" x-show="m.intel_sources && m.intel_sources.length > 0">
                   <span class="fw-semibold">Intel sources:</span>
                   <template x-for="src in m.intel_sources" :key="src.url">
-                    <a :href="src.url" target="_blank" rel="noopener nofollow" x-text="src.label + ' ↗'"></a>
+                    <a :href="src.url" target="_blank" rel="noopener nofollow"><span x-text="src.label"></span><svg class="myna-icon" aria-hidden="true"><use href="/vendor/mynaui-sprite.svg#mynaui-arrow-up-right"></use></svg></a>
                   </template>
                 </div>
               </article>
@@ -173,7 +176,7 @@
         <div class="empty-state" x-show="!loading && searched && results.length === 0">
           <div class="fs-4 serif fw-bold text-dark mb-1">No flea markets in this patch.</div>
           <p class="mb-3">Nothing is indexed within <span x-text="miles"></span> miles of <span x-text="zip"></span>. Widen the search or try a nearby city ZIP.</p>
-          <button class="btn btn-ink" type="button" @click="search(250)">Widen to 250 miles</button>
+          <button class="btn btn-primary" type="button" @click="search(250)">Widen to 250 miles</button>
         </div>
 
         <div class="mt-4 panel panel-pad" x-show="!loading && searched && results.length > 0">
@@ -184,8 +187,8 @@
               <div class="small text-secondary mt-1">Paste this URL into any RSS reader. It updates whenever you refresh or whenever the index changes.</div>
             </div>
             <div class="col-md-4 d-grid gap-2">
-              <a class="btn btn-ink" :href="rssUrl" target="_blank" rel="noopener">Open RSS feed ↗</a>
-              <button class="btn btn-outline-ink" type="button" @click="copyRss()" x-text="copied === 'rss' ? 'RSS URL copied!' : 'Copy RSS URL'"></button>
+              <a class="btn btn-primary" :href="rssUrl" target="_blank" rel="noopener">Open RSS feed <svg class="myna-icon" aria-hidden="true"><use href="/vendor/mynaui-sprite.svg#mynaui-arrow-up-right"></use></svg></a>
+              <button class="btn btn-outline-primary" type="button" @click="copyRss()" x-text="copied === 'rss' ? 'RSS URL copied!' : 'Copy RSS URL'"></button>
             </div>
           </div>
         </div>
@@ -231,8 +234,8 @@
           <div class="col-lg-5">
             <div class="panel panel-pad">
               <div class="d-flex gap-2 mb-3" role="tablist" aria-label="Account mode">
-                <button class="btn btn-sm flex-fill" :class="authMode === 'signup' ? 'btn-ink' : 'btn-outline-ink'" type="button" role="tab" :aria-selected="authMode === 'signup'" @click="authMode = 'signup'; authError = ''">Create account</button>
-                <button class="btn btn-sm flex-fill" :class="authMode === 'signin' ? 'btn-ink' : 'btn-outline-ink'" type="button" role="tab" :aria-selected="authMode === 'signin'" @click="authMode = 'signin'; authError = ''">Sign in</button>
+                <button class="btn btn-sm flex-fill" :class="authMode === 'signup' ? 'btn-primary' : 'btn-outline-primary'" type="button" role="tab" :aria-selected="authMode === 'signup'" @click="authMode = 'signup'; authError = ''">Create account</button>
+                <button class="btn btn-sm flex-fill" :class="authMode === 'signin' ? 'btn-primary' : 'btn-outline-primary'" type="button" role="tab" :aria-selected="authMode === 'signin'" @click="authMode = 'signin'; authError = ''">Sign in</button>
               </div>
 
               <form x-show="authMode === 'signup'" @submit.prevent="register()" novalidate>
@@ -243,7 +246,7 @@
                 </div>
                 <div class="alert alert-danger py-2 small" role="alert" x-show="authError" x-text="authError"></div>
                 <div class="d-grid">
-                  <button class="btn btn-tomato" type="submit" :disabled="authBusy"><span x-show="!authBusy">Create account with a passkey</span><span x-show="authBusy">Waiting for your passkey…</span></button>
+                  <button class="btn btn-primary" type="submit" :disabled="authBusy"><span x-show="!authBusy">Create account with a passkey</span><span x-show="authBusy">Waiting for your passkey…</span></button>
                 </div>
               </form>
 
@@ -251,7 +254,7 @@
                 <p class="small text-secondary">No email needed. Choose the passkey saved on this device.</p>
                 <div class="alert alert-danger py-2 small" role="alert" x-show="authError" x-text="authError"></div>
                 <div class="d-grid">
-                  <button class="btn btn-tomato" type="submit" :disabled="authBusy"><span x-show="!authBusy">Sign in with a passkey</span><span x-show="authBusy">Waiting for your passkey…</span></button>
+                  <button class="btn btn-primary" type="submit" :disabled="authBusy"><span x-show="!authBusy">Sign in with a passkey</span><span x-show="authBusy">Waiting for your passkey…</span></button>
                 </div>
               </form>
               <div class="alert alert-warning py-2 small mt-3 mb-0" x-show="!passkeySupported">This browser does not expose WebAuthn passkeys. Try a current version of Chrome, Safari, Firefox or Edge.</div>
@@ -262,28 +265,28 @@
             <div class="row g-3">
               <div class="col-sm-6">
                 <div class="panel panel-pad h-100">
-                  <div class="fs-3 mb-2" aria-hidden="true">📡</div>
+                  <svg class="myna-icon myna-icon-xl text-primary mb-2" aria-hidden="true"><use href="/vendor/mynaui-sprite.svg#mynaui-rss"></use></svg>
                   <h3 class="h5">Saved searches with RSS</h3>
                   <p class="text-secondary small mb-0">Pin up to two ZIP + radius searches. Each one gets a private RSS feed URL that works in any reader.</p>
                 </div>
               </div>
               <div class="col-sm-6">
                 <div class="panel panel-pad h-100">
-                  <div class="fs-3 mb-2" aria-hidden="true">🔔</div>
+                  <svg class="myna-icon myna-icon-xl text-primary mb-2" aria-hidden="true"><use href="/vendor/mynaui-sprite.svg#mynaui-bell"></use></svg>
                   <h3 class="h5">Web push alerts</h3>
                   <p class="text-secondary small mb-0">When the backend adds a flea market inside a saved search, your browser gets a push notification. Free for every account.</p>
                 </div>
               </div>
               <div class="col-sm-6">
                 <div class="panel panel-pad h-100">
-                  <div class="fs-3 mb-2" aria-hidden="true">✉️</div>
+                  <svg class="myna-icon myna-icon-xl text-primary mb-2" aria-hidden="true"><use href="/vendor/mynaui-sprite.svg#mynaui-mail"></use></svg>
                   <h3 class="h5">Pro email alerts + MCP</h3>
                   <p class="text-secondary small mb-0">Pro members can flip on optional email alerts per saved search, save up to ten searches, and connect to the MCP server with a personal token.</p>
                 </div>
               </div>
               <div class="col-sm-6">
                 <div class="panel panel-pad h-100">
-                  <div class="fs-3 mb-2" aria-hidden="true">₿</div>
+                  <svg class="myna-icon myna-icon-xl text-primary mb-2" aria-hidden="true"><use href="/vendor/mynaui-sprite.svg#mynaui-bitcoin"></use></svg>
                   <h3 class="h5">Pay with Bitcoin</h3>
                   <p class="text-secondary small mb-0">Pro is billed in USD and paid in Bitcoin through our BTCPay Server. No card numbers, no recurring card charges.</p>
                 </div>
@@ -298,10 +301,10 @@
               <div>
                 <div class="kicker text-uppercase small fw-bold text-secondary">Signed in</div>
                 <h3 class="h4 mb-1"><span x-text="me ? me.user.name : ''"></span> <span class="badge badge-pro ms-1" x-show="me && me.user.pro">PRO</span></h3>
-                <div class="text-secondary small"><span x-show="me && me.user.email" x-text="me ? me.user.email : ''"></span><span x-show="me && !me.user.email">No email on file — passkey only</span> · <span x-text="me ? me.user.passkeys : 0"></span> passkey<span x-show="me && me.user.passkeys !== 1">s</span> · joined <span x-text="me ? formatDate(me.user.created_at) : ''"></span></div>
+                <div class="text-secondary small"><span x-show="me && me.user.email" x-text="me ? me.user.email : ''"></span><span x-show="me && !me.user.email">No email on file - passkey only</span> · <span x-text="me ? me.user.passkeys : 0"></span> passkey<span x-show="me && me.user.passkeys !== 1">s</span> · joined <span x-text="me ? formatDate(me.user.created_at) : ''"></span></div>
               </div>
               <div class="d-flex flex-wrap gap-2">
-                <a class="btn btn-sm btn-outline-ink" href="#pro" @click.prevent="scrollToId('pro')" x-text="me && me.user.pro ? 'Pro details' : 'Upgrade to Pro'"></a>
+                <a class="btn btn-sm btn-outline-primary" href="#pro" @click.prevent="scrollToId('pro')" x-text="me && me.user.pro ? 'Pro details' : 'Upgrade to Pro'"></a>
                 <button class="btn btn-sm btn-outline-secondary" type="button" @click="logout()">Sign out</button>
               </div>
             </div>
@@ -333,12 +336,12 @@
                     </div>
                     <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
                       <span class="feed-url flex-grow-1" x-text="s.feed_path"></span>
-                      <button class="btn btn-sm btn-outline-ink" type="button" @click="copyText(location.origin + s.feed_path, 'feed-' + s.id)" x-text="copied === 'feed-' + s.id ? 'Copied!' : 'Copy RSS'"></button>
-                      <a class="btn btn-sm btn-outline-ink" :href="s.feed_path" target="_blank" rel="noopener">Open ↗</a>
+                      <button class="btn btn-sm btn-outline-primary" type="button" @click="copyText(location.origin + s.feed_path, 'feed-' + s.id)" x-text="copied === 'feed-' + s.id ? 'Copied!' : 'Copy RSS'"></button>
+                      <a class="btn btn-sm btn-outline-primary" :href="s.feed_path" target="_blank" rel="noopener">Open <svg class="myna-icon" aria-hidden="true"><use href="/vendor/mynaui-sprite.svg#mynaui-arrow-up-right"></use></svg></a>
                     </div>
                     <div class="d-flex flex-wrap gap-2 mt-2">
-                      <button class="btn btn-sm btn-outline-ink" type="button" @click="toggleEmail(s)" x-text="s.email_alerts ? 'Turn email alerts off' : (me && me.user.pro ? 'Turn email alerts on' : 'Email alerts (Pro)')"></button>
-                      <button class="btn btn-sm btn-outline-ink" type="button" x-show="s.email_alerts" @click="sendTestEmail(s)">Send test email</button>
+                      <button class="btn btn-sm btn-outline-primary" type="button" @click="toggleEmail(s)" x-text="s.email_alerts ? 'Turn email alerts off' : (me && me.user.pro ? 'Turn email alerts on' : 'Email alerts (Pro)')"></button>
+                      <button class="btn btn-sm btn-outline-primary" type="button" x-show="s.email_alerts" @click="sendTestEmail(s)">Send test email</button>
                       <button class="btn btn-sm btn-outline-danger ms-auto" type="button" @click="deleteSearch(s)">Remove</button>
                     </div>
                   </div>
@@ -363,7 +366,7 @@
                     </select>
                   </div>
                   <div class="col-sm-2 d-grid align-self-end">
-                    <button class="btn btn-tomato" type="submit" :disabled="searchBusy" x-text="searchBusy ? 'Saving…' : 'Save'"></button>
+                    <button class="btn btn-primary" type="submit" :disabled="searchBusy" x-text="searchBusy ? 'Saving…' : 'Save'"></button>
                   </div>
                 </div>
                 <div class="form-check mt-2">
@@ -382,8 +385,8 @@
               <p class="small text-secondary">Get a browser notification when new flea markets land inside one of your saved searches. Works on desktop and installed mobile browsers.</p>
               <div class="small mb-2"><span class="badge badge-soft me-1" x-text="pushSubscriptions + ' device' + (pushSubscriptions === 1 ? '' : 's') + ' subscribed'"></span> <span class="badge" :class="me && me.config_flags.push ? 'text-bg-success' : 'text-bg-secondary'" x-text="me && me.config_flags.push ? 'Push ready' : 'Push not configured'"></span></div>
               <div class="d-grid gap-2">
-                <button class="btn btn-ink" type="button" @click="enablePush()" :disabled="pushBusy || !pushSupported" x-text="pushBusy ? 'Talking to your browser…' : 'Enable web push on this device'"></button>
-                <button class="btn btn-outline-ink" type="button" @click="testPush()" :disabled="pushBusy || pushSubscriptions === 0">Send test push</button>
+                <button class="btn btn-primary" type="button" @click="enablePush()" :disabled="pushBusy || !pushSupported" x-text="pushBusy ? 'Talking to your browser…' : 'Enable web push on this device'"></button>
+                <button class="btn btn-outline-primary" type="button" @click="testPush()" :disabled="pushBusy || pushSubscriptions === 0">Send test push</button>
               </div>
               <div class="alert py-2 small mt-2 mb-0" :class="pushMessage.type === 'error' ? 'alert-danger' : 'alert-success'" x-show="pushMessage.text" x-text="pushMessage.text"></div>
               <div class="small text-secondary mt-2" x-show="!pushSupported">This browser does not support Web Push (or you are on an insecure connection).</div>
@@ -392,7 +395,7 @@
             <div class="panel panel-pad" id="notification-settings">
               <div class="kicker text-uppercase small fw-bold text-secondary mb-1">Delivery preferences</div>
               <h3 class="h5">Upcoming market alerts</h3>
-              <p class="small text-secondary">These settings apply to all your saved searches. They are never asked during sign-up — change them whenever you like.</p>
+              <p class="small text-secondary">These settings apply to all your saved searches. They are never asked during sign-up - change them whenever you like.</p>
               <form @submit.prevent="saveNotificationSettings()">
                 <div class="form-check form-switch mb-2">
                   <input class="form-check-input" type="checkbox" id="notifyEnabled" x-model="notifyForm.enabled">
@@ -401,8 +404,8 @@
                 <div class="mb-2">
                   <label class="form-label small fw-semibold" for="notifyMode">Alert style</label>
                   <select id="notifyMode" class="form-select form-select-sm" x-model="notifyForm.mode">
-                    <option value="individual">Every market — one alert each (default)</option>
-                    <option value="digest">Digest — fewer notifications, grouped</option>
+                    <option value="individual">Every market - one alert each (default)</option>
+                    <option value="digest">Digest - fewer notifications, grouped</option>
                   </select>
                 </div>
                 <div x-show="notifyForm.mode === 'individual'" x-cloak>
@@ -426,7 +429,7 @@
                   </div>
                   <div class="form-text">At most <span x-text="notifyForm.digest_limit"></span> digest notification<span x-show="notifyForm.digest_limit !== 1">s</span> per <span x-text="notifyForm.digest_frequency === 'weekly' ? 'week' : 'day'"></span>. Each digest lists all upcoming flea markets in your saved searches during the next <span x-text="notifyForm.digest_frequency === 'weekly' ? '7 days' : '24 hours'"></span>.</div>
                 </div>
-                <button class="btn btn-ink btn-sm mt-2" type="submit" :disabled="settingsBusy" x-text="settingsBusy ? 'Saving…' : 'Save notification settings'"></button>
+                <button class="btn btn-primary btn-sm mt-2" type="submit" :disabled="settingsBusy" x-text="settingsBusy ? 'Saving…' : 'Save notification settings'"></button>
                 <div class="alert py-2 small mt-2 mb-0" :class="settingsMessage.type === 'error' ? 'alert-danger' : 'alert-success'" x-show="settingsMessage.text" x-text="settingsMessage.text"></div>
               </form>
             </div>
@@ -448,8 +451,8 @@
                   <span class="badge text-bg-secondary" x-show="!(me && me.mcp && me.mcp.token)">No token yet</span>
                 </div>
                 <div class="d-flex flex-wrap gap-2">
-                  <button class="btn btn-ink btn-sm" type="button" @click="createMcpToken()" :disabled="mcpBusy" x-text="mcpBusy ? 'Working…' : (me && me.mcp && me.mcp.token ? 'Rotate MCP token' : 'Generate MCP token')"></button>
-                  <button class="btn btn-outline-ink btn-sm" type="button" @click="copyText(mcpEndpoint, 'mcp-endpoint')" x-text="copied === 'mcp-endpoint' ? 'Endpoint copied!' : 'Copy endpoint'"></button>
+                  <button class="btn btn-primary btn-sm" type="button" @click="createMcpToken()" :disabled="mcpBusy" x-text="mcpBusy ? 'Working…' : (me && me.mcp && me.mcp.token ? 'Rotate MCP token' : 'Generate MCP token')"></button>
+                  <button class="btn btn-outline-primary btn-sm" type="button" @click="copyText(mcpEndpoint, 'mcp-endpoint')" x-text="copied === 'mcp-endpoint' ? 'Endpoint copied!' : 'Copy endpoint'"></button>
                 </div>
                 <div class="alert alert-success py-2 small mt-2 mb-0" x-show="mcpTokenPlain">
                   <div class="fw-semibold mb-1">Your new MCP token (shown once):</div>
@@ -470,7 +473,7 @@
                 <label class="form-label small fw-semibold" for="alertEmail">Email for Pro alerts</label>
                 <div class="input-group input-group-sm" x-show="me && (!me.user.email || editingAlertEmail)">
                   <input id="alertEmail" class="form-control" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" x-model.trim="alertEmail">
-                  <button class="btn btn-ink" type="button" @click="saveAlertEmail()" :disabled="emailBusy" x-text="emailBusy ? 'Saving…' : 'Save email'"></button>
+                  <button class="btn btn-primary" type="button" @click="saveAlertEmail()" :disabled="emailBusy" x-text="emailBusy ? 'Saving…' : 'Save email'"></button>
                 </div>
                 <div class="small text-secondary" x-show="me && me.user.email && !editingAlertEmail">
                   Alerts go to <strong x-text="me ? me.user.email : ''"></strong>.
@@ -480,8 +483,8 @@
                 <div class="alert py-2 small mt-2 mb-0" :class="emailMessage.type === 'error' ? 'alert-danger' : 'alert-success'" x-show="emailMessage.text" x-text="emailMessage.text"></div>
               </div>
               <div class="d-grid mt-3">
-                <button class="btn btn-tomato" type="button" x-show="!(me && me.user.pro)" @click="startCheckout()" :disabled="proBusy" x-text="proBusy ? 'Opening BTCPay…' : 'Upgrade with Bitcoin'"></button>
-                <a class="btn btn-outline-ink" href="#pro" @click.prevent="scrollToId('pro')" x-show="me && me.user.pro">See what's included</a>
+                <button class="btn btn-primary" type="button" x-show="!(me && me.user.pro)" @click="startCheckout()" :disabled="proBusy" x-text="proBusy ? 'Opening BTCPay…' : 'Upgrade with Bitcoin'"></button>
+                <a class="btn btn-outline-primary" href="#pro" @click.prevent="scrollToId('pro')" x-show="me && me.user.pro">See what's included</a>
               </div>
               <div class="alert py-2 small mt-2 mb-0" :class="proMessage.type === 'error' ? 'alert-danger' : 'alert-success'" x-show="proMessage.text" x-text="proMessage.text"></div>
             </div>
@@ -510,9 +513,9 @@
                 <li>RSS 2.0 feed for any search</li>
                 <li>2 saved searches with private RSS URLs</li>
                 <li>Web push alerts on every saved search</li>
-                <li>Passkey account — no passwords</li>
+                <li>Passkey account - no passwords</li>
               </ul>
-              <a class="btn btn-outline-ink mt-4" href="#find" @click.prevent="scrollToId('find')">Start searching</a>
+              <a class="btn btn-outline-primary mt-4" href="#find" @click.prevent="scrollToId('find')">Start searching</a>
             </div>
           </div>
           <div class="col-lg-7">
@@ -532,16 +535,16 @@
                 <ul class="pro-list">
                   <li>Up to 10 saved searches across the country</li>
                   <li>Optional email alerts on any saved search</li>
-                  <li>MCP server access with a personal token — search markets, read events, and send events to your own notifications</li>
+                  <li>MCP server access with a personal token - search markets, read events, and send events to your own notifications</li>
                   <li>Everything in Free: RSS, web push, passkey account</li>
-                  <li>Instant activation as soon as your Bitcoin payment is seen — no confirmation wait</li>
+                  <li>Instant activation as soon as your Bitcoin payment is seen - no confirmation wait</li>
                 </ul>
                 <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
-                  <button class="btn btn-tomato btn-lg" type="button" x-show="!(me && me.user.pro)" @click="startCheckout()" :disabled="proBusy" x-text="proBusy ? 'Opening BTCPay…' : 'Get Pro with Bitcoin'"></button>
-                  <span class="badge text-bg-success px-3 py-2" x-show="me && me.user.pro">Pro active — thank you!</span>
-                  <a class="link-light small" href="/llms.txt" target="_blank" rel="noopener">How Pro works (llms.txt) ↗</a>
+                  <button class="btn btn-primary btn-lg" type="button" x-show="!(me && me.user.pro)" @click="startCheckout()" :disabled="proBusy" x-text="proBusy ? 'Opening BTCPay…' : 'Get Pro with Bitcoin'"></button>
+                  <span class="badge text-bg-success px-3 py-2" x-show="me && me.user.pro">Pro active - thank you!</span>
+                  <a class="link-light small" href="/llms.txt" target="_blank" rel="noopener">How Pro works (llms.txt) <svg class="myna-icon" aria-hidden="true"><use href="/vendor/mynaui-sprite.svg#mynaui-arrow-up-right"></use></svg></a>
                 </div>
-                <div class="alert alert-warning py-2 small mt-3 mb-0" x-show="!me" role="alert">Create a free passkey account first — then the Bitcoin checkout button will open your BTCPay invoice.</div>
+                <div class="alert alert-warning py-2 small mt-3 mb-0" x-show="!me" role="alert">Create a free passkey account first - then the Bitcoin checkout button will open your BTCPay invoice.</div>
                 <div class="alert py-2 small mt-3 mb-0" :class="proMessage.type === 'error' ? 'alert-danger' : 'alert-success'" x-show="proMessage.text" x-text="proMessage.text"></div>
                 <p class="small text-white-50 mt-3 mb-0">Checkout is provided by <a class="link-light" href="https://btcpayserver.grimtech.net" target="_blank" rel="noopener">btcpayserver.grimtech.net</a>. You will be redirected back here after paying. Pro activates as soon as your Bitcoin payment is seen, without waiting for confirmations; if the payment is invalidated or bounces, Pro is cancelled.</p>
               </div>
@@ -556,7 +559,7 @@
     <div class="container">
       <div class="row g-4">
         <div class="col-lg-5">
-          <div class="footer-title fs-4 mb-2"><span class="brand-mark me-2" aria-hidden="true">F</span>Flea Market Finder</div>
+          <div class="footer-title fs-4 mb-2"><svg class="myna-icon myna-icon-lg me-2" aria-hidden="true"><use href="/vendor/mynaui-sprite.svg#mynaui-store"></use></svg>Flea Market Finder</div>
           <p class="small mb-0" style="max-width:32rem">A small, fast directory for flea markets, swap meets and second-hand markets across the United States. Search by ZIP, take the RSS feed, get pinged when new spots turn up.</p>
         </div>
         <div class="col-6 col-lg-3">
@@ -572,7 +575,7 @@
         <div class="col-6 col-lg-4">
           <div class="footer-title mb-2">For humans &amp; agents</div>
           <ul class="list-unstyled small d-grid gap-2 mb-0">
-            <li><a href="/llms.txt">llms.txt — service guide for all users</a></li>
+            <li><a href="/llms.txt">llms.txt - service guide for all users</a></li>
             <li><a href="/healthz">Health check JSON</a></li>
             <li><span class="text-white-50">MCP event server: <code class="text-white-50">POST /mcp</code></span></li>
           </ul>
