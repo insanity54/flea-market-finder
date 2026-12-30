@@ -4,13 +4,13 @@ import type { AuthenticationResponseJSON, RegistrationResponseJSON } from "@simp
 import { loadConfig, type AppConfig } from "./config";
 import { openDatabase, type Db, nowIso, setSetting } from "./db";
 import { MarketBackend } from "./backend";
-import { AuthService, isPro, type UserRow } from "./auth";
+import { AuthService, contactEmail, isPro, type UserRow } from "./auth";
 import { BtcPayService, publicOrder } from "./btcpay";
 import { handleMcp } from "./mcp";
-import { countMarkets, countStates, searchMarkets, seedMarkets, type MarketWithDistance } from "./markets";
+import { countMarkets, countStates, searchMarkets, seedMarkets, sourceUrlFor, type MarketRow, type MarketWithDistance } from "./markets";
 import { Metrics, type GaugeSample } from "./metrics";
 import { EmailService, NotificationService, PushService } from "./notifications";
-import { renderLlmsTxt, renderMetricsPage, renderRobotsTxt, renderSitemapXml, renderStatusPage, type StatusData } from "./pages";
+import { renderLlmsTxt, renderMetricsPage, renderRobotsTxt, renderSitemapXml, renderSourcesPage, renderStatusPage, type StatusData } from "./pages";
 import { renderRss } from "./rss";
 import {
   HttpError,
@@ -30,6 +30,7 @@ import {
   parseMiles,
   randomToken,
   readJson,
+  sha256Hex,
   text,
 } from "./util";
 
@@ -148,7 +149,18 @@ export function createApp(configOverride?: AppConfig) {
 
   function mePayload(user: UserRow) {
     const searches = searchesFor(user.id);
+    const mcpToken = db
+      .query<{ token_hint: string; created_at: string; last_used_at: string | null }, [string]>(
+        "SELECT token_hint, created_at, last_used_at FROM mcp_tokens WHERE user_id = ?",
+      )
+      .get(user.id);
     return {
+      mcp: {
+        endpoint: `${config.baseUrl}/mcp`,
+        configured: Boolean(config.mcpApiKey),
+        available: isPro(user) && Boolean(config.mcpApiKey),
+        token: mcpToken ? { hint: mcpToken.token_hint, created_at: mcpToken.created_at, last_used_at: mcpToken.last_used_at } : null,
+      },
       user: auth.publicUser(user),
       searches: searches.map((row) => ({ ...csv(row), feed_url: `${config.baseUrl}/feeds/${row.feed_token}.xml`, feed_path: `/feeds/${row.feed_token}.xml` })),
       push_subscriptions: pushCountFor(user.id),
@@ -314,7 +326,7 @@ export function createApp(configOverride?: AppConfig) {
          FROM users u ORDER BY u.created_at DESC LIMIT 100`,
       )
       .all()
-      .map((user) => ({ ...user, pro: isPro({ pro_until: user.pro_until }) }));
+      .map((user) => ({ ...user, email: contactEmail(user), pro: isPro({ pro_until: user.pro_until }) }));
     const payments = db
       .query<Record<string, unknown>, []>(
         `SELECT p.order_id, p.user_id, u.email, p.plan, p.amount, p.currency, p.status, p.credited_at, p.created_at, p.updated_at
@@ -380,7 +392,7 @@ export function createApp(configOverride?: AppConfig) {
       center: result.center,
       count: result.count,
       returned: result.markets.length,
-      markets: result.markets,
+      markets: result.markets.map((market) => ({ ...market, source_url: sourceUrlFor(market, config.baseUrl) })),
       rss_url: `${config.baseUrl}/rss?zip=${zip}&miles=${miles}`,
       generated_at: nowIso(),
     };
@@ -483,6 +495,7 @@ export function createApp(configOverride?: AppConfig) {
         throw new HttpError(403, "search_limit", pro ? `Pro accounts can save up to ${limit} searches.` : `Free accounts can save up to ${limit} searches. Upgrade to Pro for ${config.proSearchLimit}.`);
       }
       if (fields.email_alerts && !pro) throw new HttpError(403, "pro_required", "Email alerts are a Pro feature. Upgrade to turn them on.");
+      if (fields.email_alerts && !contactEmail(user)) throw new HttpError(400, "email_required", "Add an email address for Pro alerts before turning on email alerts.");
       const id = crypto.randomUUID();
       const feedToken = randomToken(18);
       db.query("INSERT INTO saved_searches (id, user_id, label, zip, miles, email_alerts, feed_token, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)").run(
@@ -511,6 +524,7 @@ export function createApp(configOverride?: AppConfig) {
       const body = await readJson(req);
       const fields = parseSearchFields(body, false);
       if (fields.email_alerts && !isPro(user)) throw new HttpError(403, "pro_required", "Email alerts are a Pro feature. Upgrade to turn them on.");
+      if (fields.email_alerts && !contactEmail(user)) throw new HttpError(400, "email_required", "Add an email address for Pro alerts before turning on email alerts.");
       db.query("UPDATE saved_searches SET label = ?, zip = ?, miles = ?, email_alerts = ? WHERE id = ?").run(
         fields.label ?? row.label,
         fields.zip ?? row.zip,
@@ -586,6 +600,21 @@ export function createApp(configOverride?: AppConfig) {
   }
 
   async function handlePro(req: Request, url: URL, path: string): Promise<Response | null> {
+    if (path === "/api/pro/email" && req.method === "POST") {
+      checkRate("email-setup", req, 20);
+      const user = requireUser(req);
+      if (!isPro(user)) throw new HttpError(403, "pro_required", "Email alerts are a Pro feature. Upgrade to add an alert email.");
+      const body = await readJson<{ email?: unknown }>(req);
+      const email = String(body.email ?? "").trim().toLowerCase();
+      if (!isValidEmail(email)) throw new HttpError(400, "invalid_email", "Enter a valid email address.");
+      const existing = db
+        .query<{ id: string }, [string, string]>("SELECT id FROM users WHERE email = ? COLLATE NOCASE AND id != ?")
+        .get(email, user.id);
+      if (existing) throw new HttpError(409, "email_in_use", "That email is already used by another account.");
+      db.query("UPDATE users SET email = ?, updated_at = ? WHERE id = ?").run(email, nowIso(), user.id);
+      metrics.increment("fleamarketfinder_alert_emails_saved_total", "Pro alert emails saved by users.");
+      return json({ user: auth.publicUser(auth.getUserById(user.id)!) });
+    }
     if (path === "/api/pro/checkout" && req.method === "POST") {
       checkRate("checkout", req, 20);
       const user = requireUser(req);
@@ -596,6 +625,30 @@ export function createApp(configOverride?: AppConfig) {
     if (path === "/api/pro/orders" && req.method === "GET") {
       const user = requireUser(req);
       return json({ orders: btcpay.ordersForUser(user.id) });
+    }
+    if (path === "/api/pro/mcp-token" && req.method === "POST") {
+      checkRate("mcp-token", req, 20);
+      const user = requireUser(req);
+      if (!isPro(user)) throw new HttpError(403, "pro_required", "MCP access is a Pro feature. Upgrade to generate a personal MCP token.");
+      if (!config.mcpApiKey) throw new HttpError(503, "mcp_not_configured", "The MCP server is not enabled on this deployment.");
+      const token = `fmf_pro_${randomToken(24)}`;
+      const now = nowIso();
+      const hint = `${token.slice(0, 12)}…`;
+      db.query(
+        `INSERT INTO mcp_tokens (user_id, token_hash, token_hint, created_at, last_used_at) VALUES (?, ?, ?, ?, NULL)
+         ON CONFLICT(user_id) DO UPDATE SET token_hash = excluded.token_hash, token_hint = excluded.token_hint, created_at = excluded.created_at, last_used_at = NULL`,
+      ).run(user.id, sha256Hex(token), hint, now);
+      metrics.increment("fleamarketfinder_mcp_tokens_created_total", "Pro MCP tokens generated or rotated.");
+      return json(
+        {
+          token,
+          hint,
+          endpoint: `${config.baseUrl}/mcp`,
+          created_at: now,
+          notice: "Copy this token now. Only a hash is stored; rotate it to get a new one if you lose it. It can search markets, read events and send events to your own notifications.",
+        },
+        201,
+      );
     }
     if (path === "/api/pro/status" && req.method === "GET") {
       const user = requireUser(req);
@@ -610,6 +663,24 @@ export function createApp(configOverride?: AppConfig) {
   }
 
   async function handleAdmin(req: Request, path: string): Promise<Response | null> {
+    if (path === "/api/admin/setup-status" && req.method === "GET") {
+      checkRate("admin-status", req, 60);
+      const admins = auth.adminCount();
+      return json({ setup_required: admins === 0, admin_configured: admins > 0 });
+    }
+    if (path === "/api/admin/setup/options" && req.method === "POST") {
+      checkRate("admin-setup", req, 20);
+      const body = await readJson(req);
+      const result = await auth.beginAdminRegistration(body);
+      return json({ options: result.options }, 200, { "set-cookie": result.cookie });
+    }
+    if (path === "/api/admin/setup/verify" && req.method === "POST") {
+      checkRate("admin-setup", req, 20);
+      const body = await readJson<{ response?: RegistrationResponseJSON }>(req);
+      if (!body.response || typeof body.response !== "object") throw new HttpError(400, "invalid_response", "Missing passkey response.");
+      const result = await auth.finishAdminRegistration(body.response, req);
+      return json({ user: auth.publicUser(result.user) }, 201, { "set-cookie": result.cookie });
+    }
     if (!path.startsWith("/api/admin/")) return null;
     const admin = requireAdmin(req);
     if (path === "/api/admin/overview" && req.method === "GET") {
@@ -701,17 +772,14 @@ export function createApp(configOverride?: AppConfig) {
   async function dispatch(req: Request, url: URL, path: string, method: string): Promise<Response> {
     if (path === "/mcp" && (method === "POST" || method === "GET" || method === "DELETE")) {
       checkRate("mcp", req, 120);
-      return handleMcp(req, { db, config, metrics, notifications, getStatus: buildStatus });
+      return handleMcp(req, { db, config, metrics, notifications, auth, getStatus: buildStatus });
     }
 
     if ((method === "GET" || method === "HEAD") && (path === "/" || path === "/index.html")) {
       return sendPage(req, "index.html", { "cache-control": "public, max-age=60" });
     }
     if ((method === "GET" || method === "HEAD") && path === "/admin") {
-      const session = auth.getSession(req);
-      if (!session || session.user.role !== "admin") {
-        return new Response(null, { status: 302, headers: { location: "/?admin=1", "cache-control": "private, no-store" } });
-      }
+      // The admin page handles its own sign-in / first-time setup. No other page links here.
       return sendPage(req, "admin.html", { "cache-control": "private, no-store", vary: "Cookie" });
     }
     if (method === "GET" || method === "HEAD") {
@@ -763,6 +831,14 @@ export function createApp(configOverride?: AppConfig) {
     if (path === "/status" && method === "GET") {
       return text(renderStatusPage(buildStatus()), 200, "text/html; charset=utf-8", {
         "cache-control": "public, max-age=30",
+      });
+    }
+    if (path === "/sources" && method === "GET") {
+      const curated = db
+        .query<MarketRow, []>("SELECT * FROM markets WHERE source = 'curated' ORDER BY state, city, name")
+        .all();
+      return text(renderSourcesPage({ baseUrl: config.baseUrl, version: config.version }, curated), 200, "text/html; charset=utf-8", {
+        "cache-control": "public, max-age=300",
       });
     }
     if (path === "/metrics" && method === "GET") {

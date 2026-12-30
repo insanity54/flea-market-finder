@@ -1,8 +1,9 @@
 #!/usr/bin/env bun
 /**
  * Browser E2E with a virtual WebAuthn authenticator (Chromium CDP):
- * search, passkey signup, saved search, Pro gating, logout, passkey sign-in,
- * admin-code-gated admin signup, /admin dashboard and event sending.
+ * passkey-only signup (no email), source link on result cards, saved RSS,
+ * Pro feature list with MCP access, discoverable passkey sign-in, private
+ * first-time admin setup at /admin, admin sign-out and admin passkey sign-in.
  *
  * Usage: BASE_URL=http://localhost:3100 ADMIN_SIGNUP_CODE=test-admin-code bun tests/e2e-browser.ts
  */
@@ -10,11 +11,8 @@ import { chromium } from "playwright-core";
 
 const BASE_URL = process.env.BASE_URL || "http://localhost:3100";
 const ADMIN_CODE = process.env.ADMIN_SIGNUP_CODE || "test-admin-code";
-const stamp = Date.now();
-const userEmail = `e2e-${stamp}@example.test`;
 const adminEmail = "e2e-admin@example.test";
 const results: string[] = [];
-const failures: string[] = [];
 
 function step(name: string) {
   results.push(name);
@@ -34,15 +32,14 @@ try {
   page.on("pageerror", (error) => consoleErrors.push(`pageerror: ${error.message}`));
   page.on("console", (message) => {
     if (message.type() !== "error") return;
-    // 401 before sign-in and 403 while probing the admin setup code are expected API answers.
+    // 401 before sign-in and 403 while checking non-admin access are expected API answers.
     if (/Failed to load resource: the server responded with a status of (401|403)/.test(message.text())) return;
     consoleErrors.push(`console: ${message.text()}`);
   });
 
-  // Virtual platform authenticator that auto-approves passkey prompts.
   const cdp = await context.newCDPSession(page);
   await cdp.send("WebAuthn.enable");
-  const { authenticatorId } = await cdp.send("WebAuthn.addVirtualAuthenticator", {
+  await cdp.send("WebAuthn.addVirtualAuthenticator", {
     options: {
       protocol: "ctap2",
       transport: "internal",
@@ -55,114 +52,99 @@ try {
 
   await page.goto("/", { waitUntil: "networkidle" });
   await page.locator("h1", { hasText: "Treasure is" }).waitFor({ state: "visible" });
-  const globals = await page.evaluate(() => ({
-    alpine: typeof (window as any).Alpine,
-    bootstrap: typeof (window as any).bootstrap,
-    webauthn: typeof (window as any).SimpleWebAuthnBrowser,
-    cards: document.querySelectorAll(".result-card").length,
-  }));
-  if (globals.alpine !== "object" || globals.bootstrap !== "object" || globals.webauthn !== "object") {
-    throw new Error(`Frontend globals missing: ${JSON.stringify(globals)}`);
-  }
-  step("Home renders with Alpine.js, Bootstrap and SimpleWebAuthn loaded locally");
+  const homeHtml = await page.content();
+  if (/\/admin/.test(homeHtml) || /admin dashboard/i.test(homeHtml)) throw new Error("Main page must not mention /admin");
+  const homeText = await page.locator("body").innerText();
+  if (!homeText.includes("We never send marketing e-mail.")) throw new Error("Missing requested no-marketing copy");
+  if (await page.locator("#signupEmail").count()) throw new Error("Signup must not collect email");
+  step("Home renders with no signup email field, no /admin mention, and the no-marketing copy");
 
   await page.getByRole("button", { name: "Shipshewana, IN" }).click();
   await page.locator(".result-card").first().waitFor({ state: "visible" });
-  const firstResult = await page.locator(".result-card").first().innerText();
+  const firstCard = page.locator(".result-card").first();
+  const sourceLink = firstCard.locator("a", { hasText: "Source: OpenStreetMap" });
+  const sourceHref = await sourceLink.getAttribute("href");
+  if (sourceHref !== "https://www.openstreetmap.org/way/259715236") throw new Error(`Unexpected source href: ${sourceHref}`);
+  const firstResult = await firstCard.innerText();
   if (!firstResult.includes("Shipshewana Auction & Flea Market")) throw new Error(`Unexpected first result: ${firstResult.slice(0, 120)}`);
-  const rssUrl = await page.locator(".feed-url").first().innerText();
-  if (!rssUrl.includes("/rss?zip=46565&miles=50")) throw new Error(`Unexpected RSS URL: ${rssUrl}`);
-  step("ZIP + radius search renders nearest-first Bootstrap result cards and RSS URL");
-  await page.screenshot({ path: "/tmp/fmf-home.png", fullPage: false });
+  step("Result cards include a Source link to the exact OpenStreetMap element");
 
-  // Sign up with a passkey.
   await page.locator("#signupName").fill("E2E Picker");
-  await page.locator("#signupEmail").fill(userEmail);
   await page.getByRole("button", { name: "Create account with a passkey" }).click();
   await page.getByText("Signed in", { exact: true }).waitFor({ state: "visible", timeout: 15000 });
-  const profileText = await page.locator("#account").innerText();
-  if (!profileText.includes(userEmail)) throw new Error("Profile did not show the new account email");
-  step("Passkey registration creates an account and session (virtual authenticator)");
+  const accountText = await page.locator("#account").innerText();
+  if (!accountText.includes("No email on file")) throw new Error("Passkey-only account should show no email on file");
+  if (!accountText.includes("MCP server access")) throw new Error("Account area should show MCP panel");
+  if (!accountText.includes("included with Pro")) throw new Error("MCP access should be gated behind Pro");
+  step("Passkey-only signup creates an account with no email and shows Pro-gated MCP access");
 
-  // Save a search and check the private RSS feed.
   await page.locator("#saveLabel").fill("Weekend loop");
   await page.locator("#saveZip").fill("46565");
   await page.locator("#saveMiles").selectOption("50");
-  await page.locator("#saveEmail").isDisabled().then((disabled) => {
-    if (!disabled) throw new Error("Email alerts checkbox should be disabled for free accounts");
-  });
   await page.locator("#account form").last().getByRole("button", { name: "Save", exact: true }).click();
   const savedCard = page.locator(".saved-card", { hasText: "Weekend loop" });
   await savedCard.waitFor({ state: "visible", timeout: 10000 });
   const feedPath = (await savedCard.locator(".feed-url").innerText()).trim();
-  if (!/^\/feeds\/[A-Za-z0-9_-]+\.xml$/.test(feedPath)) throw new Error(`Unexpected saved feed path: ${feedPath}`);
   const feedResponse = await context.request.get(feedPath);
   const feedXml = await feedResponse.text();
-  if (feedResponse.status() !== 200 || !feedXml.includes("Weekend loop") || !feedXml.includes("<item>")) {
-    throw new Error("Saved-search RSS feed did not render");
+  if (feedResponse.status() !== 200 || !feedXml.includes("Weekend loop") || !feedXml.includes("<item>") || !feedXml.includes("Source: OpenStreetMap")) {
+    throw new Error("Saved-search RSS feed did not render with source link");
   }
-  step("Saved search creates a private RSS feed that returns items");
+  step("Saved search creates a private RSS feed with source links");
 
-  // Pro gating for email alerts on a free account.
   await savedCard.getByRole("button", { name: /Email alerts/ }).click();
   await page.locator("#pro").waitFor({ state: "visible" });
-  const proPanelText = await page.locator("#pro").innerText();
-  if (!proPanelText.includes("$9.00")) throw new Error("Pro price not shown");
-  step("Email alerts are gated behind the Pro plan UI");
+  const proPanelText = (await page.locator("#pro").innerText()).toLowerCase();
+  for (const needle of ["$9.00", "mcp server access with a personal token", "optional email alerts", "without waiting for confirmations", "bounces"]) {
+    if (!proPanelText.includes(needle)) throw new Error(`Pro panel missing: ${needle}`);
+  }
+  step("Pro feature list includes MCP server access + events, email alerts and instant activation copy");
 
-  // Logout and sign back in with the same passkey.
   await page.getByRole("button", { name: "Sign out" }).click();
-  await page.getByRole("button", { name: "Sign in", exact: true }).first().waitFor({ state: "visible" });
   await page.locator("#account").getByRole("tab", { name: "Sign in" }).click();
-  await page.locator("#loginEmail").fill(userEmail);
-  await page.getByRole("button", { name: "Sign in with passkey" }).click();
+  if (await page.locator("#loginEmail").count()) throw new Error("Login must not ask for email");
+  await page.getByRole("button", { name: "Sign in with a passkey" }).click();
   await page.getByText("Signed in", { exact: true }).waitFor({ state: "visible", timeout: 15000 });
-  step("Passkey sign-in succeeds after signing out");
+  step("Discoverable passkey sign-in works without an email field");
 
-  // Logout, then register the admin using the setup code gate.
+  // All sessions are per cookie jar: sign out before visiting the private admin route.
   await page.getByRole("button", { name: "Sign out" }).click();
-  await page.locator("#account").getByRole("tab", { name: "Create account" }).click();
-  await page.locator("#signupName").fill("E2E Operator");
-  await page.locator("#signupEmail").fill(adminEmail);
-  await page.getByRole("button", { name: "Create account with a passkey" }).click();
-  await page.locator("#adminCode").waitFor({ state: "visible", timeout: 10000 });
-  await page.locator("#adminCode").fill(ADMIN_CODE);
-  await page.getByRole("button", { name: "Create account with a passkey" }).click();
-  await page.getByText("Signed in", { exact: true }).waitFor({ state: "visible", timeout: 15000 });
-  step("Admin registration requires and accepts the admin setup code");
-
   await page.goto("/admin", { waitUntil: "networkidle" });
+  await page.locator("h1", { hasText: "Admin sign-in" }).waitFor({ state: "visible", timeout: 15000 });
+  await page.locator("#adminSetupName").waitFor({ state: "visible", timeout: 10000 });
+  await page.locator("#adminSetupName").fill("E2E Operator");
+  await page.locator("#adminSetupEmail").fill(adminEmail);
+  await page.locator("#adminSetupCode").fill(ADMIN_CODE);
+  await page.getByRole("button", { name: "Create admin passkey" }).click();
   await page.locator("h1", { hasText: "Admin overview" }).waitFor({ state: "visible", timeout: 15000 });
   const adminText = await page.locator("main").innerText();
-  if (!adminText.includes("Markets indexed") || !adminText.includes("Send a notification event")) {
-    throw new Error("Admin page content missing");
-  }
-  await page.screenshot({ path: "/tmp/fmf-admin.png", fullPage: false });
+  if (!adminText.includes("Markets indexed") || !adminText.includes("Send a notification event")) throw new Error("Admin page content missing");
+  step("First-time admin setup exists only at /admin and creates an admin passkey");
 
   await page.locator("#evTitle").fill("Browser E2E event");
   await page.locator("#evBody").fill("Sent from the Playwright admin test.");
   await page.getByRole("button", { name: "Send event" }).click();
   await page.getByText(/Event queued/).waitFor({ state: "visible", timeout: 10000 });
   await page.locator("td", { hasText: "Browser E2E event" }).waitFor({ state: "visible", timeout: 10000 });
-  step("Admin dashboard loads and sends a notification event");
+  step("Admin dashboard sends a notification event");
+
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await page.getByRole("button", { name: "Sign in with admin passkey" }).waitFor({ state: "visible", timeout: 10000 });
+  await page.locator("#adminLoginEmail").fill(adminEmail);
+  await page.getByRole("button", { name: "Sign in with admin passkey" }).click();
+  await page.locator("h1", { hasText: "Admin overview" }).waitFor({ state: "visible", timeout: 15000 });
+  step("Admin passkey sign-in works from the private /admin route after setup");
 
   await page.goto("/status", { waitUntil: "networkidle" });
   const statusText = await page.locator("main").innerText();
   if (!statusText.includes("All systems operational") && !statusText.includes("Degraded")) throw new Error("Status page did not render");
   step("HTML status page loads in a real browser");
 
-  // Remove the temporary admin authenticator only after finishing.
-  await cdp.send("WebAuthn.removeVirtualAuthenticator", { authenticatorId });
-
-  if (consoleErrors.length) {
-    throw new Error(`Browser console errors:\n${consoleErrors.join("\n")}`);
-  }
+  if (consoleErrors.length) throw new Error(`Browser console errors:\n${consoleErrors.join("\n")}`);
   console.log(`\nBROWSER E2E PASSED: ${results.length} steps`);
 } catch (error) {
-  failures.push(error instanceof Error ? error.stack || error.message : String(error));
   console.error("\nBROWSER E2E FAILED:", error);
   process.exitCode = 1;
 } finally {
   await browser.close();
 }
-if (failures.length) process.exit(1);

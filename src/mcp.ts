@@ -4,19 +4,24 @@ import { z } from "zod";
 import type { AppConfig } from "./config";
 import type { Db } from "./db";
 import { nowIso } from "./db";
+import type { AuthService, UserRow } from "./auth";
+import { isPro } from "./auth";
 import type { Metrics } from "./metrics";
 import type { NotificationService } from "./notifications";
 import type { StatusData } from "./pages";
-import { searchMarkets } from "./markets";
-import { HttpError, json, lookupZip, normalizeZip, safeEqual } from "./util";
+import { searchMarkets, sourceUrlFor } from "./markets";
+import { HttpError, json, safeEqual, sha256Hex } from "./util";
 
 export type McpDeps = {
   db: Db;
   config: AppConfig;
   metrics: Metrics;
   notifications: NotificationService;
+  auth: AuthService;
   getStatus: () => StatusData;
 };
+
+export type McpPrincipal = { kind: "operator" } | { kind: "pro"; user: UserRow };
 
 function toolResult(data: unknown, isError = false) {
   return {
@@ -25,10 +30,15 @@ function toolResult(data: unknown, isError = false) {
   };
 }
 
-function buildServer(deps: McpDeps): McpServer {
+function buildServer(deps: McpDeps, principal: McpPrincipal): McpServer {
+  const isProToken = principal.kind === "pro";
   const server = new McpServer(
     { name: "flea-market-finder", version: deps.config.version },
-    { instructions: "Find US flea markets by ZIP code and radius, read service status, and send notification events to subscribers." },
+    {
+      instructions: isProToken
+        ? "Pro MCP access: find US flea markets by ZIP code and radius, read service status and events, and send notifications to your own Flea Market Finder channels."
+        : "Find US flea markets by ZIP code and radius, read service status, and send notification events to subscribers.",
+    },
   );
 
   server.registerTool(
@@ -67,6 +77,7 @@ function buildServer(deps: McpDeps): McpServer {
           website: m.website,
           indoor: m.indoor,
           source: m.source,
+          source_url: sourceUrlFor(m, deps.config.baseUrl),
         })),
       });
     },
@@ -110,7 +121,9 @@ function buildServer(deps: McpDeps): McpServer {
     "send_event",
     {
       title: "Send notification event",
-      description: "Send a notification event to signed-up users: Web Push to matching subscribers, and email to matching Pro subscribers with alerts enabled. Optionally target a ZIP + mile radius; omit for all subscribers.",
+      description: isProToken
+        ? "Pro tool: send a notification event to your own Flea Market Finder channels (Web Push, plus email if you enabled Pro email alerts on a saved search). Operator broadcast tools are not available with a Pro token."
+        : "Send a notification event to signed-up users: Web Push to matching subscribers, and email to matching Pro subscribers with alerts enabled. Optionally target a ZIP + mile radius; omit for all subscribers.",
       inputSchema: {
         title: z.string().min(1).max(140).describe("Notification title"),
         body: z.string().min(1).max(1200).describe("Plain-text message"),
@@ -122,6 +135,10 @@ function buildServer(deps: McpDeps): McpServer {
     async ({ title, body, url, target_zip, target_miles }) => {
       deps.metrics.increment("fleamarketfinder_mcp_tool_calls_total", "MCP tool calls.", { tool: "send_event" });
       try {
+        if (principal.kind === "pro") {
+          const result = await deps.notifications.dispatchSelfEvent(principal.user, { title, body, url: url || "/" });
+          return toolResult(result);
+        }
         const result = await deps.notifications.dispatchAnnouncement({
           title,
           body,
@@ -148,9 +165,31 @@ export async function handleMcp(req: Request, deps: McpDeps): Promise<Response> 
   }
   const header = req.headers.get("authorization") || "";
   const token = header.toLowerCase().startsWith("bearer ") ? header.slice(7).trim() : "";
-  if (!token || !safeEqual(token, deps.config.mcpApiKey)) {
+  let principal: McpPrincipal | null = null;
+  if (token && safeEqual(token, deps.config.mcpApiKey)) {
+    principal = { kind: "operator" };
+    deps.metrics.increment("fleamarketfinder_mcp_auth_total", "MCP authentications.", { kind: "operator" });
+  } else if (token) {
+    const row = deps.db
+      .query<{ user_id: string }, [string]>("SELECT user_id FROM mcp_tokens WHERE token_hash = ?")
+      .get(sha256Hex(token));
+    if (row) {
+      const user = deps.auth.getUserById(row.user_id);
+      if (user && !isPro(user)) {
+        return json({ error: "pro_required", message: "This MCP token belongs to an account without active Pro." }, 403, {
+          "www-authenticate": 'Bearer realm="flea-market-finder-mcp", error="insufficient_scope"',
+        });
+      }
+      if (user) {
+        deps.db.query("UPDATE mcp_tokens SET last_used_at = ? WHERE user_id = ?").run(nowIso(), user.id);
+        deps.metrics.increment("fleamarketfinder_mcp_auth_total", "MCP authentications.", { kind: "pro" });
+        principal = { kind: "pro", user };
+      }
+    }
+  }
+  if (!principal) {
     return json(
-      { error: "unauthorized", message: "Provide Authorization: Bearer <MCP_API_KEY>." },
+      { error: "unauthorized", message: "Provide a valid Authorization: Bearer token (operator MCP key or Pro MCP token)." },
       401,
       { "www-authenticate": 'Bearer realm="flea-market-finder-mcp"' },
     );
@@ -162,7 +201,7 @@ export async function handleMcp(req: Request, deps: McpDeps): Promise<Response> 
       { allow: "POST" },
     );
   }
-  const server = buildServer(deps);
+  const server = buildServer(deps, principal);
   const transport = new WebStandardStreamableHTTPServerTransport({
     sessionIdGenerator: undefined,
     enableJsonResponse: true,

@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import * as webpush from "web-push";
 import { createApp, type App } from "../src/app";
+import { placeholderEmail } from "../src/auth";
 import { loadConfig, type AppConfig } from "../src/config";
 import { nowIso, tx } from "../src/db";
 import { sha256Hex } from "../src/util";
@@ -179,9 +180,31 @@ describe("public search, RSS, status, metrics and llms.txt", () => {
     expect(body.center.state).toBe("IN");
     expect(body.count).toBeGreaterThanOrEqual(3);
     expect(body.markets[0].name).toContain("Shipshewana");
+    expect(body.markets[0].source).toBe("openstreetmap");
+    expect(body.markets[0].source_url).toBe("https://www.openstreetmap.org/way/259715236");
+    expect(body.markets.every((m: any) => typeof m.source_url === "string" && m.source_url.length > 0)).toBe(true);
     const distances = body.markets.map((m: any) => m.distance_miles);
     expect([...distances].sort((a, b) => a - b)).toEqual(distances);
     expect(body.rss_url).toBe(`${BASE}/rss?zip=46565&miles=50`);
+  });
+
+  test("every card source is linkable: OSM elements and curated listings", async () => {
+    const curatedSearch = await (await call("/api/markets?zip=99501&miles=25")).json();
+    const anchorage = curatedSearch.markets.find((m: any) => m.name === "Anchorage Market");
+    expect(anchorage.source).toBe("curated");
+    expect(anchorage.source_url).toBe(`${BASE}/sources#curated-anchorage-market`);
+    const osmSearch = await (await call("/api/markets?zip=90210&miles=25")).json();
+    const roseBowl = osmSearch.markets.find((m: any) => m.name === "Rose Bowl Flea Market");
+    expect(roseBowl.source_url).toMatch(/^https:\/\/www\.openstreetmap\.org\/(node|way|relation)\/\d+$/);
+    const sources = await call("/sources");
+    expect(sources.status).toBe(200);
+    expect(sources.headers.get("content-type")).toContain("text/html");
+    const html = await sources.text();
+    expect(html).toContain("OpenStreetMap");
+    expect(html).toContain("Curated flea markets");
+    expect(html).toContain('id="curated-anchorage-market"');
+    expect(html).toContain("Anchorage Market");
+    expect(html).toContain("opendatacommons.org/licenses/odbl");
   });
 
   test("search validates ZIP and radius", async () => {
@@ -201,6 +224,8 @@ describe("public search, RSS, status, metrics and llms.txt", () => {
     expect(xml).toContain("Shipshewana Auction &amp; Flea Market");
     expect(xml).toContain("<guid isPermaLink=\"false\">");
     expect(xml).toContain("<geo:lat>");
+    expect(xml).toContain("Source: OpenStreetMap");
+    expect(xml).toContain("https://www.openstreetmap.org/way/259715236");
     expect((xml.match(/<item>/g) ?? []).length).toBeGreaterThanOrEqual(3);
     expect((await call("/rss?zip=nope")).status).toBe(400);
   });
@@ -238,11 +263,19 @@ describe("public search, RSS, status, metrics and llms.txt", () => {
     const res = await call("/llms.txt");
     expect(res.status).toBe(200);
     const body = await res.text();
-    for (const needle of ["# Flea Market Finder", "/api/markets", "/rss", "/status", "/metrics", "/mcp", "send_event", "passkey", "Pro", "BTCPay", "ADMIN_SIGNUP_CODE", "/llms.txt"]) {
+    for (const needle of ["# Flea Market Finder", "/api/markets", "/rss", "/status", "/metrics", "/mcp", "send_event", "passkey", "Pro", "BTCPay", "/llms.txt", "/sources", "Pro MCP token", "/api/pro/mcp-token", "immediately"]) {
       expect(body).toContain(needle);
     }
     expect(body).not.toContain(config.mcpApiKey);
     expect(body).not.toContain(config.adminSignupCode);
+    expect(body).not.toContain("/admin");
+    expect(body).not.toContain("ADMIN_SIGNUP_CODE");
+  });
+
+  test("main page does not advertise the admin dashboard", async () => {
+    const html = await (await call("/")).text();
+    expect(html).not.toMatch(/\/admin/);
+    expect(html.toLowerCase()).not.toContain("admin dashboard");
   });
 
   test("security headers and origin checks are applied", async () => {
@@ -255,41 +288,61 @@ describe("public search, RSS, status, metrics and llms.txt", () => {
     expect((await blocked.json()).error).toBe("invalid_origin");
   });
 
-  test("admin page redirects anonymous visitors", async () => {
+  test("admin page loads its own private auth panel instead of redirecting to the home page", async () => {
     const res = await call("/admin");
-    expect(res.status).toBe(302);
-    expect(res.headers.get("location")).toBe("/?admin=1");
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toContain("text/html");
+    const html = await res.text();
+    expect(html).toContain("Admin sign-in");
+    expect(html).toContain("setupRequired");
+    expect(html).not.toContain("/?admin=1");
   });
 });
 
 describe("passkey endpoints, sessions and saved searches", () => {
-  test("registration options require a real email and gate admin emails with the setup code", async () => {
-    const ok = await call("/api/auth/register/options", { method: "POST", body: { email: "new-user@example.test", name: "New User" } });
+  test("signup is passkey-only (no email), login is discoverable, and admin setup lives only under /api/admin", async () => {
+    const ok = await call("/api/auth/register/options", { method: "POST", body: { name: "New User" } });
     expect(ok.status).toBe(200);
     const data = await ok.json();
     expect(data.options.rp.id).toBe("localhost");
     expect(data.options.challenge.length).toBeGreaterThan(20);
-    expect(data.options.user.name).toBe("new-user@example.test");
+    expect(data.options.user.name).toBe("New User");
+    expect(data.options.user.displayName).toBe("New User");
     expect(ok.headers.get("set-cookie")).toContain("fmf_wa=");
     expect(ok.headers.get("set-cookie")).toContain("HttpOnly");
 
-    const noCode = await call("/api/auth/register/options", { method: "POST", body: { email: ADMIN_EMAIL, name: "Admin" } });
-    expect(noCode.status).toBe(403);
-    expect((await noCode.json()).error).toBe("admin_code_required");
-    const wrongCode = await call("/api/auth/register/options", { method: "POST", body: { email: ADMIN_EMAIL, name: "Admin", admin_code: "nope" } });
-    expect(wrongCode.status).toBe(403);
-    expect((await wrongCode.json()).error).toBe("invalid_admin_code");
-    const goodCode = await call("/api/auth/register/options", { method: "POST", body: { email: ADMIN_EMAIL, name: "Admin", admin_code: ADMIN_CODE } });
-    expect(goodCode.status).toBe(200);
+    expect((await call("/api/auth/register/options", { method: "POST", body: {} })).status).toBe(400);
+    expect((await call("/api/auth/register/verify", { method: "POST", body: { response: { id: "x" } } })).status).toBe(400);
 
-    const badEmail = await call("/api/auth/register/options", { method: "POST", body: { email: "not-an-email", name: "X" } });
-    expect(badEmail.status).toBe(400);
-
-    const missing = await call("/api/auth/register/verify", { method: "POST", body: { response: { id: "x" } } });
-    expect(missing.status).toBe(400);
-
+    // Discoverable sign-in needs no email and offers no allowCredentials list.
+    const loginDiscoverable = await call("/api/auth/login/options", { method: "POST", body: {} });
+    expect(loginDiscoverable.status).toBe(200);
+    const loginData = await loginDiscoverable.json();
+    expect(loginData.options.challenge.length).toBeGreaterThan(20);
+    expect(loginData.options.allowCredentials ?? []).toEqual([]);
+    expect(loginDiscoverable.headers.get("set-cookie")).toContain("fmf_wa=");
     const loginMissing = await call("/api/auth/login/options", { method: "POST", body: { email: "nobody@example.test" } });
     expect(loginMissing.status).toBe(404);
+
+    // Main signup never creates an admin, even when ADMIN_EMAIL is supplied as extra data.
+    const signupAsAdminEmail = await call("/api/auth/register/options", { method: "POST", body: { email: ADMIN_EMAIL, name: "Sneaky", admin_code: ADMIN_CODE } });
+    expect(signupAsAdminEmail.status).toBe(200);
+    const sneaky = await signupAsAdminEmail.json();
+    expect(sneaky.options.user.name).toBe("Sneaky");
+
+    // First-time admin setup is a separate endpoint under /api/admin.
+    const setupStatus = await (await call("/api/admin/setup-status")).json();
+    expect(setupStatus).toEqual({ setup_required: true, admin_configured: false });
+    const wrongCode = await call("/api/admin/setup/options", { method: "POST", body: { email: ADMIN_EMAIL, name: "Operator", code: "nope" } });
+    expect(wrongCode.status).toBe(403);
+    expect((await wrongCode.json()).error).toBe("invalid_admin_code");
+    const wrongEmail = await call("/api/admin/setup/options", { method: "POST", body: { email: "someone@example.test", name: "Operator", code: ADMIN_CODE } });
+    expect(wrongEmail.status).toBe(403);
+    expect((await wrongEmail.json()).error).toBe("admin_email_not_allowed");
+    const goodSetup = await call("/api/admin/setup/options", { method: "POST", body: { email: ADMIN_EMAIL, name: "Operator", code: ADMIN_CODE } });
+    expect(goodSetup.status).toBe(200);
+    expect((await goodSetup.json()).options.user.name).toBe(ADMIN_EMAIL);
+    expect(goodSetup.headers.get("set-cookie")).toContain("fmf_wa=");
   });
 
   test("protected endpoints reject anonymous callers", async () => {
@@ -398,13 +451,49 @@ describe("web push, Pro email, BTCPay and admin events", () => {
     expect(emailRow?.to_email).toBe("pro@example.test");
   });
 
+  test("a Pro account has no email until it adds one for email alerts", async () => {
+    const noEmail = insertUser("temporary@example.test", "No Email Pro", { proDays: 30 });
+    app.db.query("UPDATE users SET email = ? WHERE id = ?").run(placeholderEmail(noEmail.id), noEmail.id);
+    const me = await (await call("/api/me", { cookie: noEmail.cookie })).json();
+    expect(me.user.email).toBeNull();
+    expect(me.user.pro).toBe(true);
+
+    const refused = await call("/api/searches", { method: "POST", cookie: noEmail.cookie, body: { zip: "46565", miles: 50, email_alerts: true } });
+    expect(refused.status).toBe(400);
+    expect((await refused.json()).error).toBe("email_required");
+
+    const plain = await call("/api/searches", { method: "POST", cookie: noEmail.cookie, body: { zip: "46565", miles: 50 } });
+    expect(plain.status).toBe(201);
+    const searchId = (await plain.json()).search.id;
+    const patchRefused = await call(`/api/searches/${searchId}`, { method: "PATCH", cookie: noEmail.cookie, body: { email_alerts: true } });
+    expect(patchRefused.status).toBe(400);
+    expect((await patchRefused.json()).error).toBe("email_required");
+
+    expect((await call("/api/pro/email", { method: "POST", cookie: noEmail.cookie, body: { email: "nope" } })).status).toBe(400);
+    expect((await call("/api/pro/email", { method: "POST", cookie: noEmail.cookie, body: { email: "pro@example.test" } })).status).toBe(409);
+    const saved = await call("/api/pro/email", { method: "POST", cookie: noEmail.cookie, body: { email: "alerts-pro@example.test" } });
+    expect(saved.status).toBe(200);
+    expect((await saved.json()).user.email).toBe("alerts-pro@example.test");
+
+    const patched = await call(`/api/searches/${searchId}`, { method: "PATCH", cookie: noEmail.cookie, body: { email_alerts: true } });
+    expect(patched.status).toBe(200);
+    expect((await patched.json()).search.email_alerts).toBe(true);
+    const testEmail = await call(`/api/searches/${searchId}/test-email`, { method: "POST", cookie: noEmail.cookie });
+    expect(testEmail.status).toBe(200);
+    const lastMail = app.db.query<{ to_email: string }, []>("SELECT to_email FROM email_log ORDER BY id DESC LIMIT 1").get()!;
+    expect(lastMail.to_email).toBe("alerts-pro@example.test");
+
+    const free = await call("/api/pro/email", { method: "POST", cookie: freeUserCookie(), body: { email: "free-alert@example.test" } });
+    expect(free.status).toBe(403);
+  });
+
   test("repeat subscription upserts instead of duplicating", async () => {
     const again = await call("/api/push/subscribe", { method: "POST", cookie: proUser.cookie, body: { subscription: pushSub } });
     expect(again.status).toBe(201);
     expect((await again.json()).subscriptions).toBe(1);
   });
 
-  test("BTCPay checkout uses a stub Greenfield API and Pro activates only when Settled, idempotently", async () => {
+  test("BTCPay Pro activates immediately on Processing, revokes on bounce, and never double-credits on Settled", async () => {
     const before = (await (await call("/api/me", { cookie: proUser.cookie })).json()).user.pro_until;
     const checkout = await call("/api/pro/checkout", { method: "POST", cookie: proUser.cookie, body: { plan: "pro_yearly" } });
     expect(checkout.status).toBe(201);
@@ -418,20 +507,39 @@ describe("web push, Pro email, BTCPay and admin events", () => {
     expect(pending.status).toBe(200);
     expect((await pending.json()).order.credited).toBe(false);
 
-    stubInvoices.get(payment.invoice_id)!.status = "Settled";
-    const settled = await call(`/api/pro/status?order=${order.order_id}`, { cookie: proUser.cookie });
-    const settledBody = await settled.json();
-    expect(settledBody.order.credited).toBe(true);
-    expect(settledBody.order.status).toBe("Settled");
-    expect(settledBody.user.pro).toBe(true);
-    const extended = new Date(settledBody.user.pro_until).getTime() - new Date(before).getTime();
+    // Payment seen in mempool (0-conf): Pro is granted immediately.
+    stubInvoices.get(payment.invoice_id)!.status = "Processing";
+    const processing = await (await call(`/api/pro/status?order=${order.order_id}`, { cookie: proUser.cookie })).json();
+    expect(processing.order.credited).toBe(true);
+    expect(processing.order.status).toBe("Processing");
+    expect(processing.user.pro).toBe(true);
+    const extended = new Date(processing.user.pro_until).getTime() - new Date(before).getTime();
     expect(extended).toBeGreaterThan(364 * 86400_000);
     expect(extended).toBeLessThan(366 * 86400_000);
 
-    const repeat = await (await call(`/api/pro/status?order=${order.order_id}`, { cookie: proUser.cookie })).json();
-    expect(repeat.user.pro_until).toBe(settledBody.user.pro_until);
+    // The payment bounces: the granted days are removed again.
+    stubInvoices.get(payment.invoice_id)!.status = "Invalid";
+    const bounced = await (await call(`/api/pro/status?order=${order.order_id}`, { cookie: proUser.cookie })).json();
+    expect(bounced.order.credited).toBe(false);
+    expect(bounced.order.revoked_at).toBeTruthy();
+    expect(bounced.order.status).toBe("Invalid");
+    expect(Math.abs(new Date(bounced.user.pro_until).getTime() - new Date(before).getTime())).toBeLessThan(2000);
+    const bouncedAgain = await (await call(`/api/pro/status?order=${order.order_id}`, { cookie: proUser.cookie })).json();
+    expect(bouncedAgain.user.pro_until).toBe(bounced.user.pro_until);
+
+    // Second order: Processing grants once, Settled does not grant again.
+    const checkout2 = await (await call("/api/pro/checkout", { method: "POST", cookie: proUser.cookie, body: { plan: "pro_yearly" } })).json();
+    const invoiceId2 = app.db.query<{ invoice_id: string }, [string]>("SELECT invoice_id FROM payments WHERE order_id = ?").get(checkout2.order_id)!.invoice_id;
+    stubInvoices.get(invoiceId2)!.status = "Processing";
+    const granted = await (await call(`/api/pro/status?order=${checkout2.order_id}`, { cookie: proUser.cookie })).json();
+    expect(granted.order.credited).toBe(true);
+    stubInvoices.get(invoiceId2)!.status = "Settled";
+    const settled = await (await call(`/api/pro/status?order=${checkout2.order_id}`, { cookie: proUser.cookie })).json();
+    expect(settled.order.status).toBe("Settled");
+    expect(settled.order.credited).toBe(true);
+    expect(settled.user.pro_until).toBe(granted.user.pro_until);
     const orders = await (await call("/api/pro/orders", { cookie: proUser.cookie })).json();
-    expect(orders.orders.some((o: any) => o.order_id === order.order_id && o.credited)).toBe(true);
+    expect(orders.orders.some((o: any) => o.order_id === checkout2.order_id && o.credited)).toBe(true);
   });
 
   test("BTCPay webhook verifies HMAC signatures and credits the order", async () => {
@@ -450,6 +558,19 @@ describe("web push, Pro email, BTCPay and admin events", () => {
     const row = app.db.query<{ credited_at: string | null; status: string }, [string]>("SELECT credited_at, status FROM payments WHERE order_id = ?").get(order.order_id)!;
     expect(row.credited_at).toBeTruthy();
     expect(row.status).toBe("Settled");
+
+    // Bounce webhook: an already-credited invoice becomes Invalid and Pro is cancelled.
+    stubInvoices.get(payment.invoice_id)!.status = "Invalid";
+    const rawInvalid = JSON.stringify({ type: "InvoiceInvalid", invoiceId: payment.invoice_id, storeId: "teststore" });
+    const sigInvalid = createHmac("sha256", "whsec_test").update(rawInvalid).digest("hex");
+    const invalidRes = await app.fetch(new Request(`${BASE}/api/btcpay/webhook`, { method: "POST", headers: { "content-type": "application/json", "btcpay-sig": `sha256=${sigInvalid}` }, body: rawInvalid }));
+    expect(invalidRes.status).toBe(200);
+    expect((await invalidRes.json()).processed).toBe(true);
+    const revoked = app.db.query<{ credited_at: string | null; revoked_at: string | null; status: string }, [string]>("SELECT credited_at, revoked_at, status FROM payments WHERE order_id = ?").get(order.order_id)!;
+    expect(revoked.status).toBe("Invalid");
+    expect(revoked.revoked_at).toBeTruthy();
+    const userRow = app.db.query<{ pro_until: string | null }, []>("SELECT pro_until FROM users WHERE email = 'free@example.test'").get()!;
+    expect(userRow.pro_until).toBeNull();
   });
 
   test("admin overview is forbidden for normal users and allowed for admins", async () => {
@@ -478,6 +599,15 @@ describe("market backend sync, events and MCP", () => {
   beforeAll(() => {
     const row = app.db.query<{ id: string }, [string]>("SELECT id FROM users WHERE email = ?").get(ADMIN_EMAIL)!;
     adminCookie = cookieFor(row.id);
+  });
+
+  test("admin setup is closed once an admin already exists; status endpoint reports it", async () => {
+    const status = await (await call("/api/admin/setup-status")).json();
+    expect(status.setup_required).toBe(false);
+    expect(status.admin_configured).toBe(true);
+    const again = await call("/api/admin/setup/options", { method: "POST", body: { email: ADMIN_EMAIL, name: "Second Admin", code: ADMIN_CODE } });
+    expect(again.status).toBe(409);
+    expect((await again.json()).error).toBe("admin_exists");
   });
 
   test("admin sync pulls new OSM markets, stores them and emits notifications", async () => {
@@ -613,5 +743,100 @@ describe("market backend sync, events and MCP", () => {
     })).json();
     const recent = JSON.parse(events.result.content[0].text);
     expect(recent.events.some((e: any) => e.title === "MCP says hi" && e.source === "mcp")).toBe(true);
+  });
+});
+
+describe("Pro MCP access and self-scoped events", () => {
+  let proUser: ReturnType<typeof insertUser>;
+  let token = "";
+  let pushSub: Awaited<ReturnType<typeof newPushKeys>>;
+
+  beforeAll(async () => {
+    proUser = insertUser("mcp-pro@example.test", "MCP Pro", { proDays: 30 });
+    pushSub = await newPushKeys();
+    await call("/api/push/subscribe", { method: "POST", cookie: proUser.cookie, body: { subscription: pushSub } });
+    await call("/api/searches", { method: "POST", cookie: proUser.cookie, body: { label: "MCP watch", zip: "46565", miles: 50, email_alerts: true } });
+  });
+
+  test("free accounts cannot generate an MCP token", async () => {
+    const res = await call("/api/pro/mcp-token", { method: "POST", cookie: freeUserCookie() });
+    expect(res.status).toBe(403);
+    expect((await res.json()).error).toBe("pro_required");
+  });
+
+  test("Pro accounts get a one-time MCP token; /api/me only exposes a hint", async () => {
+    const res = await call("/api/pro/mcp-token", { method: "POST", cookie: proUser.cookie });
+    expect(res.status).toBe(201);
+    const body = await res.json();
+    token = body.token;
+    expect(token.startsWith("fmf_pro_")).toBe(true);
+    expect(body.hint).toContain("…");
+    expect(body.endpoint).toBe(`${BASE}/mcp`);
+    expect(body.notice).toContain("Copy this token now");
+    const me = await call("/api/me", { cookie: proUser.cookie });
+    const meText = await me.text();
+    expect(meText).not.toContain(token);
+    const meBody = JSON.parse(meText);
+    expect(meBody.mcp.available).toBe(true);
+    expect(meBody.mcp.endpoint).toBe(`${BASE}/mcp`);
+    expect(meBody.mcp.token.hint).toBe(body.hint);
+    const stored = app.db.query<{ token_hash: string }, [string]>("SELECT token_hash FROM mcp_tokens WHERE user_id = ?").get(proUser.id)!;
+    expect(stored.token_hash).toBe(sha256Hex(token));
+  });
+
+  test("Pro token authenticates MCP and send_event notifies only the token owner", async () => {
+    const headers = { authorization: `Bearer ${token}`, accept: "application/json, text/event-stream" };
+    const init = await call("/mcp", {
+      method: "POST",
+      headers,
+      body: { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "pro-agent", version: "1.0" } } },
+    });
+    expect(init.status).toBe(200);
+    const list = await (await call("/mcp", { method: "POST", headers, body: { jsonrpc: "2.0", id: 2, method: "tools/list", params: {} } })).json();
+    const sendTool = list.result.tools.find((t: any) => t.name === "send_event");
+    expect(sendTool.description).toContain("your own");
+    const before = pushRequests;
+    const sent = await (await call("/mcp", {
+      method: "POST",
+      headers,
+      body: { jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "send_event", arguments: { title: "Pro agent ping", body: "Only MCP Pro should receive this.", url: "/#account" } } },
+    })).json();
+    const result = JSON.parse(sent.result.content[0].text);
+    expect(result.ok).toBe(true);
+    expect(result.self_only).toBe(true);
+    expect(result.push_sent).toBe(1);
+    expect(result.email_sent).toBe(1);
+    expect(pushRequests).toBe(before + 1);
+    const event = app.db.query<{ source: string; type: string; target_zip: string | null }, [string]>("SELECT source, type, target_zip FROM events WHERE id = ?").get(result.id)!;
+    expect(event.source).toBe("mcp_pro");
+    expect(event.type).toBe("pro_mcp_event");
+    expect(event.target_zip).toBeNull();
+    const deliveryUsers = app.db.query<{ user_id: string; channel: string }, [string]>("SELECT DISTINCT user_id, channel FROM notification_deliveries WHERE event_id = ?").all(result.id);
+    expect(deliveryUsers.length).toBeGreaterThanOrEqual(2);
+    expect(deliveryUsers.every((d) => d.user_id === proUser.id)).toBe(true);
+    const read = await (await call("/mcp", { method: "POST", headers, body: { jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "list_recent_events", arguments: { limit: 5 } } } })).json();
+    expect(JSON.parse(read.result.content[0].text).events.some((e: any) => e.id === result.id)).toBe(true);
+  });
+
+  test("rotating the MCP token invalidates the old token", async () => {
+    const rotated = await (await call("/api/pro/mcp-token", { method: "POST", cookie: proUser.cookie })).json();
+    expect(rotated.token).not.toBe(token);
+    const oldHeaders = { authorization: `Bearer ${token}`, accept: "application/json, text/event-stream" };
+    const oldRes = await call("/mcp", { method: "POST", headers: oldHeaders, body: { jsonrpc: "2.0", id: 1, method: "tools/list", params: {} } });
+    expect(oldRes.status).toBe(401);
+    token = rotated.token;
+    const newHeaders = { authorization: `Bearer ${token}`, accept: "application/json, text/event-stream" };
+    const newRes = await call("/mcp", { method: "POST", headers: newHeaders, body: { jsonrpc: "2.0", id: 2, method: "tools/list", params: {} } });
+    expect(newRes.status).toBe(200);
+  });
+
+  test("a Pro MCP token stops working when Pro expires or is revoked", async () => {
+    app.db.query("UPDATE users SET pro_until = NULL WHERE id = ?").run(proUser.id);
+    const headers = { authorization: `Bearer ${token}`, accept: "application/json, text/event-stream" };
+    const res = await call("/mcp", { method: "POST", headers, body: { jsonrpc: "2.0", id: 1, method: "tools/list", params: {} } });
+    expect(res.status).toBe(403);
+    expect((await res.json()).error).toBe("pro_required");
+    const tokenRes = await call("/api/pro/mcp-token", { method: "POST", cookie: proUser.cookie });
+    expect(tokenRes.status).toBe(403);
   });
 });

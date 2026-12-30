@@ -6,7 +6,7 @@ import { pushConfigured, smtpConfigured } from "./config";
 import type { Db } from "./db";
 import { nowIso } from "./db";
 import type { AuthService, UserRow } from "./auth";
-import { isPro } from "./auth";
+import { contactEmail, isPro } from "./auth";
 import type { Metrics } from "./metrics";
 import type { MarketWithDistance } from "./markets";
 import { escapeHtml, formatDateShort, lookupZip, haversineMiles, HttpError } from "./util";
@@ -269,7 +269,7 @@ You are receiving this because you enabled email alerts on your Flea Market Find
       const push = await this.sendPushToUser(user.id, { title, body, url, tag: eventId }, eventId);
       pushSent += push.sent;
       pushFailed += push.failed;
-      const wantsEmail = isPro(user) && userSearches.some((s) => s.email_alerts === 1 && inArea(s));
+      const wantsEmail = isPro(user) && Boolean(contactEmail(user)) && userSearches.some((s) => s.email_alerts === 1 && inArea(s));
       if (wantsEmail) {
         const html = this.emailHtml(title, body.split("\n")[0], paragraphs, `${this.config.baseUrl}${url}`, "Open Flea Market Finder");
         const ok = await this.sendEmailToUser(user, title, html, `${title}\n\n${body}\n\n${this.config.baseUrl}${url}`, eventId);
@@ -323,7 +323,7 @@ You are receiving this because you enabled email alerts on your Flea Market Find
       pushSent += push.sent;
       pushFailed += push.failed;
 
-      if (search.email_alerts === 1 && isPro(user)) {
+      if (search.email_alerts === 1 && isPro(user) && contactEmail(user)) {
         const rowsHtml = markets
           .map(
             (entry) =>
@@ -358,6 +358,57 @@ You are receiving this because you enabled email alerts on your Flea Market Find
     return { id: eventId, push_sent: pushSent, push_failed: pushFailed, email_sent: emailSent, email_failed: emailFailed };
   }
 
+  /**
+   * Pro MCP token event: delivers only to the token owner's own channels, never broadcasts
+   * to other subscribers. Broadcast sending remains reserved for the operator MCP key.
+   */
+  async dispatchSelfEvent(
+    user: UserRow,
+    input: { title: string; body: string; url?: string },
+  ) {
+    const title = input.title.trim().slice(0, 140);
+    const body = input.body.trim().slice(0, 1200);
+    if (!title || !body) throw new HttpError(400, "invalid_event", "An event needs a title and a message.");
+    const url = this.safeUrl(input.url || "/");
+    const eventId = crypto.randomUUID();
+    const now = nowIso();
+    this.db
+      .query("INSERT INTO events (id, type, title, body, url, source, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)")
+      .run(eventId, "pro_mcp_event", title, body, url, "mcp_pro", now);
+    const push = await this.sendPushToUser(user.id, { title, body, url, tag: eventId }, eventId);
+    let emailSent = 0;
+    let emailFailed = 0;
+    const wantsEmail =
+      isPro(user) &&
+      Boolean(contactEmail(user)) &&
+      this.db
+        .query<{ n: number }, [string]>("SELECT COUNT(*) AS n FROM saved_searches WHERE user_id = ? AND email_alerts = 1")
+        .get(user.id)!.n > 0;
+    if (wantsEmail) {
+      const paragraphs = body
+        .split(/\n{2,}/)
+        .map((p) => `<p style="margin:0 0 14px;font-size:16px;line-height:1.55;font-family:system-ui,sans-serif">${escapeHtml(p).replace(/\n/g, "<br>")}</p>`)
+        .join("");
+      const html = this.emailHtml(title, body.split("\n")[0], paragraphs, `${this.config.baseUrl}${url}`, "Open Flea Market Finder");
+      const ok = await this.sendEmailToUser(user, title, html, `${title}\n\n${body}\n\n${this.config.baseUrl}${url}`, eventId);
+      if (ok) emailSent += 1;
+      else emailFailed += 1;
+    }
+    this.db
+      .query("UPDATE events SET push_sent = ?, push_failed = ?, email_sent = ?, email_failed = ? WHERE id = ?")
+      .run(push.sent, push.failed, emailSent, emailFailed, eventId);
+    return {
+      ok: true,
+      id: eventId,
+      self_only: true,
+      push_sent: push.sent,
+      push_failed: push.failed,
+      email_sent: emailSent,
+      email_failed: emailFailed,
+      created_at: now,
+    };
+  }
+
   async sendTestPush(userId: string) {
     if (!this.pushService.configured) throw new HttpError(503, "push_not_configured", this.pushService.disabledReason);
     return this.sendPushToUser(userId, {
@@ -370,6 +421,7 @@ You are receiving this because you enabled email alerts on your Flea Market Find
 
   async sendTestEmail(user: UserRow, search: SearchRow) {
     if (!isPro(user)) throw new HttpError(403, "pro_required", "Email alerts are a Pro feature.");
+    if (!contactEmail(user)) throw new HttpError(400, "email_required", "Add an email address for Pro alerts first.");
     if (!this.emailService.configured) throw new HttpError(503, "email_not_configured", "Email delivery is not configured yet.");
     const subject = `Flea Market Finder email test — ${search.label || search.zip}`;
     const html = this.emailHtml(

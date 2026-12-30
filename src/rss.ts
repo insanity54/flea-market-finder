@@ -1,4 +1,4 @@
-import type { MarketWithDistance } from "./markets";
+import { sourceUrlFor, type MarketWithDistance } from "./markets";
 import type { ZipPlace } from "./util";
 import { escapeHtml, escapeXml, xmlDate } from "./util";
 
@@ -29,6 +29,9 @@ export function renderRss(options: {
         market.schedule ? `<p>Hours: ${escapeHtml(market.schedule)}</p>` : "",
         market.description ? `<p>${escapeHtml(market.description)}</p>` : "",
         `<p><a href="${escapeHtml(link)}">View listing</a></p>`,
+        market.source === "openstreetmap"
+          ? `<p><a href="${escapeHtml(sourceUrlFor(market, origin))}">Source: OpenStreetMap</a></p>`
+          : `<p><a href="${escapeHtml(sourceUrlFor(market, origin))}">Source: curated listing</a></p>`,
       ].join("");
       const published = new Date(market.updated_at || market.created_at || now.toISOString());
       const categories = [

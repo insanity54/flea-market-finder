@@ -187,8 +187,8 @@ Markets indexed: ${status.markets} across ${status.states} states + DC
 - Generate an RSS 2.0 feed for any ZIP + radius search, or a private token feed for a saved search.
 - Publish a human-readable HTML status page and machine-readable health JSON.
 - Send Web Push notifications to signed-up passkey users when new markets match their saved searches.
-- Offer a paid Pro plan ($${escapeHtml(proPrice)}/year, Bitcoin via BTCPay Server at https://btcpayserver.grimtech.net) with up to 10 saved searches and optional email alerts.
-- Run a stateless MCP (Model Context Protocol) server for agent access and event sending.
+- Offer a paid Pro plan ($${escapeHtml(proPrice)}/year, Bitcoin via BTCPay Server at https://btcpayserver.grimtech.net) with up to 10 saved searches, optional email alerts, and personal access to the MCP server and its events.
+- Run a stateless MCP (Model Context Protocol) server for agent access and event sending; Pro members get a personal MCP token.
 - Provide Prometheus metrics at /metrics.
 
 ## Pages
@@ -197,7 +197,7 @@ Markets indexed: ${status.markets} across ${status.states} states + DC
 - [Status](${base}/status): simple HTML status page with component health, sync state and latest event.
 - [Metrics](${base}/metrics): Prometheus metrics; send Accept: text/html for the human table, or scrape the default text exposition.
 - [llms.txt](${base}/llms.txt): this file.
-- [Admin](${base}/admin): passkey-protected admin dashboard (not available to anonymous users).
+- [Data sources](${base}/sources): provenance for every listing — OpenStreetMap elements and the curated market entries.
 - [RSS example](${base}/rss?zip=90210&miles=25): RSS 2.0 for Beverly Hills, CA and 25 miles around it.
 - [Health JSON](${base}/healthz): liveness and component configuration flags.
 
@@ -207,7 +207,8 @@ All API responses are JSON. No API key is needed for read-only market search.
 
 - GET /api/markets?zip=90210&miles=25&limit=50
   Returns center (ZIP, city, state, lat/lon), count, markets sorted nearest first, and an rss_url.
-  Each market: id, name, address, city, state, zip, lat, lon, distance_miles, schedule, website, phone, description, indoor, source, source_id.
+  Each market: id, name, address, city, state, zip, lat, lon, distance_miles, schedule, website, phone, description, indoor, source, source_id, source_url.
+  source_url links to the exact OpenStreetMap node/way/relation for OSM listings, or to the matching entry on /sources for curated listings.
   Errors: 400 invalid_zip / invalid_miles, 404 zip_not_found.
 - GET /api/status: JSON snapshot used by the status page.
 - GET /rss?zip=90210&miles=25: RSS 2.0 feed (XML, not JSON).
@@ -217,7 +218,7 @@ All API responses are JSON. No API key is needed for read-only market search.
 
 Accounts are passwordless and use WebAuthn passkeys (discoverable credentials supported). No passwords are stored. Passkey endpoints are browser-oriented; the site's JavaScript calls them with the @simplewebauthn/browser package.
 
-- POST /api/auth/register/options {email, name, admin_code?} → PublicKeyCredentialCreationOptions; sets a short-lived HttpOnly challenge cookie.
+- POST /api/auth/register/options {email, name} → PublicKeyCredentialCreationOptions; sets a short-lived HttpOnly challenge cookie.
 - POST /api/auth/register/verify {response} → creates the account and a session cookie.
 - POST /api/auth/login/options {email} → PublicKeyCredentialRequestOptions.
 - POST /api/auth/login/verify {response} → session cookie.
@@ -225,28 +226,35 @@ Accounts are passwordless and use WebAuthn passkeys (discoverable credentials su
 - Saved searches (session required): GET/POST /api/searches, PATCH/DELETE /api/searches/{id}.
 - Web Push (session required): GET /api/push/key, POST /api/push/subscribe, POST /api/push/unsubscribe, POST /api/push/test.
 - Sessions are HttpOnly, SameSite=Lax cookies valid for 30 days.
-- Operator accounts: emails listed in ADMIN_EMAILS must also supply the private ADMIN_SIGNUP_CODE when registering. It is never published here. The /admin dashboard requires an admin passkey session.
+- No email is collected at signup. Signup asks only for a display name and creates a discoverable passkey. An email is stored only when an active Pro member adds one to turn on Pro email alerts. We never send marketing e-mail.
 
 ## Pro plan
 
 - Price: $${escapeHtml(proPrice)} USD per year, paid in Bitcoin through btcpayserver.grimtech.net.
-- Includes: up to 10 saved searches and optional email alerts per saved search. Free accounts get 2 saved searches and Web Push.
+- Includes: up to 10 saved searches, optional email alerts per saved search, and MCP server access with its events (personal Pro MCP token). Free accounts get 2 saved searches and Web Push.
 - POST /api/pro/checkout (session) creates a BTCPay invoice and returns {order_id, checkout_link}. Open checkout_link to pay.
-- GET /api/pro/status?order={order_id} (session) refreshes and returns payment state. Pro activates only when BTCPay reports Settled.
+- GET /api/pro/status?order={order_id} (session) refreshes and returns payment state.
+- Instant activation: Pro is granted immediately when BTCPay reports a payment as Processing (seen on-chain, zero confirmations) or Settled. No confirmation wait.
+- Bounce protection: if an activated invoice later becomes Invalid (or Expired after credit), the granted Pro days are removed automatically.
 - GET /api/pro/orders (session) lists your orders.
-- POST /api/btcpay/webhook receives BTCPay InvoiceSettled events (HMAC-SHA256 verified when configured).
-- Email alerts are optional per saved search and require an active Pro account and a saved search with email_alerts=true.
+- POST /api/pro/mcp-token (session, active Pro required) generates or rotates your personal MCP token. The plaintext token is shown once; only its hash is stored. Rotating invalidates the previous token immediately.
+- POST /api/btcpay/webhook receives BTCPay events (HMAC-SHA256 verified when configured).
+- Pro alert email (optional, Pro only): POST /api/pro/email {email} stores the address used for email alerts. It is requested only when a Pro member wants email alerts and can be changed later. We never send marketing e-mail.
+- Email alerts are optional per saved search and require an active Pro account, a saved Pro alert email, and a saved search with email_alerts=true.
 
-## MCP server (event sending)
+## MCP server and events
 
 - Endpoint: ${base}/mcp (Streamable HTTP, stateless, JSON responses).
-- Authentication: Authorization: Bearer <MCP_API_KEY>. Ask the operator for the key; it is never published here.
+- Authentication: Authorization: Bearer <token>. Two kinds of bearer token are accepted:
+  - Pro members: a personal token from POST /api/pro/mcp-token (shown once in the account area). Pro tokens work only while the account has active Pro.
+  - Operator: the private MCP_API_KEY, never published here.
+- Pro tokens can use every tool: find_flea_markets, get_status, list_recent_events, and send_event. send_event with a Pro token delivers only to the token owner's own notifications (their Web Push devices, plus email if they enabled email alerts on a saved search); it never broadcasts to other subscribers. Broadcast/targeted send_event is reserved for the operator key.
 - Protocol: MCP JSON-RPC 2.0. Send Accept: application/json, text/event-stream.
 - Tools:
-  - find_flea_markets {zip, miles?, limit?} → nearest flea markets plus RSS URL.
+  - find_flea_markets {zip, miles?, limit?} → nearest flea markets plus RSS URL and source_url links.
   - get_status {} → current service snapshot.
   - list_recent_events {limit?} → latest notification events.
-  - send_event {title, body, url?, target_zip?, target_miles?} → queues a notification event; sends Web Push to matching subscribers and email to matching Pro subscribers with alerts enabled.
+  - send_event {title, body, url?, target_zip?, target_miles?} → Pro token: notifies only your own channels. Operator key: broadcasts or targets a ZIP + mile radius, sending Web Push to matching subscribers and email to matching Pro subscribers with alerts enabled.
 - Example initialize request:
   curl -sS ${base}/mcp -H "Authorization: Bearer $MCP_API_KEY" -H "Content-Type: application/json" -H "Accept: application/json, text/event-stream" -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"example","version":"1.0"}}}'
 - The backend also emits events automatically when its OpenStreetMap sync inserts new flea markets that fall inside saved searches.
@@ -254,6 +262,7 @@ Accounts are passwordless and use WebAuthn passkeys (discoverable credentials su
 ## Data sources and attribution
 
 - Flea market listings come from a bundled OpenStreetMap snapshot (© OpenStreetMap contributors, ODbL 1.0) plus curated entries.
+- Every listing has a source_url. OSM listings link to the exact openstreetmap.org node/way/relation; curated listings link to their entry at ${base}/sources with its provenance note.
 - The backend refreshes listings from the Overpass API and stores them in SQLite. Always confirm hours and dates with the market before traveling.
 - ZIP centroids come from the public zipcodes dataset (GeoNames / Creative Commons Attribution 4.0).
 
@@ -270,12 +279,109 @@ Questions, corrections or takedown requests: contact@grimtech.net
 }
 
 export function renderRobotsTxt(baseUrl: string): string {
-  return ["User-agent: *", "Allow: /", "Disallow: /admin", "Disallow: /api/", `Sitemap: ${baseUrl}/sitemap.xml`, ""].join("\n");
+  return ["User-agent: *", "Allow: /", "Disallow: /api/", `Sitemap: ${baseUrl}/sitemap.xml`, ""].join("\n");
 }
 
 export function renderSitemapXml(baseUrl: string): string {
-  const urls = ["/", "/status", "/llms.txt", "/rss?zip=90210&miles=25"];
+  const urls = ["/", "/status", "/sources", "/llms.txt", "/rss?zip=90210&miles=25"];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
     .map((path) => `  <url><loc>${escapeHtml(baseUrl)}${escapeHtml(path)}</loc></url>`)
     .join("\n")}\n</urlset>\n`;
+}
+
+export function renderSourcesPage(
+  meta: { baseUrl: string; version: string },
+  curated: Array<{
+    id: string;
+    name: string;
+    address: string;
+    city: string;
+    state: string;
+    zip: string;
+    schedule: string;
+    website: string;
+    description: string;
+  }>,
+): string {
+  const curatedRows = curated
+    .map(
+      (market) => `
+      <article id="${escapeHtml(market.id)}" class="source-entry">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+          <div>
+            <h3 class="h5 mb-1">${escapeHtml(market.name)}</h3>
+            <div class="small text-secondary">${escapeHtml([market.address, market.city, `${market.state} ${market.zip}`].filter(Boolean).join(", "))}</div>
+          </div>
+          <span class="badge badge-soft">Curated listing</span>
+        </div>
+        <p class="small mb-2 mt-2">${escapeHtml(market.description)}</p>
+        <div class="small text-secondary d-flex flex-wrap gap-3">
+          ${market.schedule ? `<span><strong>Typically open:</strong> ${escapeHtml(market.schedule)}</span>` : ""}
+          ${market.website ? `<a href="${escapeHtml(market.website)}" target="_blank" rel="noopener nofollow">Market website ↗</a>` : ""}
+        </div>
+        <p class="source-note small mb-0 mt-2">Source: hand-curated by Flea Market Finder from public market information and the organizer's website. Hours and dates change seasonally — confirm with the market before traveling.</p>
+      </article>`,
+    )
+    .join("");
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data sources · Flea Market Finder</title>
+<meta name="description" content="Where Flea Market Finder listings come from: OpenStreetMap and the hand-curated market list.">
+<link rel="stylesheet" href="/vendor/bootstrap.min.css">
+<style>
+body{background:#f7f1e3;color:#1f2a24;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif}
+a{color:#2f6b63}
+.panel{background:#fffdf7;border:1px solid #e2d7c3;border-radius:16px;box-shadow:0 12px 30px rgba(31,42,36,.06)}
+.source-entry{padding:1.1rem 0;border-top:1px solid #e8decd;scroll-margin-top:1rem}
+.source-entry:first-of-type{border-top:0}
+.source-entry:target{background:#fff6df;border-radius:10px;padding-left:.8rem;padding-right:.8rem}
+.source-note{color:#5d6a61;background:#f3ead8;border-radius:8px;padding:.5rem .7rem}
+</style>
+</head>
+<body>
+<main class="container py-5" style="max-width:920px">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <a href="/" class="text-decoration-none fw-bold text-dark">← Flea Market Finder</a>
+    <span class="small text-secondary">Data sources · v${escapeHtml(meta.version)}</span>
+  </div>
+  <div class="panel p-4 p-md-5 mb-4">
+    <div class="text-uppercase small fw-bold text-secondary" style="letter-spacing:.12em">Attribution & provenance</div>
+    <h1 class="h2 mt-2">Where the listings come from</h1>
+    <p class="text-secondary mb-0">Every flea market card has a <strong>Source</strong> link. OpenStreetMap listings link to the exact OSM node, way or relation; curated listings point to their entry on this page.</p>
+  </div>
+
+  <section class="panel p-4 p-md-5 mb-4" id="openstreetmap">
+    <h2 class="h4">OpenStreetMap</h2>
+    <p>Most listings come from the <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap</a> community, queried through the Overpass API for flea markets, swap meets and second-hand marketplaces across the United States. Data is © OpenStreetMap contributors and available under the <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">Open Database License (ODbL) 1.0</a>.</p>
+    <p class="mb-0">A card marked “Source: OpenStreetMap” opens the exact underlying element, for example <a href="https://www.openstreetmap.org/way/259715236" target="_blank" rel="noopener">way 259715236 (Shipshewana Auction &amp; Flea Market)</a>. Our backend periodically refreshes these records from the live Overpass API; see the <a href="/status">status page</a> for the last sync.</p>
+  </section>
+
+  <section class="panel p-4 p-md-5 mb-4" id="curated">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+      <h2 class="h4 mb-0">Curated flea markets</h2>
+      <span class="badge badge-soft">${curated.length} listings</span>
+    </div>
+    <p class="text-secondary">These well-known markets were added by hand where OpenStreetMap tagging was missing or incomplete. Each card marked “Source: curated listing” opens the matching entry below.</p>
+    <div class="mt-3">${curatedRows}</div>
+  </section>
+
+  <section class="panel p-4 p-md-5" id="zip-data">
+    <h2 class="h4">ZIP code centroids</h2>
+    <p class="mb-0">US ZIP code coordinates, cities and states come from the public <code>zipcodes</code> dataset derived from <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> data, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Distances are straight-line great-circle miles from the ZIP centroid; always confirm market hours and addresses directly with the organizer.</p>
+  </section>
+
+  <div class="d-flex flex-wrap gap-3 small mt-4">
+    <a href="/">Search flea markets</a>
+    <a href="/status">Status</a>
+    <a href="/llms.txt">llms.txt</a>
+    <a href="/metrics">Metrics</a>
+  </div>
+</main>
+</body>
+</html>`;
 }

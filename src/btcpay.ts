@@ -17,6 +17,7 @@ export type PaymentRow = {
   status: string;
   checkout_link: string;
   credited_at: string | null;
+  revoked_at: string | null;
   pro_days: number;
   created_at: string;
   updated_at: string;
@@ -42,8 +43,9 @@ export function publicOrder(row: PaymentRow) {
     currency: row.currency,
     status: row.status,
     checkout_link: row.checkout_link,
-    credited: Boolean(row.credited_at),
+    credited: Boolean(row.credited_at && !row.revoked_at),
     credited_at: row.credited_at,
+    revoked_at: row.revoked_at,
     created_at: row.created_at,
     updated_at: row.updated_at,
   };
@@ -144,20 +146,45 @@ export class BtcPayService {
     return this.db.query<PaymentRow, [string]>("SELECT * FROM payments WHERE invoice_id = ?").get(invoiceId) ?? null;
   }
 
-  private creditOrder(orderId: string): void {
+  /**
+   * Instant activation policy: grant Pro as soon as BTCPay reports a payment
+   * (Processing = seen on-chain/0-conf, or Settled). No confirmation wait.
+   * Cancel that grant if the invoice later bounces (Invalid/Expired after credit).
+   */
+  private applyInvoiceStatus(orderId: string, status: string): void {
     const now = nowIso();
+    const paid = status === "Processing" || status === "Settled";
+    const bounced = status === "Invalid" || status === "Expired";
     tx(this.db, () => {
       const payment = this.orderById(orderId);
-      if (!payment || payment.credited_at) return;
+      if (!payment) return;
       const user = this.auth.getUserById(payment.user_id);
       if (!user) return;
       const currentMs = user.pro_until ? new Date(user.pro_until).getTime() : 0;
-      const base = Math.max(Date.now(), Number.isFinite(currentMs) ? currentMs : 0);
-      const proUntil = new Date(base + payment.pro_days * 86400 * 1000).toISOString();
-      this.db.query("UPDATE payments SET credited_at = ?, status = 'Settled', updated_at = ? WHERE order_id = ?").run(now, now, orderId);
-      this.db.query("UPDATE users SET pro_until = ?, updated_at = ? WHERE id = ?").run(proUntil, now, user.id);
-      setSetting(this.db, "last_pro_activation_at", now);
-      this.metrics.increment("fleamarketfinder_pro_activated_total", "Pro subscriptions activated from settled BTCPay invoices.");
+      if (paid) {
+        if (payment.credited_at && !payment.revoked_at) return; // already active; idempotent
+        const base = Math.max(Date.now(), Number.isFinite(currentMs) ? currentMs : 0);
+        const proUntil = new Date(base + payment.pro_days * 86400 * 1000).toISOString();
+        this.db
+          .query("UPDATE payments SET credited_at = COALESCE(credited_at, ?), revoked_at = NULL, status = ?, updated_at = ? WHERE order_id = ?")
+          .run(now, status, now, orderId);
+        this.db.query("UPDATE users SET pro_until = ?, updated_at = ? WHERE id = ?").run(proUntil, now, user.id);
+        setSetting(this.db, "last_pro_activation_at", now);
+        this.metrics.increment(
+          "fleamarketfinder_pro_activated_total",
+          "Pro subscriptions activated from BTCPay payments (Processing or Settled).",
+        );
+      } else if (bounced) {
+        if (!payment.credited_at || payment.revoked_at) return; // never granted, or already revoked
+        const remainingMs = currentMs - payment.pro_days * 86400 * 1000;
+        const newUntil = remainingMs > Date.now() ? new Date(remainingMs).toISOString() : null;
+        this.db
+          .query("UPDATE payments SET revoked_at = ?, status = ?, updated_at = ? WHERE order_id = ?")
+          .run(now, status, now, orderId);
+        this.db.query("UPDATE users SET pro_until = ?, updated_at = ? WHERE id = ?").run(newUntil, now, user.id);
+        setSetting(this.db, "last_pro_revocation_at", now);
+        this.metrics.increment("fleamarketfinder_pro_revoked_total", "Pro subscriptions cancelled after a BTCPay payment bounced or was invalidated.");
+      }
     });
   }
 
@@ -172,14 +199,14 @@ export class BtcPayService {
     this.db
       .query("UPDATE payments SET status = ?, checkout_link = ?, updated_at = ? WHERE order_id = ?")
       .run(status, invoice.checkoutLink || payment.checkout_link, nowIso(), orderId);
-    if (status === "Settled") this.creditOrder(orderId);
+    this.applyInvoiceStatus(orderId, status);
     return this.orderById(orderId);
   }
 
   async getOrderForUser(orderId: string, userId: string): Promise<PaymentRow | null> {
     let row = this.orderById(orderId);
     if (!row || row.user_id !== userId) return null;
-    if (!row.credited_at && !["Settled", "Expired", "Invalid"].includes(row.status)) {
+    if (!["Settled", "Expired", "Invalid"].includes(row.status)) {
       try {
         row = (await this.syncOrder(orderId)) ?? row;
       } catch {
@@ -200,7 +227,7 @@ export class BtcPayService {
     if (!this.configured) return 0;
     const rows = this.db
       .query<PaymentRow, []>(
-        "SELECT * FROM payments WHERE credited_at IS NULL AND status NOT IN ('Settled', 'Expired', 'Invalid') ORDER BY created_at DESC LIMIT 20",
+        "SELECT * FROM payments WHERE status NOT IN ('Settled', 'Expired', 'Invalid') ORDER BY created_at DESC LIMIT 20",
       )
       .all();
     let refreshed = 0;

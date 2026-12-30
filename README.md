@@ -13,8 +13,9 @@ Find flea markets across the United States by US ZIP code and mile radius. Built
   - MCP server at `/mcp` (Streamable HTTP, stateless) with `find_flea_markets`, `get_status`, `list_recent_events` and `send_event` tools.
   - The backend syncs OpenStreetMap Overpass and emits a `market_added` event when new markets land inside saved searches.
 - **Passkey accounts:** WebAuthn via `@simplewebauthn/server` and `@simplewebauthn/browser`. No passwords. HttpOnly session cookies.
-- **Pro:** $9/year USD, paid in Bitcoin through BTCPay Server (`btcpayserver.grimtech.net`) using the Greenfield API. Unlocks up to 10 saved searches and optional email alerts. Invoices are polled and credited only when BTCPay reports `Settled`; webhook signature verification is supported.
-- **Admin:** `/admin` is a passkey-protected operator console (stats, market sync, event sending, Pro grants, recent orders/users/events). Registering an address listed in `ADMIN_EMAILS` requires `ADMIN_SIGNUP_CODE`.
+- **Pro:** $9/year USD, paid in Bitcoin through BTCPay Server (`btcpayserver.grimtech.net`) using the Greenfield API. Unlocks up to 10 saved searches, optional email alerts, and a personal MCP token for the MCP server and its events. Pro activates immediately when BTCPay reports a payment (`Processing` or `Settled`) with no confirmation wait, and is cancelled automatically if the invoice later bounces (`Invalid`/`Expired`).
+- **Listing sources:** every market card links to its source — the exact OpenStreetMap element, or the curated listing entry on `/sources`.
+- **Operator tools:** private, passkey-protected tooling exists for site operations and is not advertised publicly.
 - **Metrics:** `/metrics` serves Prometheus text exposition; browsers (or `?format=html`) get a readable metrics page.
 - **llms.txt:** `/llms.txt` documents the service, API, passkeys, Pro, MCP and data sources for all users and agents.
 
@@ -47,7 +48,7 @@ For local passkey testing, run with `PUBLIC_BASE_URL=http://localhost:3100 RP_ID
 Secrets live in `.env` locally and in Coolify environment variables in production. `.env` is git-ignored; `.env.example` documents every key. Important variables:
 
 - `PUBLIC_BASE_URL`, `RP_ID`, `RP_NAME`, `DB_PATH`, `SEED_PATH`
-- `ADMIN_EMAILS`, `ADMIN_SIGNUP_CODE`, `SESSION_DAYS`
+- `ADMIN_EMAILS`, `ADMIN_SIGNUP_CODE` (operator setup), `SESSION_DAYS`
 - `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`
 - `SMTP_HOST/PORT/SECURE/USER/PASS/FROM/FROM_NAME/REPLY_TO`
 - `BTCPAY_URL`, `BTCPAY_STORE_ID`, `BTCPAY_API_KEY` (needs `btcpay.store.cancreateinvoice` and `btcpay.store.canviewinvoices` for the store), `BTCPAY_WEBHOOK_SECRET`, `PRO_PRICE_USD`, `PRO_DAYS`
@@ -60,7 +61,7 @@ Secrets live in `.env` locally and in Coolify environment variables in productio
 ```bash
 bun run dev            # watch mode server
 bun run start          # production server
-bun test               # 24 integration tests (search, RSS, push, email, BTCPay, MCP, admin)
+bun test               # integration tests (search, RSS, sources, push, email, BTCPay, Pro MCP, operator tools)
 bunx tsc --noEmit      # typecheck
 bun run markets:build  # rebuild data/seed-markets.json from the OSM snapshot + curated list
 bun run markets:sync   # one live Overpass sync
@@ -68,11 +69,7 @@ bun run vapid          # print a fresh VAPID key pair
 bun run deploy         # Coolify deploy + env sync + Bunny checks (reads credentials from .env)
 ```
 
-Browser E2E with a virtual WebAuthn authenticator:
-
-```bash
-BASE_URL=http://localhost:3100 ADMIN_SIGNUP_CODE=test-admin-code bun tests/e2e-browser.ts
-```
+Browser E2E with a virtual WebAuthn authenticator lives in `tests/e2e-browser.ts` (it expects a local server with a matching test operator setup code).
 
 ## API overview
 
@@ -84,9 +81,9 @@ BASE_URL=http://localhost:3100 ADMIN_SIGNUP_CODE=test-admin-code bun tests/e2e-b
 - Passkey auth: `POST /api/auth/register/options`, `/register/verify`, `/login/options`, `/login/verify`, `/logout`; `GET /api/me`
 - Saved searches: `GET/POST /api/searches`, `PATCH/DELETE /api/searches/{id}`, `POST /api/searches/{id}/test-email`
 - Push: `GET /api/push/key`, `POST /api/push/subscribe`, `POST /api/push/unsubscribe`, `POST /api/push/test`
-- Pro: `POST /api/pro/checkout`, `GET /api/pro/status?order=...`, `GET /api/pro/orders`, `POST /api/btcpay/webhook`
-- Admin: `GET /api/admin/overview`, `POST /api/admin/sync`, `POST /api/admin/events`, `POST /api/admin/users/{id}/pro`
-- MCP: `POST /mcp` with `Authorization: Bearer $MCP_API_KEY`
+- Pro: `POST /api/pro/checkout`, `GET /api/pro/status?order=...`, `GET /api/pro/orders`, `POST /api/pro/mcp-token`, `POST /api/btcpay/webhook`
+- MCP: `POST /mcp` with `Authorization: Bearer <token>` — a Pro member's personal token (search, status, events, self-scoped events) or the private operator key (broadcast/targeted events)
+- Sources: `GET /sources` lists provenance for curated listings; every market carries a `source_url`
 
 ## Deployment
 

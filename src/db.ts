@@ -133,6 +133,14 @@ export function migrate(db: Db): void {
     );
     CREATE INDEX IF NOT EXISTS idx_push_user ON push_subscriptions(user_id);
 
+    CREATE TABLE IF NOT EXISTS mcp_tokens (
+      user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+      token_hash TEXT NOT NULL UNIQUE,
+      token_hint TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      last_used_at TEXT
+    );
+
     CREATE TABLE IF NOT EXISTS email_log (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       user_id TEXT,
@@ -180,6 +188,7 @@ export function migrate(db: Db): void {
       status TEXT NOT NULL DEFAULT 'New',
       checkout_link TEXT NOT NULL DEFAULT '',
       credited_at TEXT,
+      revoked_at TEXT,
       pro_days INTEGER NOT NULL DEFAULT 365,
       created_at TEXT NOT NULL,
       updated_at TEXT NOT NULL
@@ -187,6 +196,11 @@ export function migrate(db: Db): void {
     CREATE INDEX IF NOT EXISTS idx_payments_user ON payments(user_id);
     CREATE INDEX IF NOT EXISTS idx_payments_invoice ON payments(invoice_id);
   `);
+  // Additive migration for databases created before instant activation + bounce revocation existed.
+  const paymentColumns = db.query<{ name: string }, []>("PRAGMA table_info(payments)").all();
+  if (!paymentColumns.some((column) => column.name === "revoked_at")) {
+    db.exec("ALTER TABLE payments ADD COLUMN revoked_at TEXT");
+  }
 }
 
 export function getSetting(db: Db, key: string): string | null {

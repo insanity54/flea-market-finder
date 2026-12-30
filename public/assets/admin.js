@@ -4,6 +4,12 @@ function adminApp() {
     data: null,
     error: "",
     forbidden: false,
+    needsAuth: false,
+    setupRequired: false,
+    authBusy: false,
+    authError: "",
+    loginEmail: "",
+    setupForm: { name: "", email: "", code: "" },
     busy: false,
     syncBusy: false,
     syncMessage: { type: "", text: "" },
@@ -52,32 +58,116 @@ function adminApp() {
       } catch {
         body = null;
       }
-      if (response.status === 401) {
-        window.location.href = "/?admin=1";
-        throw new Error("Session expired. Sign in again.");
+      if (!response.ok) {
+        const error = new Error((body && body.message) || `Request failed (${response.status}).`);
+        error.status = response.status;
+        throw error;
       }
-      if (response.status === 403) {
-        this.forbidden = true;
-        throw new Error((body && body.message) || "Admin access required.");
-      }
-      if (!response.ok) throw new Error((body && body.message) || `Request failed (${response.status}).`);
       return body;
     },
 
     async init() {
-      await this.reload();
+      await this.loadOverview();
     },
 
-    async reload() {
+    async loadSetupStatus() {
+      try {
+        const status = await this.api("/api/admin/setup-status");
+        this.setupRequired = Boolean(status.setup_required);
+      } catch {
+        this.setupRequired = false;
+      }
+    },
+
+    async loadOverview() {
       this.busy = true;
       this.error = "";
+      this.authError = "";
       try {
         this.data = await this.api("/api/admin/overview");
         this.forbidden = false;
+        this.needsAuth = false;
       } catch (error) {
-        if (!this.forbidden) this.error = error.message || "Could not load admin data.";
+        this.data = null;
+        if (error.status === 401) {
+          this.forbidden = false;
+          this.needsAuth = true;
+          await this.loadSetupStatus();
+        } else if (error.status === 403) {
+          this.needsAuth = false;
+          this.forbidden = true;
+        } else {
+          this.error = error.message || "Could not load admin data.";
+        }
       } finally {
         this.busy = false;
+      }
+    },
+
+    async reload() {
+      await this.loadOverview();
+    },
+
+    async adminLogin() {
+      this.authError = "";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.loginEmail.trim())) {
+        this.authError = "Enter the admin email address.";
+        return;
+      }
+      if (!window.SimpleWebAuthnBrowser) {
+        this.authError = "Passkey support failed to load.";
+        return;
+      }
+      this.authBusy = true;
+      try {
+        const optionsResponse = await this.api("/api/auth/login/options", { method: "POST", body: { email: this.loginEmail.trim() } });
+        let assertion;
+        try {
+          assertion = await window.SimpleWebAuthnBrowser.startAuthentication({ optionsJSON: optionsResponse.options });
+        } catch (error) {
+          throw new Error(error && error.name === "NotAllowedError" ? "The passkey prompt was cancelled or timed out." : (error.message || "Passkey sign-in failed."));
+        }
+        await this.api("/api/auth/login/verify", { method: "POST", body: { response: assertion } });
+        await this.loadOverview();
+        if (this.data) this.notify("Admin signed in.");
+      } catch (error) {
+        this.authError = error.message || "Could not sign in with a passkey.";
+      } finally {
+        this.authBusy = false;
+      }
+    },
+
+    async adminSetup() {
+      this.authError = "";
+      if (!this.setupForm.name.trim() || !this.setupForm.email.trim() || !this.setupForm.code.trim()) {
+        this.authError = "Name, email and the admin setup code are required.";
+        return;
+      }
+      if (!window.SimpleWebAuthnBrowser) {
+        this.authError = "Passkey support failed to load.";
+        return;
+      }
+      this.authBusy = true;
+      try {
+        const optionsResponse = await this.api("/api/admin/setup/options", {
+          method: "POST",
+          body: { name: this.setupForm.name, email: this.setupForm.email, code: this.setupForm.code },
+        });
+        let attestation;
+        try {
+          attestation = await window.SimpleWebAuthnBrowser.startRegistration({ optionsJSON: optionsResponse.options });
+        } catch (error) {
+          throw new Error(error && error.name === "NotAllowedError" ? "The passkey prompt was cancelled or timed out." : (error.message || "Passkey creation failed."));
+        }
+        await this.api("/api/admin/setup/verify", { method: "POST", body: { response: attestation } });
+        this.setupForm = { name: "", email: "", code: "" };
+        this.setupRequired = false;
+        await this.loadOverview();
+        if (this.data) this.notify("Admin passkey created. Welcome.");
+      } catch (error) {
+        this.authError = error.message || "Could not create the admin passkey.";
+      } finally {
+        this.authBusy = false;
       }
     },
 
@@ -164,7 +254,11 @@ function adminApp() {
       } catch {
         /* ignore */
       }
-      window.location.href = "/";
+      this.data = null;
+      this.forbidden = false;
+      this.needsAuth = true;
+      this.authError = "";
+      await this.loadSetupStatus();
     },
   };
 }

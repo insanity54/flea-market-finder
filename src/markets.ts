@@ -39,6 +39,17 @@ export function mapMarket(row: MarketRow): Market {
   return { ...row, indoor: Boolean(row.indoor) };
 }
 
+/** Public link to where a listing came from: the exact OSM element, or the curated listing's source note. */
+export function sourceUrlFor(
+  market: Pick<MarketRow, "id" | "source" | "source_id">,
+  baseUrl: string,
+): string {
+  if (market.source === "openstreetmap" && /^(node|way|relation)\/\d+$/.test(market.source_id)) {
+    return `https://www.openstreetmap.org/${market.source_id}`;
+  }
+  return `${baseUrl}/sources#${market.id}`;
+}
+
 export function loadSeedMarkets(seedPath: string): SeedMarket[] {
   const payload = JSON.parse(readFileSync(seedPath, "utf8")) as { markets: SeedMarket[] };
   if (!Array.isArray(payload.markets) || payload.markets.length === 0) {

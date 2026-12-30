@@ -15,12 +15,24 @@ import {
   getCookie,
   isValidEmail,
   randomToken,
+  safeEqual,
   serializeCookie,
   sha256Hex,
 } from "./util";
 
 export const SESSION_COOKIE = "fmf_session";
 export const CHALLENGE_COOKIE = "fmf_wa";
+export const PLACEHOLDER_EMAIL_DOMAIN = "@passkey.invalid";
+
+/** Passkey-only accounts store a non-routable placeholder; only Pro alert signup sets a real email. */
+export function placeholderEmail(userId: string): string {
+  return `${userId}${PLACEHOLDER_EMAIL_DOMAIN}`;
+}
+
+export function contactEmail(user: Pick<UserRow, "email">): string | null {
+  if (!user.email || user.email.toLowerCase().endsWith(PLACEHOLDER_EMAIL_DOMAIN)) return null;
+  return user.email;
+}
 
 export type UserRow = {
   id: string;
@@ -46,7 +58,7 @@ export type CredentialRow = {
 
 export type PublicUser = {
   id: string;
-  email: string;
+  email: string | null;
   name: string;
   role: string;
   is_admin: boolean;
@@ -84,7 +96,12 @@ export class AuthService {
   }
 
   getUserByEmail(email: string): UserRow | null {
+    if (!email || email.toLowerCase().endsWith(PLACEHOLDER_EMAIL_DOMAIN)) return null;
     return this.db.query<UserRow, [string]>("SELECT * FROM users WHERE email = ? COLLATE NOCASE").get(email) ?? null;
+  }
+
+  adminCount(): number {
+    return this.db.query<{ n: number }, []>("SELECT COUNT(*) AS n FROM users WHERE role = 'admin'").get()?.n ?? 0;
   }
 
   passkeyCount(userId: string): number {
@@ -96,7 +113,7 @@ export class AuthService {
   publicUser(user: UserRow): PublicUser {
     return {
       id: user.id,
-      email: user.email,
+      email: contactEmail(user),
       name: user.name,
       role: user.role,
       is_admin: user.role === "admin",
@@ -193,23 +210,41 @@ export class AuthService {
     return row;
   }
 
-  async beginRegistration(input: { email?: unknown; name?: unknown; admin_code?: unknown }) {
+  /** Normal signup is passkey-only: no email is requested or stored. */
+  async beginRegistration(input: { name?: unknown }) {
+    const name = String(input.name ?? "").trim().slice(0, 80);
+    if (name.length < 1) throw new HttpError(400, "invalid_name", "Tell us what to call you.");
+    const userId = crypto.randomUUID();
+    const options = await generateRegistrationOptions({
+      rpName: this.config.rpName,
+      rpID: this.config.rpId,
+      userName: name,
+      userDisplayName: name,
+      userID: new TextEncoder().encode(userId),
+      attestationType: "none",
+      authenticatorSelection: { residentKey: "preferred", userVerification: "preferred" },
+    });
+    const challengeId = this.storeChallenge("registration", options.challenge, { userId, email: null, name });
+    return { options, cookie: this.challengeCookie(challengeId) };
+  }
+
+  /** First-time operator setup, available only via the private admin route. */
+  async beginAdminRegistration(input: { email?: unknown; name?: unknown; code?: unknown }) {
+    if (this.adminCount() > 0) {
+      throw new HttpError(409, "admin_exists", "An administrator is already configured. Sign in with your admin passkey instead.");
+    }
     const email = String(input.email ?? "").trim().toLowerCase();
     const name = String(input.name ?? "").trim().slice(0, 80);
-    const adminCode = String(input.admin_code ?? "").trim();
-    if (!isValidEmail(email)) throw new HttpError(400, "invalid_email", "Enter a valid email address.");
+    const code = String(input.code ?? "").trim();
+    if (!isValidEmail(email)) throw new HttpError(400, "invalid_email", "Enter a valid admin email address.");
     if (name.length < 1) throw new HttpError(400, "invalid_name", "Tell us what to call you.");
-    if (this.getUserByEmail(email)) {
-      throw new HttpError(409, "email_in_use", "That email already has an account. Sign in with your passkey instead.");
+    if (this.config.adminEmails.size > 0 && !this.config.adminEmails.has(email)) {
+      throw new HttpError(403, "admin_email_not_allowed", "That email is not listed as an allowed administrator.");
     }
-    if (this.config.adminEmails.has(email)) {
-      if (!adminCode) {
-        throw new HttpError(403, "admin_code_required", "This email is an admin address. Enter the admin setup code.");
-      }
-      if (!this.config.adminSignupCode || adminCode !== this.config.adminSignupCode) {
-        throw new HttpError(403, "invalid_admin_code", "That admin setup code is not correct.");
-      }
+    if (!this.config.adminSignupCode || !safeEqual(code, this.config.adminSignupCode)) {
+      throw new HttpError(403, "invalid_admin_code", "That admin setup code is not correct.");
     }
+    if (this.getUserByEmail(email)) throw new HttpError(409, "email_in_use", "That email already has an account.");
     const userId = crypto.randomUUID();
     const options = await generateRegistrationOptions({
       rpName: this.config.rpName,
@@ -220,15 +255,11 @@ export class AuthService {
       attestationType: "none",
       authenticatorSelection: { residentKey: "preferred", userVerification: "preferred" },
     });
-    const challengeId = this.storeChallenge("registration", options.challenge, { userId, email, name });
+    const challengeId = this.storeChallenge("admin_registration", options.challenge, { userId, email, name });
     return { options, cookie: this.challengeCookie(challengeId) };
   }
 
-  async finishRegistration(response: RegistrationResponseJSON, req: Request) {
-    const challenge = this.takeChallenge(req, ["registration"]);
-    if (!challenge.user_id || !challenge.email || !challenge.name) {
-      throw new HttpError(400, "challenge_invalid", "Passkey setup could not be matched. Please try again.");
-    }
+  private async verifyRegistration(response: RegistrationResponseJSON, challenge: ChallengeRow) {
     let verification;
     try {
       verification = await verifyRegistrationResponse({
@@ -238,7 +269,7 @@ export class AuthService {
         expectedRPID: this.config.rpId,
         requireUserVerification: false,
       });
-    } catch (error) {
+    } catch {
       this.metrics.increment("fleamarketfinder_auth_events_total", "Passkey and session events.", { event: "register_failed" });
       throw new HttpError(400, "passkey_verification_failed", "That passkey could not be verified. Please try again.");
     }
@@ -246,30 +277,38 @@ export class AuthService {
       this.metrics.increment("fleamarketfinder_auth_events_total", "Passkey and session events.", { event: "register_failed" });
       throw new HttpError(400, "passkey_verification_failed", "That passkey could not be verified. Please try again.");
     }
-    if (this.getUserByEmail(challenge.email)) {
-      throw new HttpError(409, "email_in_use", "That email already has an account. Sign in with your passkey instead.");
+    return verification.registrationInfo;
+  }
+
+  private insertCredential(userId: string, info: Awaited<ReturnType<AuthService["verifyRegistration"]>>, now: string): void {
+    this.db
+      .query(
+        "INSERT INTO credentials (id, user_id, public_key, counter, transports, device_type, backed_up, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+      )
+      .run(
+        info.credential.id,
+        userId,
+        Buffer.from(info.credential.publicKey).toString("base64url"),
+        info.credential.counter,
+        JSON.stringify(info.credential.transports ?? []),
+        info.credentialDeviceType,
+        info.credentialBackedUp ? 1 : 0,
+        now,
+      );
+  }
+
+  async finishRegistration(response: RegistrationResponseJSON, req: Request) {
+    const challenge = this.takeChallenge(req, ["registration"]);
+    if (!challenge.user_id || !challenge.name) {
+      throw new HttpError(400, "challenge_invalid", "Passkey setup could not be matched. Please try again.");
     }
-    const info = verification.registrationInfo;
+    const info = await this.verifyRegistration(response, challenge);
     const now = nowIso();
-    const role = this.config.adminEmails.has(challenge.email) ? "admin" : "user";
     tx(this.db, () => {
       this.db
-        .query("INSERT INTO users (id, email, name, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)")
-        .run(challenge.user_id!, challenge.email!, challenge.name!, role, now, now);
-      this.db
-        .query(
-          "INSERT INTO credentials (id, user_id, public_key, counter, transports, device_type, backed_up, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-        )
-        .run(
-          info.credential.id,
-          challenge.user_id!,
-          Buffer.from(info.credential.publicKey).toString("base64url"),
-          info.credential.counter,
-          JSON.stringify(info.credential.transports ?? []),
-          info.credentialDeviceType,
-          info.credentialBackedUp ? 1 : 0,
-          now,
-        );
+        .query("INSERT INTO users (id, email, name, role, created_at, updated_at) VALUES (?, ?, ?, 'user', ?, ?)")
+        .run(challenge.user_id!, placeholderEmail(challenge.user_id!), challenge.name!, now, now);
+      this.insertCredential(challenge.user_id!, info, now);
     });
     const user = this.getUserById(challenge.user_id)!;
     const token = this.createSession(user.id, req.headers.get("user-agent") ?? "");
@@ -277,26 +316,58 @@ export class AuthService {
     return { user, cookie: this.sessionCookie(token) };
   }
 
-  async beginLogin(input: { email?: unknown }) {
-    const email = String(input.email ?? "").trim().toLowerCase();
-    if (!isValidEmail(email)) throw new HttpError(400, "invalid_email", "Enter the email you signed up with.");
-    const user = this.getUserByEmail(email);
-    const credentials = user
-      ? this.db.query<CredentialRow, [string]>("SELECT * FROM credentials WHERE user_id = ?").all(user.id)
-      : [];
-    if (!user || credentials.length === 0) {
-      this.metrics.increment("fleamarketfinder_auth_events_total", "Passkey and session events.", { event: "login_failed" });
-      throw new HttpError(404, "account_not_found", "No passkey account found for that email. Create one first.");
+  async finishAdminRegistration(response: RegistrationResponseJSON, req: Request) {
+    const challenge = this.takeChallenge(req, ["admin_registration"]);
+    if (!challenge.user_id || !challenge.email || !challenge.name) {
+      throw new HttpError(400, "challenge_invalid", "Admin passkey setup could not be matched. Please try again.");
+    }
+    const info = await this.verifyRegistration(response, challenge);
+    if (this.adminCount() > 0) {
+      throw new HttpError(409, "admin_exists", "An administrator is already configured. Sign in with your admin passkey instead.");
+    }
+    if (this.getUserByEmail(challenge.email)) throw new HttpError(409, "email_in_use", "That email already has an account.");
+    const now = nowIso();
+    tx(this.db, () => {
+      this.db
+        .query("INSERT INTO users (id, email, name, role, created_at, updated_at) VALUES (?, ?, ?, 'admin', ?, ?)")
+        .run(challenge.user_id!, challenge.email!.toLowerCase(), challenge.name!, now, now);
+      this.insertCredential(challenge.user_id!, info, now);
+    });
+    const user = this.getUserById(challenge.user_id)!;
+    const token = this.createSession(user.id, req.headers.get("user-agent") ?? "");
+    this.metrics.increment("fleamarketfinder_auth_events_total", "Passkey and session events.", { event: "admin_register" });
+    return { user, cookie: this.sessionCookie(token) };
+  }
+
+  async beginLogin(input: { email?: unknown } = {}) {
+    const rawEmail = String(input.email ?? "").trim().toLowerCase();
+    let user: UserRow | null = null;
+    let credentials: CredentialRow[] = [];
+    if (rawEmail) {
+      // Optional email hint (used by API clients); the website signs in with a discoverable passkey.
+      if (!isValidEmail(rawEmail)) throw new HttpError(400, "invalid_email", "Enter a valid email address.");
+      user = this.getUserByEmail(rawEmail);
+      credentials = user
+        ? this.db.query<CredentialRow, [string]>("SELECT * FROM credentials WHERE user_id = ?").all(user.id)
+        : [];
+      if (!user || credentials.length === 0) {
+        this.metrics.increment("fleamarketfinder_auth_events_total", "Passkey and session events.", { event: "login_failed" });
+        throw new HttpError(404, "account_not_found", "No passkey account found for that email. Create one first.");
+      }
     }
     const options = await generateAuthenticationOptions({
       rpID: this.config.rpId,
-      allowCredentials: credentials.map((credential) => ({
-        id: credential.id,
-        transports: JSON.parse(credential.transports || "[]") as string[],
-      })),
+      ...(rawEmail
+        ? {
+            allowCredentials: credentials.map((credential) => ({
+              id: credential.id,
+              transports: JSON.parse(credential.transports || "[]") as string[],
+            })),
+          }
+        : {}),
       userVerification: "preferred",
     });
-    const challengeId = this.storeChallenge("authentication", options.challenge, { userId: user.id, email });
+    const challengeId = this.storeChallenge("authentication", options.challenge, { userId: user?.id ?? null, email: rawEmail || null });
     return { options, cookie: this.challengeCookie(challengeId) };
   }
 
@@ -306,7 +377,7 @@ export class AuthService {
       typeof response?.id === "string"
         ? this.db.query<CredentialRow, [string]>("SELECT * FROM credentials WHERE id = ?").get(response.id)
         : null;
-    if (!credential || credential.user_id !== challenge.user_id) {
+    if (!credential || (challenge.user_id && credential.user_id !== challenge.user_id)) {
       this.metrics.increment("fleamarketfinder_auth_events_total", "Passkey and session events.", { event: "login_failed" });
       throw new HttpError(401, "passkey_verification_failed", "That passkey did not match this account.");
     }

@@ -74,10 +74,13 @@ function fleaMarketFinderApp() {
     me: null,
     passkeySupported: false,
     authMode: "signup",
-    authForm: { name: "", email: "", admin_code: "" },
+    authForm: { name: "" },
     authBusy: false,
     authError: "",
-    adminCodeRequired: false,
+    alertEmail: "",
+    editingAlertEmail: false,
+    emailBusy: false,
+    emailMessage: { type: "", text: "" },
 
     saveForm: { label: "", zip: "", miles: 25, email_alerts: false },
     searchBusy: false,
@@ -91,6 +94,11 @@ function fleaMarketFinderApp() {
 
     proBusy: false,
     proMessage: { type: "", text: "" },
+
+    mcpEndpoint: "",
+    mcpTokenPlain: "",
+    mcpBusy: false,
+    mcpMessage: { type: "", text: "" },
 
     toasts: [],
     toastSeq: 0,
@@ -106,10 +114,6 @@ function fleaMarketFinderApp() {
         this.zip = paramZip;
         this.miles = Number.isFinite(paramMiles) && paramMiles >= 1 && paramMiles <= 500 ? paramMiles : 25;
         await this.search();
-      }
-      if (params.get("admin") === "1") {
-        this.authMode = "signin";
-        this.$nextTick(() => this.scrollToId("account"));
       }
       if (params.get("pro") === "success" && params.get("order")) {
         this.proMessage = { type: "info", text: "Thanks! Checking your Bitcoin payment with BTCPay…" };
@@ -146,9 +150,12 @@ function fleaMarketFinderApp() {
         this.me = await api("/api/me");
         this.pushSubscriptions = this.me.push_subscriptions || 0;
         this.proPrice = this.me.pro_price_usd || this.proPrice;
+        this.mcpEndpoint = (this.me.mcp && this.me.mcp.endpoint) || `${window.location.origin}/mcp`;
         if (this.me) {
           this.saveForm.zip = this.saveForm.zip || this.zip || "";
           this.saveForm.miles = this.miles || 25;
+          if (this.me.user.email) this.alertEmail = this.me.user.email;
+          this.editingAlertEmail = !this.me.user.email;
         }
       } catch (error) {
         if (error instanceof ApiError && error.status === 401) {
@@ -185,7 +192,6 @@ function fleaMarketFinderApp() {
     goToAccount() {
       if (!this.me) this.authMode = "signin";
       this.scrollToId("account");
-      if (!this.me) this.$nextTick(() => document.getElementById("loginEmail")?.focus());
     },
 
     cleanZip(value) {
@@ -271,25 +277,13 @@ function fleaMarketFinderApp() {
         this.authError = "Tell us what to call you.";
         return;
       }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.authForm.email.trim())) {
-        this.authError = "Enter a valid email address.";
-        return;
-      }
       if (!this.passkeySupported) {
         this.authError = "This browser cannot create passkeys.";
         return;
       }
       this.authBusy = true;
       try {
-        const body = { name: this.authForm.name, email: this.authForm.email };
-        if (this.authForm.admin_code) body.admin_code = this.authForm.admin_code;
-        let optionsResponse;
-        try {
-          optionsResponse = await api("/api/auth/register/options", { method: "POST", body });
-        } catch (error) {
-          if (error.code === "admin_code_required" || error.code === "invalid_admin_code") this.adminCodeRequired = true;
-          throw error;
-        }
+        const optionsResponse = await api("/api/auth/register/options", { method: "POST", body: { name: this.authForm.name } });
         let attestation;
         try {
           attestation = await SimpleWebAuthnBrowser.startRegistration({ optionsJSON: optionsResponse.options });
@@ -298,9 +292,7 @@ function fleaMarketFinderApp() {
         }
         await api("/api/auth/register/verify", { method: "POST", body: { response: attestation } });
         await this.loadMe();
-        this.authForm = { name: "", email: "", admin_code: "" };
-        this.adminCodeRequired = false;
-        this.authMode = "signin";
+        this.authForm = { name: "" };
         this.notify("Passkey account created. You are signed in!");
         this.saveForm.zip = this.saveForm.zip || this.zip || "";
         this.saveForm.miles = this.miles || 25;
@@ -313,17 +305,13 @@ function fleaMarketFinderApp() {
 
     async login() {
       this.authError = "";
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.authForm.email.trim())) {
-        this.authError = "Enter the email you signed up with.";
-        return;
-      }
       if (!this.passkeySupported) {
         this.authError = "This browser cannot use passkeys.";
         return;
       }
       this.authBusy = true;
       try {
-        const optionsResponse = await api("/api/auth/login/options", { method: "POST", body: { email: this.authForm.email } });
+        const optionsResponse = await api("/api/auth/login/options", { method: "POST", body: {} });
         let assertion;
         try {
           assertion = await SimpleWebAuthnBrowser.startAuthentication({ optionsJSON: optionsResponse.options });
@@ -348,6 +336,8 @@ function fleaMarketFinderApp() {
       }
       this.me = null;
       this.pushSubscriptions = 0;
+      this.mcpTokenPlain = "";
+      this.mcpMessage = { type: "", text: "" };
       this.authMode = "signin";
       this.notify("Signed out.");
     },
@@ -389,12 +379,48 @@ function fleaMarketFinderApp() {
         this.scrollToId("pro");
         return;
       }
+      if (!search.email_alerts && !this.me.user.email) {
+        this.emailMessage = { type: "error", text: "Add an email for Pro alerts first, then turn on alerts for this search." };
+        this.editingAlertEmail = true;
+        this.$nextTick(() => document.getElementById("alertEmail")?.focus());
+        this.notify("Add an email for Pro alerts first.", "error");
+        return;
+      }
       try {
         await api(`/api/searches/${search.id}`, { method: "PATCH", body: { email_alerts: !search.email_alerts } });
         await this.loadMe();
         this.notify(search.email_alerts ? "Email alerts turned off." : "Email alerts turned on.");
       } catch (error) {
         this.notify(error.message || "Could not update the search.", "error");
+      }
+    },
+
+    startEditEmail() {
+      this.alertEmail = (this.me && this.me.user.email) || "";
+      this.editingAlertEmail = true;
+      this.emailMessage = { type: "", text: "" };
+      this.$nextTick(() => document.getElementById("alertEmail")?.focus());
+    },
+
+    async saveAlertEmail() {
+      this.emailMessage = { type: "", text: "" };
+      if (!this.me || !this.me.user.pro) return;
+      const email = this.alertEmail.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        this.emailMessage = { type: "error", text: "Enter a valid email address for Pro alerts." };
+        return;
+      }
+      this.emailBusy = true;
+      try {
+        await api("/api/pro/email", { method: "POST", body: { email } });
+        await this.loadMe();
+        this.editingAlertEmail = false;
+        this.emailMessage = { type: "success", text: "Alert email saved. You can now turn on email alerts for any saved search." };
+        this.notify("Pro alert email saved.");
+      } catch (error) {
+        this.emailMessage = { type: "error", text: error.message || "Could not save that email." };
+      } finally {
+        this.emailBusy = false;
       }
     },
 
@@ -477,6 +503,30 @@ function fleaMarketFinderApp() {
       }
     },
 
+    async createMcpToken() {
+      this.mcpMessage = { type: "", text: "" };
+      if (!this.me) return;
+      if (!this.me.user.pro) {
+        this.mcpMessage = { type: "error", text: "MCP access is a Pro feature. Upgrade to generate your personal token." };
+        return;
+      }
+      if (this.me.mcp && this.me.mcp.token && !window.confirm("Rotate your MCP token? The old token will stop working immediately.")) return;
+      this.mcpBusy = true;
+      try {
+        const result = await api("/api/pro/mcp-token", { method: "POST" });
+        this.mcpTokenPlain = result.token;
+        this.mcpMessage = { type: "success", text: "New MCP token generated. Copy it now — only a hash is stored on the server." };
+        await this.loadMe();
+        this.notify("MCP token ready. Copy it before leaving the page.");
+      } catch (error) {
+        this.mcpTokenPlain = "";
+        this.mcpMessage = { type: "error", text: error.message || "Could not generate an MCP token." };
+        this.notify(this.mcpMessage.text, "error");
+      } finally {
+        this.mcpBusy = false;
+      }
+    },
+
     async startCheckout() {
       this.proMessage = { type: "", text: "" };
       if (!this.me) {
@@ -508,7 +558,7 @@ function fleaMarketFinderApp() {
         this.me = await api("/api/me").catch(() => this.me);
         const status = data.order.status;
         if (data.order.credited) {
-          this.proMessage = { type: "success", text: "Payment settled — Pro is active. Thank you for supporting Flea Market Finder!" };
+          this.proMessage = { type: "success", text: "Payment seen — Pro is active now! No confirmation wait. If the payment later fails or is invalidated, Pro will be cancelled automatically." };
           this.notify("Pro activated. Happy hunting!");
           const url = new URL(window.location.href);
           url.searchParams.delete("pro");
@@ -516,15 +566,15 @@ function fleaMarketFinderApp() {
           window.history.replaceState({}, "", url.pathname + url.search + url.hash);
           return;
         }
+        if (data.order.revoked_at) {
+          this.proMessage = { type: "error", text: "That payment was invalidated, so the Pro access from it was cancelled. You can start a new checkout below." };
+          return;
+        }
         if (status === "Expired" || status === "Invalid") {
           this.proMessage = { type: "error", text: "That BTCPay invoice expired or became invalid. You can start a new checkout below." };
           return;
         }
-        if (status === "Processing") {
-          this.proMessage = { type: "info", text: "Payment seen on the Bitcoin network — waiting for confirmation. This page will update automatically." };
-        } else {
-          this.proMessage = { type: "info", text: "Waiting for your Bitcoin payment. This page checks BTCPay every few seconds." };
-        }
+        this.proMessage = { type: "info", text: "Waiting for your Bitcoin payment. Pro activates the moment BTCPay sees it — this page checks every few seconds." };
         if (attempt < 40) window.setTimeout(() => void this.pollOrder(orderId, attempt + 1), 5000);
       } catch (error) {
         this.proMessage = { type: "error", text: error.message || "Could not check the order status yet. Refresh in a minute." };
