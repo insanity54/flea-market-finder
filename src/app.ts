@@ -400,7 +400,7 @@ export function createApp(configOverride?: AppConfig) {
       feedTitle: options.title || undefined,
     });
     return text(body, 200, "application/rss+xml; charset=utf-8", {
-      "cache-control": "public, max-age=300, stale-while-revalidate=600",
+      "cache-control": "public, max-age=300",
       "x-content-type-options": "nosniff",
     });
   }
@@ -705,7 +705,7 @@ export function createApp(configOverride?: AppConfig) {
     }
 
     if ((method === "GET" || method === "HEAD") && (path === "/" || path === "/index.html")) {
-      return sendPage(req, "index.html", { "cache-control": "public, max-age=60, stale-while-revalidate=300" });
+      return sendPage(req, "index.html", { "cache-control": "public, max-age=60" });
     }
     if ((method === "GET" || method === "HEAD") && path === "/admin") {
       const session = auth.getSession(req);
@@ -762,7 +762,7 @@ export function createApp(configOverride?: AppConfig) {
     }
     if (path === "/status" && method === "GET") {
       return text(renderStatusPage(buildStatus()), 200, "text/html; charset=utf-8", {
-        "cache-control": "public, max-age=30, stale-while-revalidate=60",
+        "cache-control": "public, max-age=30",
       });
     }
     if (path === "/metrics" && method === "GET") {

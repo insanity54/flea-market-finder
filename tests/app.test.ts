@@ -476,7 +476,7 @@ describe("market backend sync, events and MCP", () => {
   let adminCookie: string;
 
   beforeAll(() => {
-    const row = app.db.query<{ id: string }, []>("SELECT id FROM users WHERE email = ?").get(ADMIN_EMAIL)!;
+    const row = app.db.query<{ id: string }, [string]>("SELECT id FROM users WHERE email = ?").get(ADMIN_EMAIL)!;
     adminCookie = cookieFor(row.id);
   });
 

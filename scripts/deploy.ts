@@ -233,6 +233,20 @@ if (env.BUNNY_API_KEY && env.BUNNY_PULL_ZONE_ID) {
     if (!(pz.Hostnames ?? []).some((h: any) => h.Value === new URL(DOMAIN).hostname)) {
       console.warn("WARNING: hostname is not attached to the pull zone");
     }
+    if (pz.IgnoreQueryStrings !== false) {
+      const fix = await fetch(`https://api.bunny.net/pullzone/${env.BUNNY_PULL_ZONE_ID}`, {
+        method: "POST",
+        headers: { AccessKey: env.BUNNY_API_KEY, "content-type": "application/json", accept: "application/json" },
+        body: JSON.stringify({ IgnoreQueryStrings: false, EnableQueryStringOrdering: false }),
+      });
+      console.log(`bunny: query-string cache key ${fix.ok ? "enabled (RSS per ZIP)" : `update failed (${fix.status})`}`);
+    }
+    const purge = await fetch(`https://api.bunny.net/pullzone/${env.BUNNY_PULL_ZONE_ID}/purgeCache`, {
+      method: "POST",
+      headers: { AccessKey: env.BUNNY_API_KEY, "content-type": "application/json" },
+      body: "{}",
+    });
+    console.log(`bunny: cache purge ${purge.ok ? "requested" : `failed (${purge.status})`}`);
   } else {
     console.warn(`bunny: could not read pull zone (${pzRes.status})`);
   }
