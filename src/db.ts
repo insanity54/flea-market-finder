@@ -43,6 +43,12 @@ export function migrate(db: Db): void {
       phone TEXT NOT NULL DEFAULT '',
       description TEXT NOT NULL DEFAULT '',
       indoor INTEGER NOT NULL DEFAULT 0,
+      opening_hours TEXT NOT NULL DEFAULT '',
+      schedule_rules TEXT NOT NULL DEFAULT '',
+      admission TEXT NOT NULL DEFAULT '',
+      vendor_fee TEXT NOT NULL DEFAULT '',
+      social_links TEXT NOT NULL DEFAULT '[]',
+      intel_sources TEXT NOT NULL DEFAULT '[]',
       source TEXT NOT NULL DEFAULT 'openstreetmap',
       source_id TEXT NOT NULL DEFAULT '',
       created_at TEXT NOT NULL,
@@ -69,9 +75,24 @@ export function migrate(db: Db): void {
       name TEXT NOT NULL,
       role TEXT NOT NULL DEFAULT 'user',
       pro_until TEXT,
+      notification_mode TEXT NOT NULL DEFAULT 'individual',
+      advance_hours INTEGER NOT NULL DEFAULT 24,
+      digest_frequency TEXT NOT NULL DEFAULT 'daily',
+      digest_limit INTEGER NOT NULL DEFAULT 1,
+      last_digest_at TEXT,
+      notifications_enabled INTEGER NOT NULL DEFAULT 1,
       created_at TEXT NOT NULL,
       updated_at TEXT NOT NULL
     );
+
+    CREATE TABLE IF NOT EXISTS market_notification_log (
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      market_id TEXT NOT NULL,
+      occurrence_start TEXT NOT NULL,
+      sent_at TEXT NOT NULL,
+      PRIMARY KEY (user_id, market_id, occurrence_start)
+    );
+    CREATE INDEX IF NOT EXISTS idx_market_notify_sent ON market_notification_log(sent_at);
 
     CREATE TABLE IF NOT EXISTS credentials (
       id TEXT PRIMARY KEY,
@@ -196,11 +217,30 @@ export function migrate(db: Db): void {
     CREATE INDEX IF NOT EXISTS idx_payments_user ON payments(user_id);
     CREATE INDEX IF NOT EXISTS idx_payments_invoice ON payments(invoice_id);
   `);
-  // Additive migration for databases created before instant activation + bounce revocation existed.
-  const paymentColumns = db.query<{ name: string }, []>("PRAGMA table_info(payments)").all();
-  if (!paymentColumns.some((column) => column.name === "revoked_at")) {
-    db.exec("ALTER TABLE payments ADD COLUMN revoked_at TEXT");
-  }
+  // Additive migrations for databases created by earlier versions.
+  const addColumns = (table: string, columns: Array<[string, string]>) => {
+    const have = new Set(db.query<{ name: string }, []>(`PRAGMA table_info(${table})`).all().map((column) => column.name));
+    for (const [name, ddl] of columns) {
+      if (!have.has(name)) db.exec(`ALTER TABLE ${table} ADD COLUMN ${name} ${ddl}`);
+    }
+  };
+  addColumns("payments", [["revoked_at", "TEXT"]]);
+  addColumns("markets", [
+    ["opening_hours", "TEXT NOT NULL DEFAULT ''"],
+    ["schedule_rules", "TEXT NOT NULL DEFAULT ''"],
+    ["admission", "TEXT NOT NULL DEFAULT ''"],
+    ["vendor_fee", "TEXT NOT NULL DEFAULT ''"],
+    ["social_links", "TEXT NOT NULL DEFAULT '[]'"],
+    ["intel_sources", "TEXT NOT NULL DEFAULT '[]'"],
+  ]);
+  addColumns("users", [
+    ["notification_mode", "TEXT NOT NULL DEFAULT 'individual'"],
+    ["advance_hours", "INTEGER NOT NULL DEFAULT 24"],
+    ["digest_frequency", "TEXT NOT NULL DEFAULT 'daily'"],
+    ["digest_limit", "INTEGER NOT NULL DEFAULT 1"],
+    ["last_digest_at", "TEXT"],
+    ["notifications_enabled", "INTEGER NOT NULL DEFAULT 1"],
+  ]);
 }
 
 export function getSetting(db: Db, key: string): string | null {

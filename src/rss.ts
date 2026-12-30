@@ -1,4 +1,5 @@
 import { sourceUrlFor, type MarketWithDistance } from "./markets";
+import { formatOccurrence, nextOccurrence } from "./schedule";
 import type { ZipPlace } from "./util";
 import { escapeHtml, escapeXml, xmlDate } from "./util";
 
@@ -23,10 +24,18 @@ export function renderRss(options: {
     .map((market) => {
       const link = market.website || `${pageUrl}#market-${encodeURIComponent(market.id)}`;
       const where = [market.address, market.city, market.state, market.zip].filter(Boolean).join(", ");
+      const next = nextOccurrence(market, now);
+      const socials = (market.social_links ?? [])
+        .map((social) => `<a href="${escapeHtml(social.url)}">${escapeHtml(social.platform)}</a>`)
+        .join(" · ");
       const details = [
         `<p><strong>${escapeHtml(market.name)}</strong> — ${market.distance_miles} mi from ${escapeHtml(zip)}</p>`,
         where ? `<p>${escapeHtml(where)}</p>` : "",
+        next ? `<p><strong>Next open:</strong> ${escapeHtml(formatOccurrence(next))}</p>` : "",
         market.schedule ? `<p>Hours: ${escapeHtml(market.schedule)}</p>` : "",
+        `<p>Admission: ${escapeHtml(market.admission || "Not published — check with the market")}</p>`,
+        `<p>Vendor space: ${escapeHtml(market.vendor_fee || "Not published — check with the market")}</p>`,
+        socials ? `<p>Social: ${socials}</p>` : "",
         market.description ? `<p>${escapeHtml(market.description)}</p>` : "",
         `<p><a href="${escapeHtml(link)}">View listing</a></p>`,
         market.source === "openstreetmap"

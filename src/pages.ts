@@ -173,7 +173,7 @@ export function renderLlmsTxt(status: StatusData, proPrice: string): string {
   const base = status.baseUrl;
   return `# Flea Market Finder
 
-> Find flea markets across the United States by ZIP code and mile radius. Get a live RSS feed, a plain HTML status page, web push alerts, optional Pro email alerts, and MCP event sending.
+> Find flea markets across the United States by ZIP code and mile radius, with researched intel on when each market is open, entry and vendor costs, websites and social links. Get a live RSS feed, a plain HTML status page, advance market-open alerts, digests, optional Pro email alerts, and MCP event sending.
 
 Canonical site: ${base}
 Status page: ${base}/status
@@ -184,6 +184,8 @@ Markets indexed: ${status.markets} across ${status.states} states + DC
 ## What this service does
 
 - Search ${status.markets} flea markets by US ZIP code and radius (1–500 miles; common choices 10, 25, 50, 100, 250, 500).
+- Each listing carries market intel: machine-readable opening schedule and computed next open date/time in the market's local timezone, opening hours, admission cost, vendor space cost, website, social media links, and research sources. Unknown values are labelled "Not published" rather than guessed.
+- Saved-search alerts notify you before every flea market in your area opens: default individual mode sends one notification per market occurrence 24 hours before it opens (user-configurable). Digest mode sends at most N digests per day or per week, each listing all upcoming flea markets in the next 24 hours or 7 days. These are settings in the account area, never questions at sign-up.
 - Generate an RSS 2.0 feed for any ZIP + radius search, or a private token feed for a saved search.
 - Publish a human-readable HTML status page and machine-readable health JSON.
 - Send Web Push notifications to signed-up passkey users when new markets match their saved searches.
@@ -207,7 +209,10 @@ All API responses are JSON. No API key is needed for read-only market search.
 
 - GET /api/markets?zip=90210&miles=25&limit=50
   Returns center (ZIP, city, state, lat/lon), count, markets sorted nearest first, and an rss_url.
-  Each market: id, name, address, city, state, zip, lat, lon, distance_miles, schedule, website, phone, description, indoor, source, source_id, source_url.
+  Each market: id, name, address, city, state, zip, lat, lon, distance_miles, schedule, opening_hours, schedule_rules,
+  schedule_display, admission, vendor_fee, admission_display, vendor_fee_display, website, phone, social_links,
+  intel_sources, timezone, next_open, upcoming_opens, schedule_known, description, indoor, source, source_id, source_url.
+  next_open/upcoming_opens are computed in the market's local timezone; null next_open with schedule_known=false means no machine-readable schedule is published.
   source_url links to the exact OpenStreetMap node/way/relation for OSM listings, or to the matching entry on /sources for curated listings.
   Errors: 400 invalid_zip / invalid_miles, 404 zip_not_found.
 - GET /api/status: JSON snapshot used by the status page.
@@ -225,6 +230,12 @@ Accounts are passwordless and use WebAuthn passkeys (discoverable credentials su
 - POST /api/auth/logout, GET /api/me.
 - Saved searches (session required): GET/POST /api/searches, PATCH/DELETE /api/searches/{id}.
 - Web Push (session required): GET /api/push/key, POST /api/push/subscribe, POST /api/push/unsubscribe, POST /api/push/test.
+- Notification settings (session required, optional, never requested at sign-up):
+  - GET /api/settings/notifications → {enabled, mode, advance_hours, digest_frequency, digest_limit, last_digest_at}.
+  - PATCH /api/settings/notifications with any of enabled (boolean), mode ("individual" | "digest"), advance_hours (1–336, default 24), digest_frequency ("daily" | "weekly"), digest_limit (1–24 per day, 1–28 per week).
+  - Individual mode (default): one push notification for every upcoming flea market occurrence in your saved search areas, sent advance_hours before it opens. Each market occurrence alerts once.
+  - Digest mode: at most digest_limit notifications per day or per week (minimum spacing = period / limit). Each digest lists all upcoming flea markets in your saved searches during the next 24 hours (daily) or 7 days (weekly). Digest emails are sent only to Pro accounts with Pro email alerts enabled on a saved search.
+  - Delivery uses Web Push for all accounts. Email is optional and Pro-only: the Pro alert email is collected only when a Pro user adds one for email alerts, and email is sent only for saved searches with email_alerts=true.
 - Sessions are HttpOnly, SameSite=Lax cookies valid for 30 days.
 - No email is collected at signup. Signup asks only for a display name and creates a discoverable passkey. An email is stored only when an active Pro member adds one to turn on Pro email alerts. We never send marketing e-mail.
 
@@ -263,6 +274,7 @@ Accounts are passwordless and use WebAuthn passkeys (discoverable credentials su
 
 - Flea market listings come from a bundled OpenStreetMap snapshot (© OpenStreetMap contributors, ODbL 1.0) plus curated entries.
 - Every listing has a source_url. OSM listings link to the exact openstreetmap.org node/way/relation; curated listings link to their entry at ${base}/sources with its provenance note.
+- Market intel (schedules, admission, vendor fees, social links) is merged from OpenStreetMap tags, the curated market list, and researched overlays with per-market intel_sources links. Unknown fees are not invented; they display "Not published — check with the market".
 - The backend refreshes listings from the Overpass API and stores them in SQLite. Always confirm hours and dates with the market before traveling.
 - ZIP centroids come from the public zipcodes dataset (GeoNames / Creative Commons Attribution 4.0).
 

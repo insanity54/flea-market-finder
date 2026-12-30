@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import type { Db } from "./db";
 import { nowIso, tx } from "./db";
-import type { SeedMarket } from "./osm";
+import type { IntelSource, SeedMarket, SocialLink } from "./osm";
+import { formatOccurrence, getOccurrences, timezoneFor, zoneAbbreviation, type Occurrence } from "./schedule";
 import { boundingBox, haversineMiles, lookupZip, type ZipPlace } from "./util";
 
 export type MarketRow = {
@@ -18,13 +19,23 @@ export type MarketRow = {
   phone: string;
   description: string;
   indoor: number;
+  opening_hours: string;
+  schedule_rules: string;
+  admission: string;
+  vendor_fee: string;
+  social_links: string;
+  intel_sources: string;
   source: string;
   source_id: string;
   created_at: string;
   updated_at: string;
 };
 
-export type Market = Omit<MarketRow, "indoor"> & { indoor: boolean };
+export type Market = Omit<MarketRow, "indoor" | "social_links" | "intel_sources"> & {
+  indoor: boolean;
+  social_links: SocialLink[];
+  intel_sources: IntelSource[];
+};
 export type MarketWithDistance = Market & { distance_miles: number };
 
 export type SearchResult = {
@@ -35,8 +46,23 @@ export type SearchResult = {
   markets: MarketWithDistance[];
 };
 
+function parseJsonArray<T>(value: string | null | undefined): T[] {
+  if (!value) return [];
+  try {
+    const parsed = JSON.parse(value);
+    return Array.isArray(parsed) ? (parsed as T[]) : [];
+  } catch {
+    return [];
+  }
+}
+
 export function mapMarket(row: MarketRow): Market {
-  return { ...row, indoor: Boolean(row.indoor) };
+  return {
+    ...row,
+    indoor: Boolean(row.indoor),
+    social_links: parseJsonArray<SocialLink>(row.social_links),
+    intel_sources: parseJsonArray<IntelSource>(row.intel_sources),
+  };
 }
 
 /** Public link to where a listing came from: the exact OSM element, or the curated listing's source note. */
@@ -50,6 +76,36 @@ export function sourceUrlFor(
   return `${baseUrl}/sources#${market.id}`;
 }
 
+function occurrenceView(occ: Occurrence) {
+  return {
+    start: occ.start,
+    end: occ.end,
+    local_date: occ.local_date,
+    local_start: occ.local_start,
+    local_end: occ.local_end,
+    timezone: occ.timezone,
+    timezone_abbr: zoneAbbreviation(occ),
+    label: formatOccurrence(occ),
+  };
+}
+
+/** Add computed schedule/intel presentation fields used by the API, cards, MCP and RSS. */
+export function presentMarket<T extends MarketWithDistance>(market: T, baseUrl: string, now: Date = new Date()) {
+  const lookahead = new Date(now.getTime() + 200 * 86400_000);
+  const upcoming = getOccurrences(market, now, lookahead, 3).map(occurrenceView);
+  return {
+    ...market,
+    source_url: sourceUrlFor(market, baseUrl),
+    timezone: timezoneFor(market.lat, market.lon),
+    schedule_display: market.schedule || market.opening_hours || "Schedule not published",
+    admission_display: market.admission || "Not published — check with the market",
+    vendor_fee_display: market.vendor_fee || "Not published — check with the market",
+    next_open: upcoming[0] ?? null,
+    upcoming_opens: upcoming,
+    schedule_known: Boolean(market.opening_hours || market.schedule_rules),
+  };
+}
+
 export function loadSeedMarkets(seedPath: string): SeedMarket[] {
   const payload = JSON.parse(readFileSync(seedPath, "utf8")) as { markets: SeedMarket[] };
   if (!Array.isArray(payload.markets) || payload.markets.length === 0) {
@@ -58,20 +114,35 @@ export function loadSeedMarkets(seedPath: string): SeedMarket[] {
   return payload.markets;
 }
 
-const MARKET_COLUMNS =
-  "id, name, address, city, state, zip, lat, lon, schedule, website, phone, description, indoor, source, source_id, created_at, updated_at";
-const MARKET_PLACEHOLDERS = MARKET_COLUMNS.split(", ").map(() => "?").join(", ");
-const INSERT_MARKET = `INSERT OR IGNORE INTO markets (${MARKET_COLUMNS}) VALUES (${MARKET_PLACEHOLDERS})`;
+const SEED_COLUMNS = [
+  "id", "name", "address", "city", "state", "zip", "lat", "lon", "schedule", "opening_hours", "schedule_rules",
+  "admission", "vendor_fee", "social_links", "intel_sources", "website", "phone", "description", "indoor",
+  "source", "source_id", "created_at", "updated_at",
+];
+const SEED_UPDATE_COLUMNS = [
+  "name", "address", "city", "state", "zip", "lat", "lon", "schedule", "opening_hours", "schedule_rules",
+  "admission", "vendor_fee", "social_links", "intel_sources", "website", "phone", "description", "indoor", "updated_at",
+];
+const MARKET_PLACEHOLDERS = SEED_COLUMNS.map(() => "?").join(", ");
+const SEED_UPSERT = `INSERT INTO markets (${SEED_COLUMNS.join(", ")}) VALUES (${MARKET_PLACEHOLDERS})
+  ON CONFLICT(id) DO UPDATE SET ${SEED_UPDATE_COLUMNS.map((column) => `${column} = excluded.${column}`).join(", ")}`;
 
-/** Insert any seed entries not yet in SQLite. Existing rows are left alone so sync updates persist. */
+/** Insert new seed entries and refresh enrichment/intel on existing ones. */
 export function seedMarkets(db: Db, seedPath: string): { inserted: number; total: number } {
   const markets = loadSeedMarkets(seedPath);
   const now = nowIso();
-  const insert = db.query(INSERT_MARKET);
+  const upsert = db.query(SEED_UPSERT);
   const before = countMarkets(db);
   tx(db, () => {
     for (const m of markets) {
-      insert.run(m.id, m.name, m.address ?? "", m.city, m.state, m.zip, m.lat, m.lon, m.schedule ?? "", m.website ?? "", m.phone ?? "", m.description ?? "", m.indoor ? 1 : 0, m.source, m.source_id, now, now);
+      upsert.run(
+        m.id, m.name, m.address ?? "", m.city, m.state, m.zip, m.lat, m.lon,
+        m.schedule ?? "", m.opening_hours ?? "", m.schedule_rules ?? "",
+        m.admission ?? "", m.vendor_fee ?? "",
+        JSON.stringify(m.social_links ?? []), JSON.stringify(m.intel_sources ?? []),
+        m.website ?? "", m.phone ?? "", m.description ?? "", m.indoor ? 1 : 0,
+        m.source, m.source_id, now, now,
+      );
     }
   });
   const total = countMarkets(db);

@@ -67,7 +67,13 @@ try {
   if (sourceHref !== "https://www.openstreetmap.org/way/259715236") throw new Error(`Unexpected source href: ${sourceHref}`);
   const firstResult = await firstCard.innerText();
   if (!firstResult.includes("Shipshewana Auction & Flea Market")) throw new Error(`Unexpected first result: ${firstResult.slice(0, 120)}`);
-  step("Result cards include a Source link to the exact OpenStreetMap element");
+  const firstResultLower = firstResult.toLowerCase();
+  for (const needle of ["next open", "hours", "entry", "vendor space", "intel sources", "free entry; parking $5"]) {
+    if (!firstResultLower.includes(needle)) throw new Error(`Result card missing intel: ${needle}`);
+  }
+  const socialChip = firstCard.locator(".social-chip").first();
+  if (!(await socialChip.count())) throw new Error("Result card missing social links");
+  step("Result cards include source link, next-open date, hours, entry, vendor fee, socials and intel sources");
 
   await page.locator("#signupName").fill("E2E Picker");
   await page.getByRole("button", { name: "Create account with a passkey" }).click();
@@ -76,12 +82,28 @@ try {
   if (!accountText.includes("No email on file")) throw new Error("Passkey-only account should show no email on file");
   if (!accountText.includes("MCP server access")) throw new Error("Account area should show MCP panel");
   if (!accountText.includes("included with Pro")) throw new Error("MCP access should be gated behind Pro");
-  step("Passkey-only signup creates an account with no email and shows Pro-gated MCP access");
+  if (!accountText.includes("Upcoming market alerts")) throw new Error("Notification settings panel missing after signup");
+  const advanceValue = await page.locator("#notifyAdvance").inputValue();
+  if (advanceValue !== "24") throw new Error(`Default advance notice should be 24h, got ${advanceValue}`);
+  step("Passkey-only signup creates an account with no email; 24h advance default and Pro-gated MCP access shown");
+
+  // Change notification settings (never asked at signup): 12h advance, then digest twice daily.
+  await page.locator("#notifyAdvance").fill("12");
+  await page.getByRole("button", { name: "Save notification settings" }).click();
+  await page.getByText("Notification settings saved.").first().waitFor({ state: "visible", timeout: 10000 });
+  await page.locator("#notifyMode").selectOption("digest");
+  await page.locator("#notifyFreq").selectOption("daily");
+  await page.locator("#notifyLimit").fill("2");
+  await page.getByRole("button", { name: "Save notification settings" }).click();
+  await page.getByText("Notification settings saved.").first().waitFor({ state: "visible", timeout: 10000 });
+  const savedMode = await page.locator("#notifyMode").inputValue();
+  if (savedMode !== "digest") throw new Error("Digest mode did not persist");
+  step("Users can change advance notice and switch to a daily digest capped at N notifications per day");
 
   await page.locator("#saveLabel").fill("Weekend loop");
   await page.locator("#saveZip").fill("46565");
   await page.locator("#saveMiles").selectOption("50");
-  await page.locator("#account form").last().getByRole("button", { name: "Save", exact: true }).click();
+  await page.locator("#addSearchForm").getByRole("button", { name: "Save", exact: true }).click();
   const savedCard = page.locator(".saved-card", { hasText: "Weekend loop" });
   await savedCard.waitFor({ state: "visible", timeout: 10000 });
   const feedPath = (await savedCard.locator(".feed-url").innerText()).trim();
@@ -127,6 +149,10 @@ try {
   await page.getByText(/Event queued/).waitFor({ state: "visible", timeout: 10000 });
   await page.locator("td", { hasText: "Browser E2E event" }).waitFor({ state: "visible", timeout: 10000 });
   step("Admin dashboard sends a notification event");
+
+  await page.getByRole("button", { name: "Run notification scheduler" }).click();
+  await page.getByText(/Scheduler checked/).waitFor({ state: "visible", timeout: 15000 });
+  step("Admin can run the market notification scheduler on demand");
 
   await page.getByRole("button", { name: "Sign out" }).click();
   await page.getByRole("button", { name: "Sign in with admin passkey" }).waitFor({ state: "visible", timeout: 10000 });

@@ -8,7 +8,8 @@ import { nowIso } from "./db";
 import type { AuthService, UserRow } from "./auth";
 import { contactEmail, isPro } from "./auth";
 import type { Metrics } from "./metrics";
-import type { MarketWithDistance } from "./markets";
+import { searchMarkets, type MarketWithDistance } from "./markets";
+import { formatOccurrence, getOccurrences, nextOccurrence, type Occurrence } from "./schedule";
 import { escapeHtml, formatDateShort, lookupZip, haversineMiles, HttpError } from "./util";
 
 export type PushPayload = {
@@ -127,6 +128,54 @@ export class EmailService {
 }
 
 export type DeliveryCounts = { push_sent: number; push_failed: number; email_sent: number; email_failed: number };
+
+export type NotificationMode = "individual" | "digest";
+export type DigestFrequency = "daily" | "weekly";
+
+export type NotificationSettings = {
+  enabled: boolean;
+  mode: NotificationMode;
+  advance_hours: number;
+  digest_frequency: DigestFrequency;
+  digest_limit: number;
+  last_digest_at: string | null;
+};
+
+export type SchedulerSummary = {
+  ran_at: string;
+  users_checked: number;
+  individual_notifications: number;
+  digest_notifications: number;
+  push_sent: number;
+  push_failed: number;
+  email_sent: number;
+  email_failed: number;
+};
+
+type UpcomingEntry = {
+  market: MarketWithDistance;
+  search: SearchRow;
+  occurrence: Occurrence;
+  email_alerts: boolean;
+};
+
+function clampInt(value: unknown, fallback: number, min: number, max: number): number {
+  const parsed = Number.parseInt(String(value ?? ""), 10);
+  if (!Number.isFinite(parsed)) return fallback;
+  return Math.min(max, Math.max(min, parsed));
+}
+
+export function settingsFromUser(user: Pick<UserRow, "notifications_enabled" | "notification_mode" | "advance_hours" | "digest_frequency" | "digest_limit" | "last_digest_at">): NotificationSettings {
+  const frequency: DigestFrequency = user.digest_frequency === "weekly" ? "weekly" : "daily";
+  return {
+    enabled: user.notifications_enabled !== 0,
+    mode: user.notification_mode === "digest" ? "digest" : "individual",
+    advance_hours: clampInt(user.advance_hours, 24, 1, 336),
+    digest_frequency: frequency,
+    digest_limit: clampInt(user.digest_limit, 1, 1, frequency === "weekly" ? 28 : 24),
+    last_digest_at: user.last_digest_at ?? null,
+  };
+}
 
 export class NotificationService {
   constructor(
@@ -407,6 +456,214 @@ You are receiving this because you enabled email alerts on your Flea Market Find
       email_failed: emailFailed,
       created_at: now,
     };
+  }
+
+  getNotificationSettings(userId: string): NotificationSettings {
+    const user = this.auth.getUserById(userId);
+    if (!user) throw new HttpError(404, "user_not_found", "User not found.");
+    return settingsFromUser(user);
+  }
+
+  updateNotificationSettings(userId: string, input: Record<string, unknown>): NotificationSettings {
+    const user = this.auth.getUserById(userId);
+    if (!user) throw new HttpError(404, "user_not_found", "User not found.");
+    const current = settingsFromUser(user);
+    let mode: NotificationMode = current.mode;
+    if (input.mode !== undefined) {
+      if (input.mode !== "individual" && input.mode !== "digest") throw new HttpError(400, "invalid_mode", "Notification mode must be individual or digest.");
+      mode = input.mode;
+    }
+    let enabled = current.enabled;
+    if (input.enabled !== undefined) {
+      if (![true, false, 1, 0, "true", "false"].includes(input.enabled as any)) throw new HttpError(400, "invalid_enabled", "enabled must be true or false.");
+      enabled = input.enabled === true || input.enabled === 1 || input.enabled === "true";
+    }
+    let advanceHours = current.advance_hours;
+    if (input.advance_hours !== undefined) {
+      const parsed = Number(input.advance_hours);
+      if (!Number.isInteger(parsed) || parsed < 1 || parsed > 336) throw new HttpError(400, "invalid_advance_hours", "Advance notice must be a whole number of hours between 1 and 336.");
+      advanceHours = parsed;
+    }
+    let frequency: DigestFrequency = current.digest_frequency;
+    if (input.digest_frequency !== undefined) {
+      if (input.digest_frequency !== "daily" && input.digest_frequency !== "weekly") throw new HttpError(400, "invalid_digest_frequency", "Digest frequency must be daily or weekly.");
+      frequency = input.digest_frequency;
+    }
+    const maxLimit = frequency === "weekly" ? 28 : 24;
+    let limit = Math.min(current.digest_limit, maxLimit);
+    if (input.digest_limit !== undefined) {
+      const parsed = Number(input.digest_limit);
+      if (!Number.isInteger(parsed) || parsed < 1 || parsed > maxLimit) throw new HttpError(400, "invalid_digest_limit", `Digest limit must be between 1 and ${maxLimit} per ${frequency === "weekly" ? "week" : "day"}.`);
+      limit = parsed;
+    }
+    const resetDigest = frequency !== current.digest_frequency || limit !== current.digest_limit;
+    const now = nowIso();
+    this.db
+      .query(
+        `UPDATE users SET notifications_enabled = ?, notification_mode = ?, advance_hours = ?, digest_frequency = ?, digest_limit = ?,
+           last_digest_at = CASE WHEN ? = 1 THEN NULL ELSE last_digest_at END, updated_at = ? WHERE id = ?`,
+      )
+      .run(enabled ? 1 : 0, mode, advanceHours, frequency, limit, resetDigest ? 1 : 0, now, userId);
+    return this.getNotificationSettings(userId);
+  }
+
+  private upcomingForUser(userId: string, from: Date, to: Date, maxEntries = 80): UpcomingEntry[] {
+    const searches = this.db.query<SearchRow, [string]>("SELECT * FROM saved_searches WHERE user_id = ? ORDER BY created_at").all(userId);
+    const byKey = new Map<string, UpcomingEntry>();
+    for (const search of searches) {
+      const result = searchMarkets(this.db, search.zip, search.miles, 500);
+      if (!result) continue;
+      for (const market of result.markets) {
+        const occurrences = getOccurrences(market, from, to, 8);
+        for (const occurrence of occurrences) {
+          const key = `${market.id}|${occurrence.start}`;
+          const existing = byKey.get(key);
+          if (existing) {
+            if (search.email_alerts === 1) existing.email_alerts = true;
+            continue;
+          }
+          byKey.set(key, { market, search, occurrence, email_alerts: search.email_alerts === 1 });
+        }
+      }
+    }
+    return [...byKey.values()].sort((a, b) => a.occurrence.start.localeCompare(b.occurrence.start)).slice(0, maxEntries);
+  }
+
+  private shouldEmail(user: UserRow, entries: UpcomingEntry[]): boolean {
+    return isPro(user) && Boolean(contactEmail(user)) && entries.some((entry) => entry.email_alerts);
+  }
+
+  /** Individual mode (default): one notification per matching market occurrence, advance_hours before it opens. */
+  private async runIndividualForUser(user: UserRow, now: Date): Promise<Omit<SchedulerSummary, "ran_at" | "users_checked">> {
+    const out = { individual_notifications: 0, digest_notifications: 0, push_sent: 0, push_failed: 0, email_sent: 0, email_failed: 0 };
+    const advanceHours = clampInt(user.advance_hours, 24, 1, 336);
+    const to = new Date(now.getTime() + advanceHours * 3600_000);
+    const entries = this.upcomingForUser(user.id, now, to, 100);
+    const logCheck = this.db.query<{ x: number }, [string, string, string]>(
+      "SELECT 1 AS x FROM market_notification_log WHERE user_id = ? AND market_id = ? AND occurrence_start = ?",
+    );
+    const logInsert = this.db.query("INSERT OR IGNORE INTO market_notification_log (user_id, market_id, occurrence_start, sent_at) VALUES (?, ?, ?, ?)");
+    for (const entry of entries) {
+      if (logCheck.get(user.id, entry.market.id, entry.occurrence.start)) continue;
+      const when = formatOccurrence(entry.occurrence);
+      const admission = entry.market.admission || "Not published";
+      const url = `/?zip=${entry.search.zip}&miles=${entry.search.miles}#market-${entry.market.id}`;
+      const title = `${entry.market.name} opens soon`;
+      const body = `${when} · ${entry.market.distance_miles} mi from ${entry.search.zip} · Entry: ${admission}`;
+      const push = await this.sendPushToUser(user.id, { title, body, url, tag: `market-${entry.market.id}-${entry.occurrence.start}` }, null);
+      let emailSent = 0;
+      let emailFailed = 0;
+      if (this.shouldEmail(user, [entry])) {
+        const bodyHtml = `<p style="margin:0 0 12px;font-family:system-ui,sans-serif"><strong>${escapeHtml(when)}</strong><br>${escapeHtml(entry.market.name)} · ${entry.market.distance_miles} mi from ${escapeHtml(entry.search.zip)}<br>${escapeHtml([entry.market.address, entry.market.city, entry.market.state].filter(Boolean).join(", "))}</p>
+          <p style="margin:0 0 6px;font-family:system-ui,sans-serif"><strong>Admission:</strong> ${escapeHtml(admission)}</p>
+          <p style="margin:0 0 6px;font-family:system-ui,sans-serif"><strong>Vendor space:</strong> ${escapeHtml(entry.market.vendor_fee || "Not published")}</p>
+          ${entry.market.website ? `<p style="margin:0;font-family:system-ui,sans-serif"><a href="${escapeHtml(entry.market.website)}">Market website</a></p>` : ""}`;
+        const html = this.emailHtml(title, `A flea market in your saved search opens in about ${advanceHours} hour${advanceHours === 1 ? "" : "s"}.`, bodyHtml, `${this.config.baseUrl}${url}`, "Open market details");
+        const ok = await this.sendEmailToUser(user, title, html, `${title}\n${body}\n${this.config.baseUrl}${url}`, null);
+        if (ok) emailSent = 1;
+        else emailFailed = 1;
+      }
+      out.push_sent += push.sent;
+      out.push_failed += push.failed;
+      out.email_sent += emailSent;
+      out.email_failed += emailFailed;
+      if (push.sent > 0 || emailSent > 0) {
+        logInsert.run(user.id, entry.market.id, entry.occurrence.start, now.toISOString());
+        out.individual_notifications += 1;
+      }
+    }
+    return out;
+  }
+
+  /** Digest mode: at most digest_limit digests per day/week, each covering all upcoming markets in that period. */
+  private async runDigestForUser(user: UserRow, now: Date): Promise<Omit<SchedulerSummary, "ran_at" | "users_checked">> {
+    const out = { individual_notifications: 0, digest_notifications: 0, push_sent: 0, push_failed: 0, email_sent: 0, email_failed: 0 };
+    const frequency: DigestFrequency = user.digest_frequency === "weekly" ? "weekly" : "daily";
+    const periodMs = frequency === "weekly" ? 7 * 86400_000 : 86400_000;
+    const maxLimit = frequency === "weekly" ? 28 : 24;
+    const limit = clampInt(user.digest_limit, 1, 1, maxLimit);
+    const minInterval = Math.floor(periodMs / limit);
+    if (user.last_digest_at) {
+      const last = new Date(user.last_digest_at).getTime();
+      if (Number.isFinite(last) && now.getTime() - last < minInterval) return out;
+    }
+    const entries = this.upcomingForUser(user.id, now, new Date(now.getTime() + periodMs), 100);
+    if (entries.length === 0) return out;
+    const windowLabel = frequency === "weekly" ? "next 7 days" : "next 24 hours";
+    const unit = frequency === "weekly" ? "week" : "day";
+    const count = entries.length;
+    const title = `${count} upcoming flea market${count === 1 ? "" : "s"} — ${windowLabel}`;
+    const shown = entries.slice(0, 10);
+    const pushLines = shown.map((entry) => `• ${entry.market.name} — ${formatOccurrence(entry.occurrence)} (${entry.market.distance_miles} mi)`);
+    if (count > shown.length) pushLines.push(`+ ${count - shown.length} more in your saved searches`);
+    let pushBody = pushLines.join("\n");
+    if (pushBody.length > 1100) pushBody = `${pushBody.slice(0, 1080)}…`;
+    const first = entries[0];
+    const url = `/?zip=${first.search.zip}&miles=${first.search.miles}#upcoming`;
+    const push = await this.sendPushToUser(user.id, { title, body: pushBody, url, tag: `digest-${user.id}-${now.toISOString().slice(0, 13)}` }, null);
+    let emailSent = 0;
+    let emailFailed = 0;
+    if (this.shouldEmail(user, entries)) {
+      const rows = entries
+        .slice(0, 50)
+        .map(
+          (entry) =>
+            `<tr><td style="padding:10px 8px 10px 0;border-bottom:1px solid #eee5d5;vertical-align:top"><strong>${escapeHtml(entry.market.name)}</strong><br><span style="color:#5d6a61;font-size:14px;font-family:system-ui,sans-serif">${escapeHtml(formatOccurrence(entry.occurrence))} · ${entry.market.distance_miles} mi from ${escapeHtml(entry.search.zip)}</span><br><span style="color:#5d6a61;font-size:13px;font-family:system-ui,sans-serif">Entry: ${escapeHtml(entry.market.admission || "Not published")} · Vendor: ${escapeHtml(entry.market.vendor_fee || "Not published")}</span></td></tr>`,
+        )
+        .join("");
+      const html = this.emailHtml(
+        title,
+        `Your ${frequency} digest of upcoming flea markets (${windowLabel}). You receive at most ${limit} digest${limit === 1 ? "" : "s"} per ${unit}.`,
+        `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows}</table>`,
+        `${this.config.baseUrl}${url}`,
+        "See upcoming flea markets",
+      );
+      const text = [title, "", ...entries.map((entry) => `- ${entry.market.name} — ${formatOccurrence(entry.occurrence)} (${entry.market.distance_miles} mi from ${entry.search.zip})`), "", `${this.config.baseUrl}${url}`].join("\n");
+      const ok = await this.sendEmailToUser(user, title, html, text, null);
+      if (ok) emailSent = 1;
+      else emailFailed = 1;
+    }
+    out.push_sent += push.sent;
+    out.push_failed += push.failed;
+    out.email_sent += emailSent;
+    out.email_failed += emailFailed;
+    if (push.sent > 0 || emailSent > 0) {
+      this.db.query("UPDATE users SET last_digest_at = ? WHERE id = ?").run(now.toISOString(), user.id);
+      out.digest_notifications += 1;
+    }
+    return out;
+  }
+
+  async runNotificationScheduler(now: Date = new Date()): Promise<SchedulerSummary> {
+    const users = this.db.query<UserRow, []>("SELECT * FROM users ORDER BY created_at").all();
+    const summary: SchedulerSummary = {
+      ran_at: now.toISOString(),
+      users_checked: users.length,
+      individual_notifications: 0,
+      digest_notifications: 0,
+      push_sent: 0,
+      push_failed: 0,
+      email_sent: 0,
+      email_failed: 0,
+    };
+    for (const user of users) {
+      if (user.notifications_enabled === 0) continue;
+      const hasSearch = this.db.query<{ n: number }, [string]>("SELECT COUNT(*) AS n FROM saved_searches WHERE user_id = ?").get(user.id)?.n ?? 0;
+      if (hasSearch === 0) continue;
+      const result = user.notification_mode === "digest" ? await this.runDigestForUser(user, now) : await this.runIndividualForUser(user, now);
+      summary.individual_notifications += result.individual_notifications;
+      summary.digest_notifications += result.digest_notifications;
+      summary.push_sent += result.push_sent;
+      summary.push_failed += result.push_failed;
+      summary.email_sent += result.email_sent;
+      summary.email_failed += result.email_failed;
+    }
+    this.metrics.increment("fleamarketfinder_notification_scheduler_runs_total", "Market notification scheduler runs.");
+    if (summary.individual_notifications + summary.digest_notifications > 0) {
+      this.metrics.increment("fleamarketfinder_market_notifications_total", "Individual market notifications sent.", {}, summary.individual_notifications);
+      this.metrics.increment("fleamarketfinder_digest_notifications_total", "Digest notifications sent.", {}, summary.digest_notifications);
+    }
+    return summary;
   }
 
   async sendTestPush(userId: string) {

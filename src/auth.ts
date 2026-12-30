@@ -40,6 +40,12 @@ export type UserRow = {
   name: string;
   role: string;
   pro_until: string | null;
+  notification_mode: string;
+  advance_hours: number;
+  digest_frequency: string;
+  digest_limit: number;
+  last_digest_at: string | null;
+  notifications_enabled: number;
   created_at: string;
   updated_at: string;
 };

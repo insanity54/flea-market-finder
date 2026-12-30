@@ -15,7 +15,7 @@ RUN bun install --frozen-lockfile --production
 COPY tsconfig.json ./
 COPY src ./src
 COPY public ./public
-COPY data/seed-markets.json data/curated-markets.json ./data/
+COPY data/seed-markets.json data/curated-markets.json data/market-intel.json ./data/
 
 # curl is used by Coolify's container healthcheck probe.
 RUN apk add --no-cache curl && mkdir -p /app/storage && chown -R bun:bun /app

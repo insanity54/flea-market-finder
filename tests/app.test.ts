@@ -207,6 +207,49 @@ describe("public search, RSS, status, metrics and llms.txt", () => {
     expect(html).toContain("opendatacommons.org/licenses/odbl");
   });
 
+  test("market intel includes next open dates, hours, admission, vendor fees, website, socials and sources", async () => {
+    const livermore = await (await call("/api/markets?zip=94551&miles=25&limit=100")).json();
+    const paris = livermore.markets.find((m: any) => m.name === "Paris Flea Market" && m.city === "Livermore");
+    expect(paris).toBeTruthy();
+    expect(paris.opening_hours).toBe("");
+    expect(paris.schedule_rules).toContain("monthly_second_weekend");
+    expect(paris.schedule_display).toContain("Second Thursday");
+    expect(paris.admission_display).toBe("Free");
+    expect(paris.vendor_fee_display).toContain("Not published");
+    expect(paris.website).toBe("https://www.parisfleamarket.com/");
+    expect(paris.social_links.map((s: any) => s.platform).sort()).toEqual(["facebook", "instagram", "pinterest"]);
+    expect(paris.intel_sources.length).toBeGreaterThanOrEqual(2);
+    expect(paris.next_open).toBeTruthy();
+    expect(["15:00", "16:00"]).toContain(paris.next_open.local_start);
+    expect(paris.next_open.local_date.endsWith("-07") || paris.next_open.local_date.endsWith("-08") || paris.next_open.local_date.endsWith("-09") || paris.next_open.local_date.endsWith("-10") || paris.next_open.local_date.endsWith("-11") || paris.next_open.local_date.endsWith("-12")).toBe(true);
+    expect(paris.upcoming_opens.length).toBe(3);
+    expect(paris.upcoming_opens[0].label).toContain("–");
+
+    const cda = await (await call("/api/markets?zip=83814&miles=25&limit=100")).json();
+    const cdaFlea = cda.markets.find((m: any) => m.name.includes("CDA Flea"));
+    expect(cdaFlea).toBeTruthy();
+    expect(cdaFlea.vendor_fee_display).toContain("$80");
+    expect(cdaFlea.social_links.map((s: any) => s.platform).sort()).toEqual(["facebook", "instagram"]);
+    expect(cdaFlea.website).toBe("https://www.cdaflea.com/");
+    const cdaParis = cda.markets.find((m: any) => m.name === "Paris Flea Market");
+    expect(cdaParis.admission_display).toBe("Free");
+    expect(cdaParis.phone).toBe("+1 208-659-3121");
+    expect(cdaParis.next_open).toBeTruthy(); // open daily, with day-specific hours
+
+    const ships = await (await call("/api/markets?zip=46565&miles=50")).json();
+    const shipshewana = ships.markets.find((m: any) => m.name.includes("Shipshewana Auction"));
+    expect(shipshewana.schedule_display).toContain("Tue & Wed");
+    expect(shipshewana.admission_display).toContain("parking $5");
+    expect(shipshewana.social_links.length).toBe(4);
+
+    const la = await (await call("/api/markets?zip=90210&miles=25&limit=100")).json();
+    const rose = la.markets.find((m: any) => m.name === "Rose Bowl Flea Market");
+    expect(rose.admission_display).toContain("$15");
+    expect(rose.vendor_fee_display).toContain("$125");
+    expect(rose.next_open.local_start).toBe("05:00");
+    expect(rose.social_links.some((s: any) => s.platform === "instagram")).toBe(true);
+  });
+
   test("search validates ZIP and radius", async () => {
     expect((await call("/api/markets?zip=abc&miles=25")).status).toBe(400);
     expect((await call("/api/markets?zip=00000&miles=25")).status).toBe(404);

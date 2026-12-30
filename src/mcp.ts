@@ -9,7 +9,7 @@ import { isPro } from "./auth";
 import type { Metrics } from "./metrics";
 import type { NotificationService } from "./notifications";
 import type { StatusData } from "./pages";
-import { searchMarkets, sourceUrlFor } from "./markets";
+import { presentMarket, searchMarkets } from "./markets";
 import { HttpError, json, safeEqual, sha256Hex } from "./util";
 
 export type McpDeps = {
@@ -63,22 +63,31 @@ function buildServer(deps: McpDeps, principal: McpPrincipal): McpServer {
         center: result.center,
         count: result.count,
         rss_url: `${deps.config.baseUrl}/rss?zip=${zip}&miles=${radius}`,
-        markets: result.markets.map((m) => ({
-          id: m.id,
-          name: m.name,
-          address: m.address,
-          city: m.city,
-          state: m.state,
-          zip: m.zip,
-          lat: m.lat,
-          lon: m.lon,
-          distance_miles: m.distance_miles,
-          schedule: m.schedule,
-          website: m.website,
-          indoor: m.indoor,
-          source: m.source,
-          source_url: sourceUrlFor(m, deps.config.baseUrl),
-        })),
+        markets: result.markets.map((m) => {
+          const view = presentMarket(m, deps.config.baseUrl);
+          return {
+            id: view.id,
+            name: view.name,
+            address: view.address,
+            city: view.city,
+            state: view.state,
+            zip: view.zip,
+            lat: view.lat,
+            lon: view.lon,
+            distance_miles: view.distance_miles,
+            schedule: view.schedule_display,
+            next_open: view.next_open,
+            upcoming_opens: view.upcoming_opens,
+            admission: view.admission_display,
+            vendor_fee: view.vendor_fee_display,
+            website: view.website,
+            social_links: view.social_links,
+            phone: view.phone,
+            indoor: view.indoor,
+            source: view.source,
+            source_url: view.source_url,
+          };
+        }),
       });
     },
   );

@@ -193,5 +193,87 @@
     "schedule": "Tue, Sat and Sun",
     "website": "https://www.ricesmarket.com/",
     "description": "Bucks County country market with produce stands, antiques, collectibles and flea market tables."
+  },
+  {
+    "id": "curated-paris-flea-market-livermore",
+    "name": "Paris Flea Market",
+    "address": "535 Leisure St",
+    "city": "Livermore",
+    "state": "CA",
+    "zip": "94551",
+    "lat": 37.7096891,
+    "lon": -121.7184535,
+    "schedule": "Second Thursday\u2013Sunday of each month: Thu 4\u20138pm, Fri\u2013Sat 9am\u20135pm, Sun 10am\u20134pm",
+    "opening_hours": "",
+    "schedule_rules": "{\"kind\":\"monthly_second_weekend\",\"times\":{\"Thu\":\"16:00-20:00\",\"Fri\":\"09:00-17:00\",\"Sat\":\"09:00-17:00\",\"Sun\":\"10:00-16:00\"}}",
+    "admission": "Free",
+    "vendor_fee": "Not published \u2014 spaces are rented monthly; contact the organizer",
+    "website": "https://www.parisfleamarket.com/",
+    "phone": "+1 925-960-0400",
+    "description": "Livermore's monthly vintage home-decor flea market, open just 3\u00bd days a month. Around 35 vendors fill the shop with French, farmhouse, shabby-chic and rustic finds.",
+    "indoor": true,
+    "social_links": [
+      {
+        "platform": "facebook",
+        "url": "https://www.facebook.com/ParisFleaMarket.HomeDecor"
+      },
+      {
+        "platform": "instagram",
+        "url": "https://www.instagram.com/parisfleamarket"
+      },
+      {
+        "platform": "pinterest",
+        "url": "https://www.pinterest.com/fleamarketpfm"
+      }
+    ],
+    "intel_sources": [
+      {
+        "label": "Paris Flea Market \u2014 2027 open dates",
+        "url": "https://www.parisfleamarket.com/openings"
+      },
+      {
+        "label": "Paris Flea Market \u2014 vendor info",
+        "url": "https://www.parisfleamarket.com/vendor"
+      }
+    ]
+  },
+  {
+    "id": "curated-cda-flea",
+    "name": "Coeur d'Alene Flea Market (CDA Flea)",
+    "address": "720 E Young Ave (Museum of North Idaho)",
+    "city": "Coeur d'Alene",
+    "state": "ID",
+    "zip": "83814",
+    "lat": 47.6698684,
+    "lon": -116.7762977,
+    "schedule": "Second + last Sundays, May\u2013September, 10am\u20133pm",
+    "opening_hours": "May-Sep Su[2,-1] 10:00-15:00",
+    "schedule_rules": "",
+    "admission": "Not published \u2014 check with the organizer",
+    "vendor_fee": "$80/event (10x10) \u00b7 $160/event (10x20) \u00b7 $700 full season \u00b7 $400 half-season (second or last Sundays)",
+    "website": "https://www.cdaflea.com/",
+    "phone": "",
+    "description": "Community flea market with 60+ vendors of vintage, antiques, handmade goods and artisan food at the Museum of North Idaho. Two Sundays a month, May through September.",
+    "indoor": false,
+    "social_links": [
+      {
+        "platform": "instagram",
+        "url": "https://www.instagram.com/cdaflea/"
+      },
+      {
+        "platform": "facebook",
+        "url": "https://www.facebook.com/cdaflea/"
+      }
+    ],
+    "intel_sources": [
+      {
+        "label": "CDA Flea \u2014 official site",
+        "url": "https://www.cdaflea.com/"
+      },
+      {
+        "label": "CDA Flea \u2014 vendor application & fees",
+        "url": "https://www.cdaflea.com/sell"
+      }
+    ]
   }
 ]

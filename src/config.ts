@@ -15,6 +15,7 @@ export type AppConfig = {
   rpName: string;
   dbPath: string;
   seedPath: string;
+  intelPath: string;
   sessionDays: number;
   secureCookies: boolean;
   vapid: {
@@ -96,6 +97,7 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
     rpName: (env.RP_NAME || APP_NAME).trim(),
     dbPath: env.DB_PATH || join(process.cwd(), "var", "flea-market-finder.db"),
     seedPath: env.SEED_PATH || join(import.meta.dir, "..", "data", "seed-markets.json"),
+    intelPath: env.INTEL_PATH || join(import.meta.dir, "..", "data", "market-intel.json"),
     sessionDays: int(env.SESSION_DAYS, 30, 1, 365),
     secureCookies: bool(env.COOKIE_SECURE, baseUrl.startsWith("https://")),
     vapid: {

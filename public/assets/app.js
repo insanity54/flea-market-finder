@@ -82,6 +82,10 @@ function fleaMarketFinderApp() {
     emailBusy: false,
     emailMessage: { type: "", text: "" },
 
+    notifyForm: { enabled: true, mode: "individual", advance_hours: 24, digest_frequency: "daily", digest_limit: 1 },
+    settingsBusy: false,
+    settingsMessage: { type: "", text: "" },
+
     saveForm: { label: "", zip: "", miles: 25, email_alerts: false },
     searchBusy: false,
     searchMessage: { type: "", text: "" },
@@ -156,6 +160,15 @@ function fleaMarketFinderApp() {
           this.saveForm.miles = this.miles || 25;
           if (this.me.user.email) this.alertEmail = this.me.user.email;
           this.editingAlertEmail = !this.me.user.email;
+          if (this.me.notifications) {
+            this.notifyForm = {
+              enabled: Boolean(this.me.notifications.enabled),
+              mode: this.me.notifications.mode || "individual",
+              advance_hours: this.me.notifications.advance_hours || 24,
+              digest_frequency: this.me.notifications.digest_frequency || "daily",
+              digest_limit: this.me.notifications.digest_limit || 1,
+            };
+          }
         }
       } catch (error) {
         if (error instanceof ApiError && error.status === 401) {
@@ -500,6 +513,48 @@ function fleaMarketFinderApp() {
         this.notify(message, "error");
       } finally {
         this.pushBusy = false;
+      }
+    },
+
+    socialLabel(platform) {
+      const labels = { facebook: "Facebook", instagram: "Instagram", twitter: "X / Twitter", youtube: "YouTube", tiktok: "TikTok", pinterest: "Pinterest" };
+      return labels[platform] || platform;
+    },
+
+    async saveNotificationSettings() {
+      this.settingsMessage = { type: "", text: "" };
+      if (!this.me) return;
+      const advance = Number(this.notifyForm.advance_hours);
+      if (!Number.isInteger(advance) || advance < 1 || advance > 336) {
+        this.settingsMessage = { type: "error", text: "Advance notice must be a whole number of hours between 1 and 336." };
+        return;
+      }
+      const maxLimit = this.notifyForm.digest_frequency === "weekly" ? 28 : 24;
+      const limit = Number(this.notifyForm.digest_limit);
+      if (!Number.isInteger(limit) || limit < 1 || limit > maxLimit) {
+        this.settingsMessage = { type: "error", text: `Digest limit must be between 1 and ${maxLimit} per ${this.notifyForm.digest_frequency === "weekly" ? "week" : "day"}.` };
+        return;
+      }
+      this.settingsBusy = true;
+      try {
+        const result = await api("/api/settings/notifications", {
+          method: "PATCH",
+          body: {
+            enabled: Boolean(this.notifyForm.enabled),
+            mode: this.notifyForm.mode,
+            advance_hours: advance,
+            digest_frequency: this.notifyForm.digest_frequency,
+            digest_limit: limit,
+          },
+        });
+        await this.loadMe();
+        this.settingsMessage = { type: "success", text: "Notification settings saved." };
+        this.notify("Notification settings saved.");
+      } catch (error) {
+        this.settingsMessage = { type: "error", text: error.message || "Could not save notification settings." };
+        this.notify(this.settingsMessage.text, "error");
+      } finally {
+        this.settingsBusy = false;
       }
     },
 

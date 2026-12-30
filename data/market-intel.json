@@ -1,0 +1,252 @@
+[
+  {
+    "id": "osm-node-10061824377",
+    "schedule": "Open daily (vintage & antique shop): Mon 10am\u20134pm, Tue\u2013Fri 11am\u20135pm, Sat 10am\u20135pm, Sun 12\u20133pm",
+    "opening_hours": "Mo 10:00-16:00; Tu-Fr 11:00-17:00; Sa 10:00-17:00; Su 12:00-15:00",
+    "schedule_rules": "",
+    "admission": "Free",
+    "vendor_fee": "Not published \u2014 contact the shop about booth or consignment space",
+    "phone": "+1 208-659-3121",
+    "address": "4055 N Government Way",
+    "zip": "83814",
+    "lat": 47.717645,
+    "lon": -116.786773,
+    "description": "Coeur d'Alene antique and vintage shop open daily with furniture, home decor and collectibles. (The monthly 3\u00bd-day Paris Flea Market is in Livermore, California.)",
+    "intel_sources": [
+      {
+        "label": "MapQuest \u2014 Paris Flea Market, Coeur d'Alene",
+        "url": "https://www.mapquest.com/us/idaho/paris-flea-market-376886141"
+      },
+      {
+        "label": "Yelp \u2014 Paris Flea Market, Coeur d'Alene",
+        "url": "https://www.yelp.com/biz/paris-flea-market-coeur-d-alene-2"
+      }
+    ]
+  },
+  {
+    "id": "osm-way-259715236",
+    "schedule": "Tue & Wed, May\u2013September, 8am\u20134pm ET (plus select holiday and weekend dates)",
+    "opening_hours": "May-Sep Tu,We 08:00-16:00",
+    "schedule_rules": "",
+    "admission": "Free entry; parking $5 per vehicle",
+    "vendor_fee": "Not published online \u2014 see the vendor page",
+    "website": "https://shipshewanatradingplace.com/flea-market/",
+    "social_links": [
+      {
+        "platform": "facebook",
+        "url": "https://www.facebook.com/ShipshewanaFleaMarket/"
+      },
+      {
+        "platform": "twitter",
+        "url": "https://x.com/shipshefleamkt"
+      },
+      {
+        "platform": "instagram",
+        "url": "https://www.instagram.com/shipshewana_flea_market"
+      },
+      {
+        "platform": "pinterest",
+        "url": "https://www.pinterest.com/shipshefleamkt/"
+      }
+    ],
+    "intel_sources": [
+      {
+        "label": "Shipshewana Flea Market \u2014 official visitor info",
+        "url": "https://shipshewanatradingplace.com/flea-market/"
+      },
+      {
+        "label": "Shipshewana \u2014 become a vendor",
+        "url": "https://shipshewanatradingplace.com/flea-market/become-a-vendor"
+      }
+    ]
+  },
+  {
+    "id": "curated-first-monday-canton",
+    "schedule": "Thu\u2013Sun before the first Monday of each month; Thu\u2013Sat 8am\u20135pm, Sun 8am\u20134pm",
+    "opening_hours": "",
+    "schedule_rules": "{\"kind\":\"first_monday_week\",\"times\":{\"Thu\":\"08:00-17:00\",\"Fri\":\"08:00-17:00\",\"Sat\":\"08:00-17:00\",\"Sun\":\"08:00-16:00\"}}",
+    "admission": "Free admission; parking $5\u2013$20 per vehicle depending on lot",
+    "vendor_fee": "Varies by lot/space \u2014 call (903) 567-6556",
+    "website": "https://www.firstmondaycanton.com/",
+    "social_links": [
+      {
+        "platform": "facebook",
+        "url": "https://www.facebook.com/FMTradeDays"
+      },
+      {
+        "platform": "instagram",
+        "url": "https://www.instagram.com/firstmondaytradedays"
+      },
+      {
+        "platform": "twitter",
+        "url": "https://twitter.com/CantonTx"
+      },
+      {
+        "platform": "youtube",
+        "url": "https://www.youtube.com/channel/UCHMrygerJ__wviqxqmcXJPw"
+      }
+    ],
+    "intel_sources": [
+      {
+        "label": "First Monday \u2014 hours & admission",
+        "url": "https://www.cantontxfirstmonday.com/first-monday-trade-days-hours.htm"
+      },
+      {
+        "label": "First Monday \u2014 become a vendor",
+        "url": "https://www.firstmondaycanton.com/become-a-vendor"
+      }
+    ]
+  },
+  {
+    "id": "curated-brimfield",
+    "schedule": "2027 show weeks: May 11\u201316, July 13\u201318, September 7\u201312 (hours vary by field)",
+    "opening_hours": "",
+    "schedule_rules": "{\"kind\":\"dates\",\"dates\":[{\"date\":\"2027-05-11\",\"start\":\"09:00\",\"end\":\"17:00\"},{\"date\":\"2027-05-12\",\"start\":\"09:00\",\"end\":\"17:00\"},{\"date\":\"2027-05-13\",\"start\":\"09:00\",\"end\":\"17:00\"},{\"date\":\"2027-05-14\",\"start\":\"09:00\",\"end\":\"17:00\"},{\"date\":\"2027-05-15\",\"start\":\"09:00\",\"end\":\"17:00\"},{\"date\":\"2027-05-16\",\"start\":\"09:00\",\"end\":\"17:00\"},{\"date\":\"2027-07-13\",\"start\":\"09:00\",\"end\":\"17:00\"},{\"date\":\"2027-07-14\",\"start\":\"09:00\",\"end\":\"17:00\"},{\"date\":\"2027-07-15\",\"start\":\"09:00\",\"end\":\"17:00\"},{\"date\":\"2027-07-16\",\"start\":\"09:00\",\"end\":\"17:00\"},{\"date\":\"2027-07-17\",\"start\":\"09:00\",\"end\":\"17:00\"},{\"date\":\"2027-07-18\",\"start\":\"09:00\",\"end\":\"17:00\"},{\"date\":\"2027-09-07\",\"start\":\"09:00\",\"end\":\"17:00\"},{\"date\":\"2027-09-08\",\"start\":\"09:00\",\"end\":\"17:00\"},{\"date\":\"2027-09-09\",\"start\":\"09:00\",\"end\":\"17:00\"},{\"date\":\"2027-09-10\",\"start\":\"09:00\",\"end\":\"17:00\"},{\"date\":\"2027-09-11\",\"start\":\"09:00\",\"end\":\"17:00\"},{\"date\":\"2027-09-12\",\"start\":\"09:00\",\"end\":\"17:00\"}]}",
+    "admission": "$5\u2013$10 at some fields (often opening day or early hours); many fields are free",
+    "vendor_fee": "Varies by field/promoter \u2014 contact the individual show",
+    "website": "https://www.brimfieldantiquefleamarket.com/",
+    "social_links": [
+      {
+        "platform": "facebook",
+        "url": "https://www.facebook.com/brimfieldantiquefleamarket"
+      }
+    ],
+    "intel_sources": [
+      {
+        "label": "Brimfield Antique Flea Market \u2014 official site",
+        "url": "https://www.brimfieldantiquefleamarket.com/"
+      },
+      {
+        "label": "Brimfield \u2014 FAQ (admission)",
+        "url": "https://www.brimfieldantiquefleamarket.com/faqs/"
+      }
+    ]
+  },
+  {
+    "id": "osm-node-10929779005",
+    "schedule": "Second Sunday of every month: VIP early entry 5am\u20138:45am, regular admission 9am\u20133pm",
+    "opening_hours": "Su[2] 05:00-15:00",
+    "schedule_rules": "",
+    "admission": "$15 general admission plus fees (from 9am); $22 VIP early entry (5\u20138:45am); children under 12 free with an adult",
+    "vendor_fee": "Spaces from about $125\u2013$300 per event depending on area and size",
+    "website": "https://www.rgcshows.com/rose-bowl/",
+    "social_links": [
+      {
+        "platform": "instagram",
+        "url": "https://www.instagram.com/rosebowl_fleamarket/"
+      }
+    ],
+    "intel_sources": [
+      {
+        "label": "Rose Bowl Flea Market \u2014 R.G. Canning official site",
+        "url": "https://www.rgcshows.com/rose-bowl/"
+      },
+      {
+        "label": "Visit Pasadena \u2014 Rose Bowl Flea Market",
+        "url": "https://www.visitpasadena.com/events/rose-bowl-flea-market/"
+      }
+    ]
+  },
+  {
+    "id": "curated-long-beach-antique-market",
+    "schedule": "Third Sunday of every month: early admission 5:30am\u20132pm, general admission 6:30am\u20132pm",
+    "opening_hours": "Su[3] 05:30-14:00",
+    "schedule_rules": "",
+    "admission": "General $10 (6:30am\u20132pm); early $15 (5:30\u20136:30am); children under 12 free; free parking",
+    "vendor_fee": "Not published online \u2014 see the seller application",
+    "website": "https://www.longbeachantiquemarket.com/",
+    "phone": "+1 323-655-5703",
+    "social_links": [
+      {
+        "platform": "facebook",
+        "url": "https://www.facebook.com/LongBeachAntiqueMarket"
+      },
+      {
+        "platform": "instagram",
+        "url": "https://instagram.com/longbeachantiquemarket"
+      },
+      {
+        "platform": "twitter",
+        "url": "https://x.com/longbeachmarket"
+      },
+      {
+        "platform": "pinterest",
+        "url": "https://pinterest.com/longbeachmarket/"
+      }
+    ],
+    "intel_sources": [
+      {
+        "label": "Long Beach Antique Market \u2014 admission & hours",
+        "url": "https://www.longbeachantiquemarket.com/index.cfm/prices-times/"
+      },
+      {
+        "label": "Long Beach Antique Market \u2014 seller info",
+        "url": "https://www.longbeachantiquemarket.com/index.cfm/seller-info/"
+      }
+    ]
+  },
+  {
+    "id": "curated-rices-market",
+    "schedule": "Tue & Sat, March\u2013December, 7:00am\u20131:30pm",
+    "opening_hours": "Mar-Dec Tu,Sa 07:00-13:30",
+    "schedule_rules": "",
+    "admission": "Free",
+    "vendor_fee": "Not published online \u2014 see the Sell page",
+    "website": "https://www.ricesmarket.com/",
+    "phone": "+1 215-297-5993",
+    "social_links": [
+      {
+        "platform": "instagram",
+        "url": "https://www.instagram.com/ricesmarket/"
+      },
+      {
+        "platform": "facebook",
+        "url": "https://www.facebook.com/RicesMarket/"
+      }
+    ],
+    "intel_sources": [
+      {
+        "label": "Rice's Market \u2014 hours & location",
+        "url": "https://www.ricesmarket.com/"
+      },
+      {
+        "label": "Rice's Market \u2014 sell with us",
+        "url": "https://www.ricesmarket.com/sell"
+      }
+    ]
+  },
+  {
+    "id": "osm-node-14185869542",
+    "schedule": "Most Sundays, April\u2013October (select dates; check schedule \u2014 2026 season ended, returns Spring 2027)",
+    "opening_hours": "",
+    "schedule_rules": "",
+    "admission": "$3 adults; $2 seniors 62+ and children 6\u201312; under 6 free; $5 early-bird entry before 6am",
+    "vendor_fee": "$70 daily space ($90 corner); $10 table rental; $250 yearly reservation plus daily fee",
+    "website": "https://www.wolffs.com/",
+    "phone": "+1 847-524-9590",
+    "social_links": [
+      {
+        "platform": "facebook",
+        "url": "https://www.facebook.com/wolffsfleamarkets"
+      },
+      {
+        "platform": "instagram",
+        "url": "https://www.instagram.com/wolffsfleamarket"
+      }
+    ],
+    "intel_sources": [
+      {
+        "label": "Wolff's Flea Market \u2014 shopper admission",
+        "url": "https://www.wolffs.com/shoppers"
+      },
+      {
+        "label": "Wolff's Flea Market \u2014 seller fees",
+        "url": "https://www.wolffs.com/sellers"
+      },
+      {
+        "label": "Wolff's Flea Market \u2014 Rosemont schedule",
+        "url": "https://www.wolffs.com/rosemont-schedule"
+      }
+    ]
+  }
+]

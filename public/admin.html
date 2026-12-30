@@ -122,9 +122,13 @@
                   <h2 class="h5 mb-1">Market backend sync</h2>
                   <div class="small text-secondary">Pulls flea markets nationwide from OpenStreetMap Overpass into SQLite. New markets trigger notifications.</div>
                 </div>
-                <button class="btn btn-tomato" type="button" @click="syncNow()" :disabled="busy || data.sync.running" x-text="syncBusy ? 'Syncing…' : (data.sync.running ? 'Sync running…' : 'Sync now')"></button>
+                <div class="d-flex flex-wrap gap-2">
+                  <button class="btn btn-tomato" type="button" @click="syncNow()" :disabled="busy || data.sync.running" x-text="syncBusy ? 'Syncing…' : (data.sync.running ? 'Sync running…' : 'Sync now')"></button>
+                  <button class="btn btn-outline-ink" type="button" @click="runNotifications()" :disabled="busy || notifyBusy" x-text="notifyBusy ? 'Running alerts…' : 'Run notification scheduler'"></button>
+                </div>
               </div>
               <div class="alert py-2 small mt-2 mb-2" :class="syncMessage.type === 'error' ? 'alert-danger' : 'alert-success'" x-show="syncMessage.text" x-text="syncMessage.text"></div>
+              <div class="alert alert-success py-2 small mt-2 mb-2" x-show="notifyMessage" x-text="notifyMessage"></div>
               <div class="small" x-show="data.sync.last_run">
                 <strong>Last run:</strong> <span x-text="data.sync.last_run ? (data.sync.last_run.ok ? 'OK' : 'Failed') + ' · ' + data.sync.last_run.source + ' · ' + new Date(data.sync.last_run.finished_at || data.sync.last_run.started_at).toLocaleString() : ''"></span><br>
                 <span class="text-secondary" x-text="data.sync.last_run ? data.sync.last_run.fetched + ' fetched · ' + data.sync.last_run.inserted + ' new · ' + data.sync.last_run.updated + ' updated' + (data.sync.last_run.error ? ' · ' + data.sync.last_run.error : '') : ''"></span>
@@ -157,7 +161,7 @@
             <div class="col-6 col-md-2">
               <label class="form-label small fw-semibold" for="evMiles">Radius</label>
               <select id="evMiles" class="form-select" x-model.number="eventForm.target_miles" :disabled="!eventForm.target_zip">
-                <option :value="10">10 mi</option><option :value="25">25 mi</option><option :value="50">50 mi</option><option :value="100">100 mi</option><option :value="250">250 mi</option>
+                <option value="10">10 mi</option><option value="25">25 mi</option><option value="50">50 mi</option><option value="100">100 mi</option><option value="250">250 mi</option>
               </select>
             </div>
             <div class="col-md-4 d-grid align-self-end">

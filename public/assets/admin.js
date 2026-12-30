@@ -12,6 +12,8 @@ function adminApp() {
     setupForm: { name: "", email: "", code: "" },
     busy: false,
     syncBusy: false,
+    notifyBusy: false,
+    notifyMessage: "",
     syncMessage: { type: "", text: "" },
     eventMessage: { type: "", text: "" },
     eventForm: { title: "", body: "", url: "/", target_zip: "", target_miles: 50 },
@@ -189,6 +191,23 @@ function adminApp() {
         this.syncMessage = { type: "error", text: error.message || "Sync request failed." };
       } finally {
         this.syncBusy = false;
+      }
+    },
+
+    async runNotifications() {
+      this.notifyBusy = true;
+      this.notifyMessage = "";
+      try {
+        const response = await this.api("/api/admin/notifications/run", { method: "POST", body: {} });
+        this.data = response.overview;
+        const r = response.result;
+        this.notifyMessage = `Scheduler checked ${r.users_checked} user(s): ${r.individual_notifications} market alert(s), ${r.digest_notifications} digest(s); push ${r.push_sent} sent / ${r.push_failed} failed, email ${r.email_sent} sent / ${r.email_failed} failed.`;
+        this.notify("Notification scheduler finished.");
+      } catch (error) {
+        this.notifyMessage = error.message || "Notification scheduler failed.";
+        this.notify(this.notifyMessage, "error");
+      } finally {
+        this.notifyBusy = false;
       }
     },
 

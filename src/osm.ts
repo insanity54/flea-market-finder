@@ -1,5 +1,8 @@
 import zipcodes from "zipcodes";
 
+export type SocialLink = { platform: string; url: string };
+export type IntelSource = { label: string; url: string };
+
 export type SeedMarket = {
   id: string;
   name: string;
@@ -16,7 +19,43 @@ export type SeedMarket = {
   indoor: boolean;
   source: "openstreetmap" | "curated" | string;
   source_id: string;
+  // Market intel
+  opening_hours: string;
+  schedule_rules: string;
+  admission: string;
+  vendor_fee: string;
+  social_links: SocialLink[];
+  intel_sources: IntelSource[];
 };
+
+const SOCIAL_TAG_KEYS: Array<{ platform: string; keys: string[]; build: (value: string) => string }> = [
+  { platform: "facebook", keys: ["contact:facebook", "facebook"], build: (v) => (/^https?:\/\//i.test(v) ? v : `https://www.facebook.com/${v.replace(/^@/, "")}`) },
+  { platform: "instagram", keys: ["contact:instagram", "instagram"], build: (v) => (/^https?:\/\//i.test(v) ? v : `https://www.instagram.com/${v.replace(/^@/, "").replace(/\/$/, "")}/`) },
+  { platform: "twitter", keys: ["contact:twitter", "twitter", "contact:x", "x"], build: (v) => (/^https?:\/\//i.test(v) ? v : `https://x.com/${v.replace(/^@/, "")}`) },
+  { platform: "youtube", keys: ["contact:youtube", "youtube"], build: (v) => (/^https?:\/\//i.test(v) ? v : `https://www.youtube.com/@${v.replace(/^@/, "")}`) },
+  { platform: "tiktok", keys: ["contact:tiktok", "tiktok"], build: (v) => (/^https?:\/\//i.test(v) ? v : `https://www.tiktok.com/@${v.replace(/^@/, "")}`) },
+  { platform: "pinterest", keys: ["contact:pinterest", "pinterest"], build: (v) => (/^https?:\/\//i.test(v) ? v : `https://www.pinterest.com/${v.replace(/^@/, "")}`) },
+];
+
+export function socialLinksFromTags(tags: Record<string, string>): SocialLink[] {
+  const out: SocialLink[] = [];
+  for (const config of SOCIAL_TAG_KEYS) {
+    for (const key of config.keys) {
+      const raw = (tags[key] ?? "").trim().split(";")[0].trim();
+      if (!raw || raw.length > 180) continue;
+      try {
+        const url = config.build(raw.startsWith("http") ? raw : raw);
+        const parsed = new URL(url);
+        if (!/^https?:$/.test(parsed.protocol)) continue;
+        if (!out.some((entry) => entry.platform === config.platform)) out.push({ platform: config.platform, url: parsed.toString() });
+      } catch {
+        /* skip malformed */
+      }
+      break;
+    }
+  }
+  return out;
+}
 
 export type OsmElement = {
   type: string;
@@ -107,6 +146,7 @@ export function normalizeOsmElements(elements: OsmElement[]): SeedMarket[] {
     else descriptionBits.push("open-air");
     if (tags.second_hand === "only") descriptionBits.push("second-hand only");
     const description = `${descriptionBits.join(", ")} in ${city}, ${state}. Listing data from OpenStreetMap.`;
+    const openingHours = (tags.opening_hours ?? "").trim().slice(0, 200);
 
     filtered.push({
       id: `osm-${element.type}-${element.id}`,
@@ -117,7 +157,13 @@ export function normalizeOsmElements(elements: OsmElement[]): SeedMarket[] {
       zip,
       lat: Number(lat.toFixed(6)),
       lon: Number(lon.toFixed(6)),
-      schedule: (tags.opening_hours ?? "").trim().slice(0, 160),
+      schedule: openingHours,
+      opening_hours: openingHours,
+      schedule_rules: "",
+      admission: (tags.admission ?? tags["admission:fee"] ?? "").trim().slice(0, 120),
+      vendor_fee: (tags.vendor_fee ?? tags["vendor:fee"] ?? tags["booth:fee"] ?? "").trim().slice(0, 160),
+      social_links: socialLinksFromTags(tags),
+      intel_sources: [],
       website: cleanWebsite(tags.website ?? tags["contact:website"]),
       phone: cleanPhone(tags.phone ?? tags["contact:phone"]),
       description,

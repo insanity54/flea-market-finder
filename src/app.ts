@@ -1,3 +1,4 @@
+import "./time";
 import { existsSync, statSync } from "node:fs";
 import { join } from "node:path";
 import type { AuthenticationResponseJSON, RegistrationResponseJSON } from "@simplewebauthn/server";
@@ -7,9 +8,9 @@ import { MarketBackend } from "./backend";
 import { AuthService, contactEmail, isPro, type UserRow } from "./auth";
 import { BtcPayService, publicOrder } from "./btcpay";
 import { handleMcp } from "./mcp";
-import { countMarkets, countStates, searchMarkets, seedMarkets, sourceUrlFor, type MarketRow, type MarketWithDistance } from "./markets";
+import { countMarkets, countStates, presentMarket, searchMarkets, seedMarkets, type MarketRow, type MarketWithDistance } from "./markets";
 import { Metrics, type GaugeSample } from "./metrics";
-import { EmailService, NotificationService, PushService } from "./notifications";
+import { EmailService, NotificationService, PushService, settingsFromUser } from "./notifications";
 import { renderLlmsTxt, renderMetricsPage, renderRobotsTxt, renderSitemapXml, renderSourcesPage, renderStatusPage, type StatusData } from "./pages";
 import { renderRss } from "./rss";
 import {
@@ -164,6 +165,7 @@ export function createApp(configOverride?: AppConfig) {
       user: auth.publicUser(user),
       searches: searches.map((row) => ({ ...csv(row), feed_url: `${config.baseUrl}/feeds/${row.feed_token}.xml`, feed_path: `/feeds/${row.feed_token}.xml` })),
       push_subscriptions: pushCountFor(user.id),
+      notifications: settingsFromUser(user),
       limits: { saved_searches: isPro(user) ? config.proSearchLimit : config.freeSearchLimit, email_alerts: isPro(user) },
       config_flags: { push: pushService.configured, email: emailService.configured, btcpay: btcpay.configured, mcp: Boolean(config.mcpApiKey) },
       pro_price_usd: config.btcpay.proPriceUsd,
@@ -392,7 +394,7 @@ export function createApp(configOverride?: AppConfig) {
       center: result.center,
       count: result.count,
       returned: result.markets.length,
-      markets: result.markets.map((market) => ({ ...market, source_url: sourceUrlFor(market, config.baseUrl) })),
+      markets: result.markets.map((market) => presentMarket(market, config.baseUrl)),
       rss_url: `${config.baseUrl}/rss?zip=${zip}&miles=${miles}`,
       generated_at: nowIso(),
     };
@@ -693,6 +695,12 @@ export function createApp(configOverride?: AppConfig) {
       metrics.increment("fleamarketfinder_admin_actions_total", "Admin dashboard actions.", { action: "sync", actor: admin.email });
       return json({ result: summary, overview: adminOverview() });
     }
+    if (path === "/api/admin/notifications/run" && req.method === "POST") {
+      checkRate("admin-notifications", req, 60);
+      const result = await notifications.runNotificationScheduler();
+      metrics.increment("fleamarketfinder_admin_actions_total", "Admin dashboard actions.", { action: "run_notifications", actor: admin.email });
+      return json({ result, overview: adminOverview() });
+    }
     if (path === "/api/admin/events" && req.method === "POST") {
       checkRate("admin-events", req, 30);
       const body = await readJson(req);
@@ -870,6 +878,16 @@ export function createApp(configOverride?: AppConfig) {
       const user = requireUser(req);
       return json(mePayload(user));
     }
+    if (path === "/api/settings/notifications" && method === "GET") {
+      const user = requireUser(req);
+      return json({ settings: notifications.getNotificationSettings(user.id) });
+    }
+    if (path === "/api/settings/notifications" && method === "PATCH") {
+      checkRate("settings", req, 60);
+      const user = requireUser(req);
+      const body = await readJson(req);
+      return json({ settings: notifications.updateNotificationSettings(user.id, body) });
+    }
     const searchesResponse = await handleSearches(req, path);
     if (searchesResponse) return searchesResponse;
     const pushResponse = await handlePush(req, path);
@@ -949,9 +967,20 @@ export function createApp(configOverride?: AppConfig) {
     payTimer.unref?.();
     const cleanTimer = setInterval(() => auth.cleanup(), 3_600_000);
     cleanTimer.unref?.();
+    // Market-open notifications: default 24h advance notice or daily/weekly digests.
+    const notifyTimer = setInterval(() => {
+      void notifications.runNotificationScheduler().catch((error) => console.error("[notifications] scheduler failed:", error));
+    }, 5 * 60_000);
+    notifyTimer.unref?.();
+    const notifyStartup = setTimeout(() => {
+      void notifications.runNotificationScheduler().catch((error) => console.error("[notifications] startup run failed:", error));
+    }, 20_000);
+    notifyStartup.unref?.();
     return () => {
       clearInterval(payTimer);
       clearInterval(cleanTimer);
+      clearInterval(notifyTimer);
+      clearTimeout(notifyStartup);
       backend.stopScheduler();
     };
   }

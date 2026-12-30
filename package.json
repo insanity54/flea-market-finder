@@ -20,6 +20,8 @@
     "@simplewebauthn/browser": "14.2.0",
     "@simplewebauthn/server": "14.2.1",
     "nodemailer": "11.4.1",
+    "opening_hours": "3.17.0",
+    "tz-lookup": "^6.1.25",
     "web-push": "4.0.0",
     "zipcodes": "8.0.0",
     "zod": "4.6.7"

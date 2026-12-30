@@ -4,6 +4,7 @@ import { nowIso, setSetting, tx } from "./db";
 import type { Metrics } from "./metrics";
 import type { NotificationService } from "./notifications";
 import { fetchOsmMarkets, type SeedMarket } from "./osm";
+import { applyIntelOverlays, loadIntelOverlays, type IntelOverlay } from "./intel";
 import { countMarkets } from "./markets";
 import { HttpError } from "./util";
 
@@ -31,6 +32,12 @@ const MARKET_FIELDS = [
   "phone",
   "description",
   "indoor",
+  "opening_hours",
+  "schedule_rules",
+  "admission",
+  "vendor_fee",
+  "social_links",
+  "intel_sources",
 ] as const;
 
 function placeholders(count: number, prefix = "?"): string {
@@ -45,13 +52,16 @@ export class MarketBackend {
   running = false;
   private timers: ReturnType<typeof setTimeout>[] = [];
   private interval: ReturnType<typeof setInterval> | null = null;
+  private overlays: IntelOverlay[];
 
   constructor(
     private db: Db,
     private config: AppConfig,
     private metrics: Metrics,
     private notifications: NotificationService,
-  ) {}
+  ) {
+    this.overlays = loadIntelOverlays(config.intelPath);
+  }
 
   async sync(source = "manual"): Promise<SyncSummary> {
     if (this.running) throw new HttpError(409, "sync_in_progress", "A market sync is already running.");
@@ -69,7 +79,8 @@ export class MarketBackend {
     let notified: SyncSummary["notified"] = null;
 
     try {
-      const markets = await fetchOsmMarkets(this.config.osm.overpassUrl);
+      const fetchedMarkets = await fetchOsmMarkets(this.config.osm.overpassUrl);
+      const markets = applyIntelOverlays(fetchedMarkets, this.overlays);
       fetched = markets.length;
       const newMarkets: SeedMarket[] = [];
       const now = nowIso();
@@ -93,6 +104,12 @@ export class MarketBackend {
             market.phone,
             market.description,
             market.indoor ? 1 : 0,
+            market.opening_hours ?? "",
+            market.schedule_rules ?? "",
+            market.admission ?? "",
+            market.vendor_fee ?? "",
+            JSON.stringify(market.social_links ?? []),
+            JSON.stringify(market.intel_sources ?? []),
           ];
           if (!existing) {
             insertStmt.run(market.id, ...values, market.source, market.source_id, now, now);
