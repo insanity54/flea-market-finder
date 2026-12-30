@@ -254,8 +254,17 @@ if (env.BUNNY_API_KEY && env.BUNNY_PULL_ZONE_ID) {
   if (pzRes.ok) {
     const pz = (await pzRes.json()) as any;
     console.log(`bunny: pullzone ${pz.Id} (${pz.Name}) origin=${pz.OriginUrl} hostnames=${(pz.Hostnames ?? []).map((h: any) => h.Value).join(", ")}`);
-    if (!(pz.Hostnames ?? []).some((h: any) => h.Value === new URL(DOMAIN).hostname)) {
+    const host = new URL(DOMAIN).hostname;
+    const attached = (pz.Hostnames ?? []).find((h: any) => h.Value === host);
+    if (!attached) {
       console.warn("WARNING: hostname is not attached to the pull zone");
+    } else if (!attached.ForceSSL) {
+      const ssl = await fetch(`https://api.bunny.net/pullzone/${env.BUNNY_PULL_ZONE_ID}/setForceSSL`, {
+        method: "POST",
+        headers: { AccessKey: env.BUNNY_API_KEY, "content-type": "application/json", accept: "application/json" },
+        body: JSON.stringify({ Hostname: host, ForceSSL: true }),
+      });
+      console.log(`bunny: force HTTPS ${ssl.ok ? "enabled" : `failed (${ssl.status})`}`);
     }
     if (pz.IgnoreQueryStrings !== false) {
       const fix = await fetch(`https://api.bunny.net/pullzone/${env.BUNNY_PULL_ZONE_ID}`, {
