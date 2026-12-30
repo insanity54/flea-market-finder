@@ -479,7 +479,7 @@
                   Alerts go to <strong x-text="me ? me.user.email : ''"></strong>.
                   <button class="btn btn-link btn-sm p-0 align-baseline" type="button" @click="startEditEmail()">Change</button>
                 </div>
-                <div class="form-text">Only collected when you turn on Pro email alerts. We never send marketing e-mail.</div>
+                <div class="form-text">Only used when you turn on Pro email alerts. We never send marketing e-mail.</div>
                 <div class="alert py-2 small mt-2 mb-0" :class="emailMessage.type === 'error' ? 'alert-danger' : 'alert-success'" x-show="emailMessage.text" x-text="emailMessage.text"></div>
               </div>
               <div class="d-grid mt-3">
@@ -530,7 +530,7 @@
                     </div>
                     <div class="small text-white-50">Billed once a year · paid in Bitcoin via BTCPay Server</div>
                   </div>
-                  <span class="badge badge-pro px-3 py-2">Best for road-trippers</span>
+                  <span class="badge badge-pro px-3 py-2">Best for power-shoppers</span>
                 </div>
                 <ul class="pro-list">
                   <li>Up to 10 saved searches across the country</li>
@@ -577,13 +577,14 @@
           <ul class="list-unstyled small d-grid gap-2 mb-0">
             <li><a href="/llms.txt">llms.txt - service guide for all users</a></li>
             <li><a href="/healthz">Health check JSON</a></li>
+            <li><a href="mailto:chris@grimtech.net?subject=fleamarketfinder"><svg class="myna-icon" aria-hidden="true"><use href="/vendor/mynaui-sprite.svg#mynaui-mail"></use></svg> Support: chris@grimtech.net</a></li>
             <li><span class="text-white-50">MCP event server: <code class="text-white-50">POST /mcp</code></span></li>
           </ul>
         </div>
       </div>
       <div class="footer-note d-flex flex-wrap justify-content-between gap-2">
         <span>© <span x-text="new Date().getFullYear()"></span> Flea Market Finder · grimtech.net</span>
-        <span>Market data © OpenStreetMap contributors (ODbL). Always call ahead before you drive.</span>
+        <span>Market data © OpenStreetMap contributors (ODbL).</span>
       </div>
     </div>
   </footer>

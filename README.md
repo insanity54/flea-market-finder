@@ -104,4 +104,4 @@ Coolify builds the `Dockerfile`, mounts a persistent volume at `/app/storage` (S
 
 ## Data attribution
 
-Market listings: © OpenStreetMap contributors, ODbL 1.0, plus curated entries. ZIP centroids: public `zipcodes` dataset (GeoNames, CC BY 4.0). Always confirm market hours before traveling.
+Market listings: © OpenStreetMap contributors, ODbL 1.0, plus curated entries. ZIP centroids: public `zipcodes` dataset (GeoNames, CC BY 4.0).

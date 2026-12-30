@@ -56,8 +56,12 @@ try {
   if (/\/admin/.test(homeHtml) || /admin dashboard/i.test(homeHtml)) throw new Error("Main page must not mention /admin");
   const homeText = await page.locator("body").innerText();
   if (!homeText.includes("We never send marketing e-mail.")) throw new Error("Missing requested no-marketing copy");
+  if (!homeHtml.includes("Only used when you turn on Pro email alerts. We never send marketing e-mail.")) throw new Error("Missing updated Pro alert email copy");
+  if (/call ahead|before you drive/i.test(homeHtml)) throw new Error("Driving advice should not appear");
+  const supportLink = page.locator('footer a[href="mailto:chris@grimtech.net?subject=fleamarketfinder"]');
+  if ((await supportLink.count()) !== 1 || !(await supportLink.innerText()).includes("chris@grimtech.net")) throw new Error("Footer support mailto missing");
   if (await page.locator("#signupEmail").count()) throw new Error("Signup must not collect email");
-  step("Home renders with no signup email field, no /admin mention, and the no-marketing copy");
+  step("Home renders with no signup email field, no /admin mention, footer support mailto and updated copy");
 
   await page.getByRole("button", { name: "Shipshewana, IN" }).click();
   await page.locator(".result-card").first().waitFor({ state: "visible" });
@@ -149,7 +153,7 @@ try {
   await savedCard.getByRole("button", { name: /Email alerts/ }).click();
   await page.locator("#pro").waitFor({ state: "visible" });
   const proPanelText = (await page.locator("#pro").innerText()).toLowerCase();
-  for (const needle of ["$9.00", "mcp server access with a personal token", "optional email alerts", "without waiting for confirmations", "bounces"]) {
+  for (const needle of ["$9.00", "best for power-shoppers", "mcp server access with a personal token", "optional email alerts", "without waiting for confirmations", "bounces"]) {
     if (!proPanelText.includes(needle)) throw new Error(`Pro panel missing: ${needle}`);
   }
   step("Pro feature list includes MCP server access + events, email alerts and instant activation copy");

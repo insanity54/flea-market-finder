@@ -273,7 +273,7 @@ Accounts are passwordless and use WebAuthn passkeys (discoverable credentials su
 - Flea market listings come from a bundled OpenStreetMap snapshot (© OpenStreetMap contributors, ODbL 1.0) plus curated entries.
 - Every listing has a source_url. OSM listings link to the exact openstreetmap.org node/way/relation; curated listings link to their entry at ${base}/sources with its provenance note.
 - Market intel (schedules, admission, vendor fees, social links) is merged from OpenStreetMap tags, the curated market list, and researched overlays with per-market intel_sources links. Unknown fees are not invented; they display "Not published - check with the market".
-- The backend refreshes listings from the Overpass API and stores them in SQLite. Always confirm hours and dates with the market before traveling.
+- The backend refreshes listings from the Overpass API and stores them in SQLite.
 - ZIP centroids come from the public zipcodes dataset (GeoNames / Creative Commons Attribution 4.0).
 
 ## Configuration notes for operators
@@ -329,7 +329,7 @@ export function renderSourcesPage(
           ${market.schedule ? `<span><strong>Typically open:</strong> ${escapeHtml(market.schedule)}</span>` : ""}
           ${market.website ? `<a href="${escapeHtml(market.website)}" target="_blank" rel="noopener nofollow">Market website <svg class="myna-icon" aria-hidden="true"><use href="/vendor/mynaui-sprite.svg#mynaui-arrow-up-right"></use></svg></a>` : ""}
         </div>
-        <p class="source-note small mb-0 mt-2">Source: hand-curated by Flea Market Finder from public market information and the organizer's website. Hours and dates change seasonally - confirm with the market before traveling.</p>
+        <p class="source-note small mb-0 mt-2">Source: hand-curated by Flea Market Finder from public market information and the organizer's website. Hours and dates change seasonally.</p>
       </article>`,
     )
     .join("");
@@ -379,7 +379,7 @@ export function renderSourcesPage(
 
   <section class="panel p-4 p-md-5" id="zip-data">
     <h2 class="h4">ZIP code centroids</h2>
-    <p class="mb-0">US ZIP code coordinates, cities and states come from the public <code>zipcodes</code> dataset derived from <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> data, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Distances are straight-line great-circle miles from the ZIP centroid; always confirm market hours and addresses directly with the organizer.</p>
+    <p class="mb-0">US ZIP code coordinates, cities and states come from the public <code>zipcodes</code> dataset derived from <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> data, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Distances are straight-line great-circle miles from the ZIP centroid.</p>
   </section>
 
   <div class="d-flex flex-wrap gap-3 small mt-4">
